@@ -3,6 +3,7 @@
 // device, with no AI; the reading round can carry a story by Thoth instead
 // when one has been written. Nothing here changes the schedule.
 
+import { fieldOn, langOf, type Field } from './readAloud';
 import type { Deck, Note, Progress, ReadingQuestion } from './core/types';
 import { isAudio } from './media';
 import { t } from './i18n';
@@ -74,6 +75,21 @@ export function heardSide(deck: Deck): { side: 'front' | 'back'; lang: string } 
   return { side: 'front', lang: front };
 }
 
+/**
+ * The side dictation reads aloud: the heard side, unless the deck reads aloud
+ * and its box for that field is off, then the other field if its box is on.
+ * `voiced` is false when the deck reads neither field, so only cards with
+ * their own sound can be heard.
+ */
+export function listenSide(deck: Deck): { side: Field; lang: string; voiced: boolean } {
+  const look = deck.options.look;
+  const h = heardSide(deck);
+  if (look.speak === 'off' || fieldOn(look, h.side)) return { ...h, voiced: true };
+  const other: Field = h.side === 'front' ? 'back' : 'front';
+  if (fieldOn(look, other)) return { side: other, lang: langOf(look, other), voiced: true };
+  return { ...h, voiced: false };
+}
+
 /** Whether a note has been met, and its forward card is not stopped. */
 const met = (progress: Progress, n: Note) => !!progress[n.id] && !progress[n.id].suspended;
 
@@ -105,7 +121,7 @@ export interface DictationItem {
  * when a card has no sound file of its own.
  */
 export function dictationItems(deck: Deck, progress: Progress, opts: { unitId?: string; count?: number; canSpeak: boolean }): DictationItem[] {
-  const { side, lang } = heardSide(deck);
+  const { side, lang, voiced } = listenSide(deck);
   const ids = opts.unitId ? unitNoteIds(deck, opts.unitId) : Object.keys(deck.notes);
   const out: DictationItem[] = [];
   for (const id of ids) {
@@ -115,7 +131,7 @@ export function dictationItems(deck: Deck, progress: Progress, opts: { unitId?: 
     const count = words(text).length;
     if (!count || count > 12) continue;
     const audio = (side === 'front' ? n.qmedia : n.amedia)?.find(isAudio) ?? null;
-    if (!audio && !opts.canSpeak) continue;
+    if (!audio && (!opts.canSpeak || !voiced)) continue;
     out.push({ noteId: id, text, lang, audio, meaning: plainText(side === 'front' ? n.back : n.front) });
   }
   return shuffle(out).slice(0, opts.count ?? 10);

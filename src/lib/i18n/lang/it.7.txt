@@ -68,3 +68,40 @@
 1535|Rilascia per spostare «{name}» qui
 1536|Trascina «{name}» su una materia o un argomento
 1537|Spostare un mazzo non cambia mai le sue carte né i progressi. Puoi anche tenere premuto un mazzo nelle Liste della libreria e trascinarlo su un’altra materia o un altro argomento.
+1538|la lingua del dispositivo
+1539|Senti {x} come domanda, e di nuovo dopo aver risposto.
+1540|Senti {x} come domanda, poi {y} dopo aver risposto.
+1541|Senti {x} come domanda.
+1542|Senti {y} dopo aver risposto.
+1543|Niente da solo. Tocca un pulsante altoparlante per sentire {x} o {y}.
+1544|Niente da solo. Tocca un pulsante altoparlante per sentire {x}.
+1545|Non viene letto niente ad alta voce.
+1546|Un pulsante altoparlante accanto a ogni campo, con le voci di questo dispositivo
+1547|Campo domanda · {x}
+1548|Qui la sua casella legge ciò che una carta chiede. Ogni campo resta letto nella sua lingua.
+1549|Letto in questa lingua ovunque compaia. Nelle carte inverse viene chiesto come risposta.
+1550|Letto in questa lingua ovunque compaia.
+1551|Lingua del campo domanda
+1552|Prova la voce del campo domanda
+1553|Campo risposta · {x}
+1554|Qui la sua casella legge ciò che una carta rivela. Ogni campo resta letto nella sua lingua.
+1555|Letto in questa lingua ovunque compaia. Nelle carte inverse viene chiesto come domanda.
+1556|Lingua del campo risposta
+1557|Prova la voce del campo risposta
+1558|Nelle carte inverse, leggi
+1559|La prima casella legge ciò che viene chiesto e la seconda ciò che viene rivelato, su ogni carta.
+1560|Ogni casella tiene la sua lingua su entrambi i tipi di carta, così senti una sola lingua in qualunque verso vada la carta.
+1561|Le stesse lingue
+1562|Ciò che viene chiesto
+1563|Cosa sentirai
+1564|Carte normali
+1565|Ogni carta
+1566|Carte inverse
+1567|Per far leggere le carte da sole mentre vai avanti, scegli quando in Impostazioni › Lettura ad alta voce.
+1568|Questo mazzo non legge ad alta voce nessuno dei due campi (Opzioni del mazzo › Leggi ad alta voce), quindi si possono usare solo le carte con un suono proprio.
+1569|Quando compare la carta
+1570|Dopo la risposta
+1571|Ciò che una carta chiede viene letto appena compare.
+1572|Ciò che una carta rivela viene letto dopo che hai risposto.
+1573|Ciò che una carta chiede appena compare, poi ciò che rivela dopo che hai risposto.
+1574|Vengono lette solo le lingue che un mazzo legge ad alta voce, come scelto nelle sue opzioni in Leggi ad alta voce.

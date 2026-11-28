@@ -384,7 +384,7 @@
     min-height: 40px;
     background: none;
     border: 0;
-    color: var(--emerald);
+    color: var(--home-link);
     font: inherit;
     font-weight: 700;
     cursor: pointer;

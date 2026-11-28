@@ -68,3 +68,40 @@
 1535|Solte para mover “{name}” para cá
 1536|Arraste “{name}” para uma matéria ou um tema
 1537|Mover um baralho nunca muda os cartões nem o progresso. Você também pode segurar um baralho nas Listas da biblioteca e arrastá-lo para outra matéria ou tema.
+1538|o idioma do dispositivo
+1539|Você ouve {x} como pergunta, e de novo depois de responder.
+1540|Você ouve {x} como pergunta, depois {y} depois de responder.
+1541|Você ouve {x} como pergunta.
+1542|Você ouve {y} depois de responder.
+1543|Nada sozinho. Toque num botão de alto-falante para ouvir {x} ou {y}.
+1544|Nada sozinho. Toque num botão de alto-falante para ouvir {x}.
+1545|Nada é lido em voz alta.
+1546|Um botão de alto-falante ao lado de cada campo, com as vozes deste dispositivo
+1547|Campo da pergunta · {x}
+1548|Aqui a caixa lê o que o cartão pergunta. Cada campo continua sendo lido no próprio idioma.
+1549|Lido neste idioma onde quer que apareça. Nos cartões invertidos, é a resposta.
+1550|Lido neste idioma onde quer que apareça.
+1551|Idioma do campo da pergunta
+1552|Testar a voz do campo da pergunta
+1553|Campo da resposta · {x}
+1554|Aqui a caixa lê o que o cartão revela. Cada campo continua sendo lido no próprio idioma.
+1555|Lido neste idioma onde quer que apareça. Nos cartões invertidos, é a pergunta.
+1556|Idioma do campo da resposta
+1557|Testar a voz do campo da resposta
+1558|Nos cartões invertidos, ler
+1559|A primeira caixa lê o que é perguntado e a segunda o que é revelado, em todo cartão.
+1560|Cada caixa mantém o seu idioma nos dois tipos de cartão, assim você ouve um idioma seja qual for o sentido do cartão.
+1561|Os mesmos idiomas
+1562|O que for perguntado
+1563|O que você vai ouvir
+1564|Cartões normais
+1565|Todo cartão
+1566|Cartões invertidos
+1567|Para os cartões serem lidos sozinhos enquanto você estuda, escolha quando em Configurações › Leitura em voz alta.
+1568|Este baralho não lê nenhum dos campos em voz alta (Opções do baralho › Ler em voz alta), então só dá para usar cartões com som próprio.
+1569|Quando cada cartão aparece
+1570|Depois de responder
+1571|O que o cartão pergunta é lido quando ele aparece.
+1572|O que o cartão revela é lido depois que você responde.
+1573|O que o cartão pergunta quando aparece, depois o que ele revela quando você responde.
+1574|Só são lidos os idiomas que um baralho lê em voz alta, como escolhido nas opções dele em Ler em voz alta.

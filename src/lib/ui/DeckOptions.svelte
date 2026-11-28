@@ -27,6 +27,7 @@
   import PlacePicker from './PlacePicker.svelte';
   import { isJapaneseDeck } from '../furigana';
   import { langName } from '../languages';
+  import { heard } from '../readAloud';
   import { unusedReport } from '../fields';
   import Help from './Help.svelte';
   import { offerPart } from '../tour.svelte';
@@ -92,6 +93,23 @@
   const sample = $derived(Object.values(deck.notes).find((n) => !n.cloze && !n.occlusion && n.front && n.back));
   /** Languages this deck already uses, offered first. */
   const used = $derived([o.look.lang, o.look.langBack ?? '', o.look.quoteLang ?? ''].filter(Boolean));
+  // Read aloud: each box belongs to a field and its language. The summary
+  // spells out what is heard on normal and reverse cards, with Settings' timing.
+  const hasReverse = $derived(kinds.list.some((k) => k.on) || o.bothWays);
+  const bySide = $derived(o.look.reverseRead === 'side');
+  const nameOf = (code: string) => (code ? langName(code) : t('the device’s language'));
+  function heardLine(reverse: boolean): string {
+    const h = heard(o.look, reverse, data.settings.autoRead ?? 'off');
+    const x = h.first !== null ? nameOf(h.first) : '';
+    const y = h.after !== null ? nameOf(h.after) : '';
+    if (x && y) return x === y ? t('You hear {x} as the question, and again after you answer.', { x }) : t('You hear {x} as the question, then {y} after you answer.', { x, y });
+    if (x) return t('You hear {x} as the question.', { x });
+    if (y) return t('You hear {y} after you answer.', { y });
+    const tap = [h.tapFirst, h.tapAfter].filter((l): l is string => l !== null).map(nameOf);
+    if (tap.length === 2 && tap[0] !== tap[1]) return t('Nothing by itself. Tap a speaker button to hear {x} or {y}.', { x: tap[0], y: tap[1] });
+    if (tap.length) return t('Nothing by itself. Tap a speaker button to hear {x}.', { x: tap[0] });
+    return t('Nothing is read aloud.');
+  }
 
   async function run(kind: 'apkg' | 'ankh') {
     exporting = kind;
@@ -299,33 +317,47 @@
       <input type="checkbox" checked={o.look.hintExtra} onchange={(e) => look({ hintExtra: e.currentTarget.checked })} />
     </label>
     <label class="row">
-      <span><strong>{t('Read aloud')}</strong><small>{canSpeak() ? t('A speaker button by the question and the answer, with this device’s own voices') : t('This device offers no voices here')}</small></span>
+      <span><strong>{t('Read aloud')}</strong><small>{canSpeak() ? t('A speaker button by each field, with this device’s own voices') : t('This device offers no voices here')}</small></span>
       <input type="checkbox" checked={o.look.speak !== 'off'} disabled={!canSpeak()} onchange={(e) => look({ speak: e.currentTarget.checked ? 'on' : 'off' })} />
     </label>
     {#if o.look.speak !== 'off'}
       <div class="row sub wrap">
-        <span class="titled">
-          <span><strong>{t('Question language')}</strong><small>{t('What the question side is read in')}</small></span>
-          <input type="checkbox" aria-label={t('Read the question aloud')} checked={o.look.speakQuestion !== false} onchange={(e) => look({ speakQuestion: e.currentTarget.checked })} />
-        </span>
+        <label class="titled">
+          <span><strong>{t('Question field · {x}', { x: nameOf(o.look.lang) })}</strong><small>{bySide ? t('Here its box reads whatever a card asks. Each field is still read in its own language.') : hasReverse ? t('Read in this language wherever it appears. On reverse cards it’s asked as the answer.') : t('Read in this language wherever it appears.')}</small></span>
+          <input type="checkbox" checked={o.look.speakQuestion !== false} onchange={(e) => look({ speakQuestion: e.currentTarget.checked })} />
+        </label>
         <span class="lang">
-          <LangPicker label={t('Question language')} value={o.look.lang} emptyLabel={t('The device\'s own language')} extra={used} onPick={(c) => look({ lang: c })} />
-          <button class="icon-btn" aria-label={t('Try the question voice')} disabled={!canSpeak()} onclick={() => speak(sample?.front ?? deck.name, o.look.lang)}>
+          <LangPicker label={t('Question field language')} value={o.look.lang} emptyLabel={t('The device\'s own language')} extra={used} onPick={(c) => look({ lang: c })} />
+          <button class="icon-btn" aria-label={t('Try the question field’s voice')} disabled={!canSpeak()} onclick={() => speak(sample?.front ?? deck.name, o.look.lang)}>
             <Icon name="sound" />
           </button>
         </span>
       </div>
       <div class="row sub wrap">
-        <span class="titled">
-          <span><strong>{t('Answer language')}</strong><small>{t('What the answer side is read in')}</small></span>
-          <input type="checkbox" aria-label={t('Read the answer aloud')} checked={o.look.speakAnswer !== false} onchange={(e) => look({ speakAnswer: e.currentTarget.checked })} />
-        </span>
+        <label class="titled">
+          <span><strong>{t('Answer field · {x}', { x: nameOf(o.look.langBack || o.look.lang) })}</strong><small>{bySide ? t('Here its box reads whatever a card reveals. Each field is still read in its own language.') : hasReverse ? t('Read in this language wherever it appears. On reverse cards it’s asked as the question.') : t('Read in this language wherever it appears.')}</small></span>
+          <input type="checkbox" checked={o.look.speakAnswer !== false} onchange={(e) => look({ speakAnswer: e.currentTarget.checked })} />
+        </label>
         <span class="lang">
-          <LangPicker label={t('Answer language')} value={o.look.langBack ?? ''} emptyLabel={t('Same as the question')} extra={used} onPick={(c) => look({ langBack: c })} />
-          <button class="icon-btn" aria-label={t('Try the answer voice')} disabled={!canSpeak()} onclick={() => speak(sample?.back ?? deck.name, o.look.langBack || o.look.lang)}>
+          <LangPicker label={t('Answer field language')} value={o.look.langBack ?? ''} emptyLabel={t('Same as the question')} extra={used} onPick={(c) => look({ langBack: c })} />
+          <button class="icon-btn" aria-label={t('Try the answer field’s voice')} disabled={!canSpeak()} onclick={() => speak(sample?.back ?? deck.name, o.look.langBack || o.look.lang)}>
             <Icon name="sound" />
           </button>
         </span>
+      </div>
+      {#if hasReverse}
+        <div class="row sub wrap">
+          <span><strong>{t('On reverse cards, read')}</strong><small>{bySide ? t('The first box reads what’s asked and the second what’s revealed, on every card.') : t('Each box keeps its language on both kinds of card, so you can hear one language whichever way a card goes.')}</small></span>
+          <div class="seg" role="group" aria-label={t('On reverse cards, read')}>
+            <button aria-pressed={!bySide} onclick={() => look({ reverseRead: '' })}>{t('The same languages')}</button>
+            <button aria-pressed={bySide} onclick={() => look({ reverseRead: 'side' })}>{t('Whatever is asked')}</button>
+          </div>
+        </div>
+      {/if}
+      <div class="heard sub" role="status">
+        <strong>{t('What you’ll hear')}</strong>
+        <p><span>{hasReverse ? t('Normal cards') : t('Every card')}</span>{heardLine(false)}</p>
+        {#if hasReverse}<p><span>{t('Reverse cards')}</span>{heardLine(true)}</p>{/if}
       </div>
       <div class="row sub wrap">
         <span><strong>{t('Read quotes in another language')}</strong><small>{t('Words in quotes, like \'la manzana\', are read in this language and the rest in the field\'s own. Words marked in Cards keep their own language.')}</small></span>
@@ -334,7 +366,7 @@
         </span>
       </div>
       {#if missing.length}<p class="hint warn" role="status">{t('No voice for {x} on this device yet. {x2} Settings › Voices can download one for many languages.', { x: missing.map(langName).join(' or '), x2: voiceHelp() })}</p>{/if}
-      <p class="hint">{t('To have cards read by themselves as you go, choose what is read in Settings.')}</p>
+      <p class="hint">{t('To have cards read by themselves as you go, choose when in Settings › Reading aloud.')}</p>
     {/if}
   </div>
 
@@ -471,6 +503,42 @@
   }
   .row.sub.wrap > .lang > :global(.lp) {
     max-width: none;
+  }
+  .row.sub.wrap > .seg {
+    flex: 1 1 100%;
+  }
+  .row.sub.wrap > .seg button {
+    padding: 6px 8px;
+    line-height: 1.2;
+  }
+  .titled {
+    cursor: pointer;
+  }
+  .titled input {
+    flex: none;
+    margin-top: 3px;
+  }
+  /* What you'll hear: the boxes and Settings' timing, spelt out. */
+  .heard {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 4px 0 4px 16px;
+    padding: 10px 12px;
+    border: 2px solid var(--brass);
+    background: var(--sel-bg);
+  }
+  .heard p {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .heard p span {
+    flex: none;
+    width: 7.5em;
+    font-weight: 700;
   }
   .as-button {
     width: 100%;

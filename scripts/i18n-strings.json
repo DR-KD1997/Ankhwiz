@@ -2947,7 +2947,8 @@
  {
   "text": "What the question side is read in",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "The device's own language",
@@ -2957,7 +2958,8 @@
  {
   "text": "Try the question voice",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "Answer language",
@@ -2967,7 +2969,8 @@
  {
   "text": "What the answer side is read in",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "Same as the question",
@@ -2977,7 +2980,8 @@
  {
   "text": "Try the answer voice",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "Read quotes in another language",
@@ -3007,7 +3011,8 @@
  {
   "text": "To have cards read by themselves as you go, choose what is read in Settings.",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "Export",
@@ -5177,17 +5182,20 @@
  {
   "text": "Each question is read as its card opens.",
   "kind": "text",
-  "where": "src/lib/ui/Settings.svelte"
+  "where": "src/lib/ui/Settings.svelte",
+  "unused": true
  },
  {
   "text": "The answer is read once you check it.",
   "kind": "text",
-  "where": "src/lib/ui/Settings.svelte"
+  "where": "src/lib/ui/Settings.svelte",
+  "unused": true
  },
  {
   "text": "The question as its card opens, and the answer once you check it.",
   "kind": "text",
-  "where": "src/lib/ui/Settings.svelte"
+  "where": "src/lib/ui/Settings.svelte",
+  "unused": true
  },
  {
   "text": "The backup could not be made.",
@@ -6862,7 +6870,8 @@
  {
   "text": "A speaker button by the question and the answer, with this device’s own voices",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "This device offers no voices here",
@@ -7102,7 +7111,8 @@
  {
   "text": "This applies to decks with Read aloud turned on in their options.",
   "kind": "text",
-  "where": "src/lib/ui/Settings.svelte"
+  "where": "src/lib/ui/Settings.svelte",
+  "unused": true
  },
  {
   "text": "This device offers no voices here.",
@@ -7672,12 +7682,14 @@
  {
   "text": "Read the question aloud",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "Read the answer aloud",
   "kind": "text",
-  "where": "src/lib/ui/DeckOptions.svelte"
+  "where": "src/lib/ui/DeckOptions.svelte",
+  "unused": true
  },
  {
   "text": "Deck options for “{name}”",
@@ -7698,5 +7710,190 @@
   "text": "Moving a deck never changes its cards or progress. You can also hold a deck in the library’s Lists and drag it to another subject or topic.",
   "kind": "text",
   "where": "src/lib/ui/PlacePicker.svelte"
+ },
+ {
+  "text": "the device’s language",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "You hear {x} as the question, and again after you answer.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "You hear {x} as the question, then {y} after you answer.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "You hear {x} as the question.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "You hear {y} after you answer.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Nothing by itself. Tap a speaker button to hear {x} or {y}.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Nothing by itself. Tap a speaker button to hear {x}.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Nothing is read aloud.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "A speaker button by each field, with this device’s own voices",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Question field · {x}",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Here its box reads whatever a card asks. Each field is still read in its own language.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Read in this language wherever it appears. On reverse cards it’s asked as the answer.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Read in this language wherever it appears.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Question field language",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Try the question field’s voice",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Answer field · {x}",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Here its box reads whatever a card reveals. Each field is still read in its own language.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Read in this language wherever it appears. On reverse cards it’s asked as the question.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Answer field language",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Try the answer field’s voice",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "On reverse cards, read",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "The first box reads what’s asked and the second what’s revealed, on every card.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Each box keeps its language on both kinds of card, so you can hear one language whichever way a card goes.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "The same languages",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Whatever is asked",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "What you’ll hear",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Normal cards",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Every card",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Reverse cards",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "To have cards read by themselves as you go, choose when in Settings › Reading aloud.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "This deck reads neither field aloud (Deck options › Read aloud), so only cards with their own sound can be used.",
+  "kind": "text",
+  "where": "src/lib/ui/Dictation.svelte"
+ },
+ {
+  "text": "As each card appears",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Once it’s answered",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "What a card asks is read as it appears.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "What a card reveals is read once you’ve answered.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "What a card asks as it appears, then what it reveals once you’ve answered.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Only the languages a deck reads aloud are read, as chosen in its options under Read aloud.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
  }
 ]

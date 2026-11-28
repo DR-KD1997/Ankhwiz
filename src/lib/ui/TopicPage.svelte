@@ -288,8 +288,8 @@
   .due {
     min-width: 28px;
     padding: 1px 7px;
-    background: var(--badge-bg);
-    color: var(--text);
+    background: var(--pill-bg);
+    color: var(--pill-text);
     font-weight: 700;
     text-align: center;
   }

@@ -5,7 +5,7 @@
   // missing accent counts as nearly right, and nothing changes the schedule.
   import { onDestroy } from 'svelte';
   import { mediaUrl } from '../media';
-  import { compareWords, dictationItems, heardSide, type DictationItem, type WordResult } from '../practice';
+  import { compareWords, dictationItems, listenSide, type DictationItem, type WordResult } from '../practice';
   import { canSpeak, hasVoice, speak, stopSpeaking, voiceHelp } from '../speech';
   import { data, openPanel, ui } from '../store.svelte';
   import { langName } from '../languages';
@@ -24,7 +24,8 @@
   let started = $state(false);
   let box = $state<HTMLTextAreaElement>();
   const item = $derived(items[index]);
-  const heard = $derived(heardSide(deck).lang);
+  const listen = $derived(listenSide(deck));
+  const heard = $derived(listen.lang);
   const done = $derived(started && index >= items.length);
 
   // Letters the learner's keyboard may not have, from the language's own alphabet.
@@ -140,7 +141,8 @@
         </select></label
       >
     {/if}
-    {#if voiceOk === false}<p class="hint warn">{t('There is no voice for {heard} on this device, so only cards with their own sound can be used. {x}', { heard: langName(heard), x: voiceHelp() })}</p>{/if}
+    {#if !listen.voiced}<p class="hint warn">{t('This deck reads neither field aloud (Deck options › Read aloud), so only cards with their own sound can be used.')}</p>
+    {:else if voiceOk === false}<p class="hint warn">{t('There is no voice for {heard} on this device, so only cards with their own sound can be used. {x}', { heard: langName(heard), x: voiceHelp() })}</p>{/if}
     <button class="primary" onclick={start}>{t('Start')}</button>
   {:else if done}
     <div class="end card">

@@ -68,3 +68,40 @@
 1535|Loslassen, um „{name}“ hierher zu verschieben
 1536|Zieh „{name}“ auf ein Fach oder Thema
 1537|Das Verschieben ändert nie die Karten oder den Fortschritt eines Decks. Du kannst ein Deck auch in den Listen der Bibliothek gedrückt halten und auf ein anderes Fach oder Thema ziehen.
+1538|die Sprache des Geräts
+1539|Du hörst {x} als Frage und nach deiner Antwort noch einmal.
+1540|Du hörst {x} als Frage, dann {y} nach deiner Antwort.
+1541|Du hörst {x} als Frage.
+1542|Du hörst {y} nach deiner Antwort.
+1543|Nichts von selbst. Tippe auf einen Lautsprecher, um {x} oder {y} zu hören.
+1544|Nichts von selbst. Tippe auf einen Lautsprecher, um {x} zu hören.
+1545|Nichts wird vorgelesen.
+1546|Ein Lautsprecher-Knopf bei jedem Feld, mit den eigenen Stimmen dieses Geräts
+1547|Fragefeld · {x}
+1548|Hier liest sein Kästchen alles vor, was eine Karte fragt. Jedes Feld wird weiter in seiner eigenen Sprache gelesen.
+1549|Wird in dieser Sprache gelesen, wo immer es erscheint. Auf umgekehrten Karten ist es die Antwort.
+1550|Wird in dieser Sprache gelesen, wo immer es erscheint.
+1551|Sprache des Fragefelds
+1552|Stimme des Fragefelds ausprobieren
+1553|Antwortfeld · {x}
+1554|Hier liest sein Kästchen alles vor, was eine Karte aufdeckt. Jedes Feld wird weiter in seiner eigenen Sprache gelesen.
+1555|Wird in dieser Sprache gelesen, wo immer es erscheint. Auf umgekehrten Karten ist es die Frage.
+1556|Sprache des Antwortfelds
+1557|Stimme des Antwortfelds ausprobieren
+1558|Auf umgekehrten Karten vorlesen
+1559|Das erste Kästchen liest vor, was gefragt wird, das zweite, was aufgedeckt wird, auf jeder Karte.
+1560|Jedes Kästchen behält seine Sprache auf beiden Kartenarten, so hörst du eine Sprache, egal wie herum eine Karte kommt.
+1561|Dieselben Sprachen
+1562|Was gefragt wird
+1563|Was du hörst
+1564|Normale Karten
+1565|Jede Karte
+1566|Umgekehrte Karten
+1567|Damit Karten beim Lernen von selbst vorgelesen werden, wähle in Einstellungen › Vorlesen, wann.
+1568|Dieser Stapel liest keines der Felder vor (Stapeloptionen › Vorlesen), daher gehen nur Karten mit eigenem Ton.
+1569|Wenn eine Karte erscheint
+1570|Nach der Antwort
+1571|Was eine Karte fragt, wird vorgelesen, sobald sie erscheint.
+1572|Was eine Karte aufdeckt, wird vorgelesen, sobald du geantwortet hast.
+1573|Was eine Karte fragt, sobald sie erscheint, dann was sie aufdeckt, sobald du geantwortet hast.
+1574|Vorgelesen werden nur die Sprachen, die ein Stapel vorliest, wie in seinen Optionen unter Vorlesen gewählt.

@@ -476,8 +476,8 @@
   .due {
     min-width: 30px;
     padding: 2px 8px;
-    background: var(--badge-bg);
-    color: var(--text);
+    background: var(--pill-bg);
+    color: var(--pill-text);
     font-weight: 700;
     text-align: center;
   }
@@ -758,8 +758,8 @@
   }
   .chip-due {
     padding: 0 5px;
-    background: var(--badge-bg);
-    color: var(--text);
+    background: var(--pill-bg);
+    color: var(--pill-text);
     font-size: 13px;
   }
   .movable {

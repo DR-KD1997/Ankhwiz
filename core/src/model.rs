@@ -210,6 +210,12 @@ pub struct Look {
     /// (each met once its card's meaning reaches Firm recall) or "start"
     /// (learned alongside from the first lesson).
     pub reading_cards: String,
+    /// What the two read-aloud boxes mean on reverse cards. Empty (the
+    /// default): each box is its field's language, read wherever that field
+    /// appears. "side": the first box reads what is asked and the second what
+    /// is revealed, each still in its own field's language.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub reverse_read: String,
 }
 
 impl Default for Look {
@@ -228,6 +234,7 @@ impl Default for Look {
             pictures: "center".into(),
             furigana: String::new(),
             reading_cards: "off".into(),
+            reverse_read: String::new(),
         }
     }
 }

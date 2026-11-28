@@ -61,6 +61,13 @@
   --pip-off: #d9c79f;
   /* Keyboard focus: dark green on parchment, gold on the dark theme (3:1 or more against both grounds). */
   --focus: #14513f;
+  /* The home page's labels and buttons: soft gold pills, a deep gold Study All. */
+  --pill-bg: #e9c461;
+  --pill-text: #1f1a14;
+  --go-bg: #ba902a;
+  --go-text: #fbf4e2;
+  --go-line: #1f1a14;
+  --home-link: #14513f;
 
   --display: 'Twemoji Country Flags', 'Marcellus', 'Palatino Linotype', Georgia, serif;
   --body: 'Twemoji Country Flags', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -100,6 +107,12 @@
     --logo-arch: #c99a2e;
     --pip-off: #5c4c33;
     --focus: #ffc42e;
+    --pill-bg: #bf9131;
+    --pill-text: #f6ecd2;
+    --go-bg: #e8c861;
+    --go-text: #1f1a14;
+    --go-line: #1f1a14;
+    --home-link: #e8c861;
   }
 }
 :root[data-theme='dark'] {
@@ -134,6 +147,12 @@
   --logo-arch: #c99a2e;
   --pip-off: #5c4c33;
   --focus: #ffc42e;
+  --pill-bg: #bf9131;
+  --pill-text: #f6ecd2;
+  --go-bg: #e8c861;
+  --go-text: #1f1a14;
+  --go-line: #1f1a14;
+  --home-link: #e8c861;
 }
 
 * {

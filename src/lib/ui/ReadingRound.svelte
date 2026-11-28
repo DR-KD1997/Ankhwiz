@@ -7,7 +7,8 @@
   // deck's own sentences and example fields. Nothing changes the schedule.
   import { aiReady, ask } from '../ai.svelte';
   import type { Reading, ReadingQuestion } from '../core/types';
-  import { fold, knownWords, lookUp, offlineRound, studiedWords, words, type OfflineRound } from '../practice';
+  import { fold, heardSide, knownWords, lookUp, offlineRound, studiedWords, words, type OfflineRound } from '../practice';
+  import { fieldOn } from '../readAloud';
   import { speak } from '../speech';
   import { data, openPanel, setDeckExtras, snap, ui } from '../store.svelte';
   import Icon from './Icon.svelte';
@@ -109,7 +110,11 @@
     const hit = lookUp(deck, w);
     word = hit ?? { text: w, meaning: null };
   }
-  const lang = $derived(deck.options.look.lang || '');
+  // Stories and sentences are in the language of the cards' heard side, read
+  // aloud unless the deck reads aloud with that field's box turned off.
+  const heard = $derived(heardSide(deck));
+  const lang = $derived(heard.lang || '');
+  const voiced = $derived(deck.options.look.speak === 'off' || fieldOn(deck.options.look, heard.side));
   const share = (text: string) => {
     const w = words(text);
     return w.length ? Math.round((w.filter((x) => known.has(fold(x))).length / w.length) * 100) : 0;
@@ -165,7 +170,7 @@
       <article class="passage card" {lang}>
         <div class="top">
           <p class="label">{shown.reading.title}</p>
-          {#if lang}<button class="icon-btn" aria-label={t('Read it to me')} onclick={() => shown?.kind === 'story' && speak(shown.reading.passage, lang)}><Icon name="sound" /></button>{/if}
+          {#if lang && voiced}<button class="icon-btn" aria-label={t('Read it to me')} onclick={() => shown?.kind === 'story' && speak(shown.reading.passage, lang)}><Icon name="sound" /></button>{/if}
         </div>
         <p class="text">
           {#each tokens(shown.reading.passage) as tk, i (i)}{#if tk.word}<button class="tok" class:new={!tk.known} onclick={() => tap(tk.t)}>{tk.t}</button>{:else}{tk.t}{/if}{/each}
@@ -178,7 +183,7 @@
           <li class="card" {lang}>
             <p class="text">
               {#each tokens(s.text) as tk, j (j)}{#if tk.word}<button class="tok" class:new={!tk.known} onclick={() => tap(tk.t)}>{tk.t}</button>{:else}{tk.t}{/if}{/each}
-              {#if lang}<button class="icon-btn small-btn" aria-label={t('Read it to me')} onclick={() => speak(s.text, lang)}><Icon name="sound" size={16} /></button>{/if}
+              {#if lang && voiced}<button class="icon-btn small-btn" aria-label={t('Read it to me')} onclick={() => speak(s.text, lang)}><Icon name="sound" size={16} /></button>{/if}
             </p>
             {#if revealed.has(i)}<p class="small">{s.translation}</p>{:else}<button class="link" onclick={() => (revealed = new Set([...revealed, i]))}>{t('Show the translation')}</button>{/if}
           </li>

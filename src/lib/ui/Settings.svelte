@@ -88,15 +88,15 @@
   const soundAbout = $derived(sounds === 'off' ? t('No sounds when you answer.') : t('{about}. Plays for right, nearly right and wrong answers, and at the end of a lesson.', { about: t(SOUND_SETS.find((s) => s.id === sounds)?.about ?? '') }));
   const reads: [AutoRead, string][] = [
     ['off', t('Off')],
-    ['question', t('Question')],
-    ['answer', t('Answer')],
+    ['question', t('As each card appears')],
+    ['answer', t('Once it’s answered')],
     ['both', t('Both')],
   ];
   const readAbout: Record<AutoRead, string> = {
     off: t('Cards are read only when you tap a speaker button.'),
-    question: t('Each question is read as its card opens.'),
-    answer: t('The answer is read once you check it.'),
-    both: t('The question as its card opens, and the answer once you check it.'),
+    question: t('What a card asks is read as it appears.'),
+    answer: t('What a card reveals is read once you’ve answered.'),
+    both: t('What a card asks as it appears, then what it reveals once you’ve answered.'),
   };
 
   let confirmErase = $state(false);
@@ -334,14 +334,14 @@
 
   <div class="group">
     <p class="label">{t('Reading aloud')}</p>
-    <div class="seg" role="group" aria-label={t('Read by itself')}>
+    <div class="seg grid2" role="group" aria-label={t('Read by itself')}>
       {#each reads as [value, name] (value)}
         <button aria-pressed={(data.settings.autoRead ?? 'off') === value} onclick={() => setAutoRead(value)}>{name}</button>
       {/each}
     </div>
     <p class="hint">
       {readAbout[data.settings.autoRead ?? 'off']}
-      {canSpeak() ? t('This applies to decks with Read aloud turned on in their options.') : t('This device offers no voices here.')}
+      {canSpeak() ? t('Only the languages a deck reads aloud are read, as chosen in its options under Read aloud.') : t('This device offers no voices here.')}
     </p>
   </div>
 
@@ -860,5 +860,23 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+  }
+  /* Read by themselves: four longer choices, two by two. */
+  .seg.grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .seg.grid2 button {
+    padding: 6px 8px;
+    line-height: 1.2;
+  }
+  .seg.grid2 button + button {
+    border-left: 0;
+  }
+  .seg.grid2 button:nth-child(even) {
+    border-left: 2px solid var(--line);
+  }
+  .seg.grid2 button:nth-child(n + 3) {
+    border-top: 2px solid var(--line);
   }
 </style>

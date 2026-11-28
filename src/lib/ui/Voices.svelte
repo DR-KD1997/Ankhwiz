@@ -113,35 +113,31 @@
       {@const value = shown(lang)}
       {@const v = PIPER_VOICES.find((x) => x.id === value)}
       <div class="lang">
-        <label class="row">
-          <span class="who">
-            <span class="flag big" aria-hidden="true">{flagOf(lang) || '🌐'}</span>
-            <span><strong>{langName(lang)}</strong><small>{nativeName(lang) ? `${nativeName(lang)} · ` : ''}{lang} · {chosen(lang) ? t('a downloaded voice') : t("this device's own voice")}</small></span>
-          </span>
+        <span class="who">
+          <span class="flag big" aria-hidden="true">{flagOf(lang) || '🌐'}</span>
+          <span><strong>{langName(lang)}</strong><small title={device[lang]?.names.length ? t('On this device: {x}', { x: device[lang].names.join(', ') }) : undefined}>{nativeName(lang) ? `${nativeName(lang)} · ` : ''}{lang} · {chosen(lang) ? t('a downloaded voice') : t("this device's own voice")}</small></span>
+        </span>
+        <div class="controls">
+          <button class="quiet try" disabled={!!busy || (!!v && !have.includes(v.id))} onclick={() => speak(sample(lang), lang)}><Icon name="sound" size={18} /> {t('Try')}</button>
+          {#if v && have.includes(v.id) && busy?.lang !== lang}
+            <button class="quiet" onclick={() => remove(lang, v.id)}>{t('Remove download')}</button>
+          {/if}
           <select aria-label={t('Voice for {lang}', { lang: langName(lang) })} {value} disabled={!!busy} onchange={(e) => pick(lang, e.currentTarget.value)}>
             <option value="device">{t('Device voice')}</option>
             {#each options as o (o.id)}<option value={o.id}>{o.name}{o.lang.toLowerCase() !== lang.toLowerCase() ? ` (${o.lang})` : ''}{have.includes(o.id) ? t(' · downloaded') : ` · ${o.mb} MB`}</option>{/each}
           </select>
-        </label>
+        </div>
         {#if busy?.lang === lang}
           <ProgressBar label={`Downloading ${Math.round(busy.done)} of about ${busy.total} MB`} value={busy.done / busy.total} />
         {:else if v && !have.includes(v.id)}
           <button class="quiet strong" onclick={() => download(lang, v.id)}><Icon name="download" size={18} /> {t('Download {name} (about {x} MB)', { name: v.name, x: v.mb + (have.length ? 0 : 30) })}</button>
           {#if !have.length}<p class="hint">{t('The first voice also brings the voice engine, about 30 MB, used by every downloaded voice.')}</p>{/if}
-        {:else if v}
-          <div class="pair">
-            <button class="quiet" onclick={() => speak(sample(lang), lang)}><Icon name="sound" size={18} /> {t('Try')}</button>
-            <button class="quiet" onclick={() => remove(lang, v.id)}>{t('Remove download')}</button>
-          </div>
-        {:else}
-          <button class="quiet try" onclick={() => speak(sample(lang), lang)}><Icon name="sound" size={18} /> {t('Try')}</button>
         {/if}
-        {#if device[lang]?.names.length}
-          <p class="hint">{t('On this device: {x}', { x: device[lang].names.join(', ') })}</p>
-        {:else if device[lang] && device[lang].ready === false && !chosen(lang)}
+        {#if device[lang] && device[lang].ready === false && !chosen(lang)}
           <p class="hint warn">{t('No voice for {lang} on this device yet. {x}{x2}', { lang: langName(lang), x: options.length ? t('Download one above, or add one in the system: ') : '', x2: voiceHelp() })}</p>
+        {:else if !options.length}
+          <p class="hint">{t('Ankhwiz has no downloadable voice for {lang} yet.', { lang: langName(lang) })}</p>
         {/if}
-        {#if !options.length}<p class="hint">{t('Ankhwiz has no downloadable voice for {lang} yet.', { lang: langName(lang) })}</p>{/if}
       </div>
     {/each}
     {#if error}<p class="hint bad" role="alert">{error}</p>{/if}
@@ -163,8 +159,10 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-top: 8px;
-    border-top: 1.5px solid var(--hair);
+    padding-top: 10px;
+  }
+  .lang + .lang {
+    border-top: 2px solid var(--hair);
   }
   .row {
     display: flex;
@@ -177,10 +175,11 @@
     flex-direction: column;
     min-width: 0;
   }
-  .row > .who {
-    flex-direction: row;
+  .who {
+    display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
   }
   .who > span:last-child {
     display: flex;
@@ -192,6 +191,16 @@
     width: 1.3em;
     text-align: center;
     flex: none;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .controls select {
+    flex: 0 1 50%;
+    max-width: none;
+    margin-left: auto;
   }
   .warn {
     color: var(--close-text);
@@ -221,10 +230,6 @@
     background: var(--surface);
     color: var(--text);
   }
-  .pair {
-    display: flex;
-    gap: 10px;
-  }
   .quiet {
     min-height: 44px;
     display: inline-flex;
@@ -235,11 +240,7 @@
   .strong {
     font-weight: 600;
   }
-  .pair button {
-    flex: 1;
-  }
   .try {
-    align-self: flex-start;
     padding: 0 14px;
   }
 </style>

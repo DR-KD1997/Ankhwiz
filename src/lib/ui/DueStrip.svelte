@@ -96,8 +96,8 @@
     min-height: 44px;
     padding: 0 14px;
     border: 2px solid var(--line);
-    background: var(--emerald);
-    color: var(--surface);
+    background: var(--go-bg);
+    color: var(--go-text);
     font-family: var(--button);
     font-size: 16px;
     font-weight: 600;
@@ -110,8 +110,9 @@
   .study-all b {
     min-width: 22px;
     padding: 0 6px;
-    background: var(--badge-bg);
-    color: var(--text);
+    border: 2px solid var(--go-line);
+    background: var(--pill-bg);
+    color: var(--pill-text);
     font-family: var(--body);
     font-size: 14px;
     text-align: center;
@@ -159,8 +160,8 @@
   }
   .due {
     padding: 1px 7px;
-    background: var(--badge-bg);
-    color: var(--text);
+    background: var(--pill-bg);
+    color: var(--pill-text);
   }
   .ok {
     color: var(--muted);

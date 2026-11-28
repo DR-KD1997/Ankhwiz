@@ -68,3 +68,40 @@
 1535|Relâche pour déplacer « {name} » ici
 1536|Fais glisser « {name} » sur une matière ou un thème
 1537|Déplacer un paquet ne change jamais ses cartes ni ta progression. Tu peux aussi maintenir un paquet dans les Listes de la bibliothèque et le faire glisser vers une autre matière ou un autre thème.
+1538|la langue de l’appareil
+1539|Tu entends {x} comme question, puis encore après ta réponse.
+1540|Tu entends {x} comme question, puis {y} après ta réponse.
+1541|Tu entends {x} comme question.
+1542|Tu entends {y} après ta réponse.
+1543|Rien tout seul. Touche un bouton haut-parleur pour entendre {x} ou {y}.
+1544|Rien tout seul. Touche un bouton haut-parleur pour entendre {x}.
+1545|Rien n’est lu à voix haute.
+1546|Un bouton haut-parleur à côté de chaque champ, avec les voix de cet appareil
+1547|Champ question · {x}
+1548|Ici, sa case lit tout ce qu’une carte demande. Chaque champ reste lu dans sa propre langue.
+1549|Lu dans cette langue partout où il apparaît. Sur les cartes inversées, il sert de réponse.
+1550|Lu dans cette langue partout où il apparaît.
+1551|Langue du champ question
+1552|Essayer la voix du champ question
+1553|Champ réponse · {x}
+1554|Ici, sa case lit tout ce qu’une carte révèle. Chaque champ reste lu dans sa propre langue.
+1555|Lu dans cette langue partout où il apparaît. Sur les cartes inversées, il sert de question.
+1556|Langue du champ réponse
+1557|Essayer la voix du champ réponse
+1558|Sur les cartes inversées, lire
+1559|La première case lit ce qui est demandé et la seconde ce qui est révélé, sur chaque carte.
+1560|Chaque case garde sa langue sur les deux sortes de cartes : tu entends une seule langue, quel que soit le sens de la carte.
+1561|Les mêmes langues
+1562|Ce qui est demandé
+1563|Ce que tu vas entendre
+1564|Cartes normales
+1565|Chaque carte
+1566|Cartes inversées
+1567|Pour que les cartes soient lues toutes seules, choisis quand dans Réglages › Lecture à voix haute.
+1568|Ce paquet ne lit aucun des champs à voix haute (Options du paquet › Lecture à voix haute), donc seules les cartes avec leur propre son peuvent servir.
+1569|À l’apparition de chaque carte
+1570|Une fois répondu
+1571|Ce qu’une carte demande est lu dès qu’elle apparaît.
+1572|Ce qu’une carte révèle est lu une fois que tu as répondu.
+1573|Ce qu’une carte demande dès qu’elle apparaît, puis ce qu’elle révèle une fois que tu as répondu.
+1574|Seules les langues qu’un paquet lit à voix haute sont lues, comme choisi dans ses options sous Lecture à voix haute.

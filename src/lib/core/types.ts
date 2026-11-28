@@ -152,7 +152,8 @@ export interface Look {
   speak: 'off' | 'on';
   /** Words in quotes are read in this language; the rest in the field's own. Empty or missing: off. */
   quoteLang?: string;
-  /** With reading aloud on: read the question side, and the answer side. Missing before 0.7.0: both. */
+  /** With reading aloud on: read the question field, and the answer field (or, with reverseRead
+   *  'side', what is asked and what is revealed). Missing before 0.7.0: both. */
   speakQuestion?: boolean;
   speakAnswer?: boolean;
   /** Pictures with the question and extra fields. Missing before 0.7.1: centred. */
@@ -161,6 +162,10 @@ export interface Look {
   furigana?: '' | 'fade' | 'always' | 'tap' | 'never';
   /** Reading cards answered in kana. Missing: off. */
   readingCards?: 'off' | 'firm' | 'start';
+  /** What the read-aloud boxes mean on reverse cards. Missing or '': each box is its field's
+   *  language, wherever that field appears. 'side': the first box reads what is asked, the second
+   *  what is revealed. */
+  reverseRead?: '' | 'side';
 }
 
 export interface DeckOptions {

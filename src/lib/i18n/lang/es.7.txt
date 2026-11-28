@@ -68,3 +68,40 @@
 1535|Suelta para mover «{name}» aquí
 1536|Arrastra «{name}» a una materia o un tema
 1537|Mover un mazo nunca cambia sus tarjetas ni tu progreso. También puedes mantener pulsado un mazo en las Listas de la biblioteca y arrastrarlo a otra materia o tema.
+1538|el idioma del dispositivo
+1539|Oyes {x} como pregunta, y otra vez después de responder.
+1540|Oyes {x} como pregunta y luego {y} después de responder.
+1541|Oyes {x} como pregunta.
+1542|Oyes {y} después de responder.
+1543|Nada por sí solo. Toca un botón de altavoz para oír {x} o {y}.
+1544|Nada por sí solo. Toca un botón de altavoz para oír {x}.
+1545|No se lee nada en voz alta.
+1546|Un botón de altavoz junto a cada campo, con las voces propias de este dispositivo
+1547|Campo de la pregunta · {x}
+1548|Aquí su casilla lee lo que pregunte una tarjeta. Cada campo se sigue leyendo en su propio idioma.
+1549|Se lee en este idioma dondequiera que aparezca. En las tarjetas inversas es la respuesta.
+1550|Se lee en este idioma dondequiera que aparezca.
+1551|Idioma del campo de la pregunta
+1552|Probar la voz del campo de la pregunta
+1553|Campo de la respuesta · {x}
+1554|Aquí su casilla lee lo que revele una tarjeta. Cada campo se sigue leyendo en su propio idioma.
+1555|Se lee en este idioma dondequiera que aparezca. En las tarjetas inversas es la pregunta.
+1556|Idioma del campo de la respuesta
+1557|Probar la voz del campo de la respuesta
+1558|En las tarjetas inversas, leer
+1559|La primera casilla lee lo que se pregunta y la segunda lo que se revela, en todas las tarjetas.
+1560|Cada casilla mantiene su idioma en los dos tipos de tarjeta, así oyes un idioma vaya como vaya la tarjeta.
+1561|Los mismos idiomas
+1562|Lo que se pregunte
+1563|Lo que vas a oír
+1564|Tarjetas normales
+1565|Todas las tarjetas
+1566|Tarjetas inversas
+1567|Para que las tarjetas se lean solas mientras avanzas, elige cuándo en Ajustes › Lectura en voz alta.
+1568|Este mazo no lee en voz alta ninguno de los campos (Opciones del mazo › Leer en voz alta), así que solo sirven las tarjetas con sonido propio.
+1569|Al aparecer cada tarjeta
+1570|Al responderla
+1571|Lo que pregunta una tarjeta se lee al aparecer.
+1572|Lo que revela una tarjeta se lee cuando has respondido.
+1573|Lo que pregunta una tarjeta al aparecer, y luego lo que revela cuando has respondido.
+1574|Solo se leen los idiomas que lee un mazo, según lo elegido en sus opciones en Leer en voz alta.

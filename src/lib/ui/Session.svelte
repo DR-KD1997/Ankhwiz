@@ -22,6 +22,7 @@
   import AnswerExtras from './AnswerExtras.svelte';
   import { mediaToken, mediaUrl, plainText } from '../media';
   import { kanaOf, plainOf, readingWords, romajiToKana } from '../furigana';
+  import { cardVoices, fieldOn } from '../readAloud';
   import Furi, { setFurigana } from './Furi.svelte';
   import Media from './Media.svelte';
   import Picture from './Picture.svelte';
@@ -37,6 +38,16 @@
   let selected = $state<string | null>(null);
   let typed = $state('');
   let done = $state(false);
+  // The card's own scroll area: back to the top for each card, and down to the
+  // verdict once a card is answered, so it shows just above Check/Continue.
+  let scroller = $state<HTMLDivElement | null>(null);
+  $effect(() => {
+    void s.index;
+    scroller?.scrollTo({ top: 0 });
+  });
+  $effect(() => {
+    if (done && scroller) requestAnimationFrame(() => scroller?.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' }));
+  });
   let result = $state<{ correct: boolean; promoted: boolean } | null>(null);
   let typoUsed = $state(false);
   let sawRed = $state(false);
@@ -64,14 +75,15 @@
   // turns it on; Settings can also have them read by themselves. The question
   // and answer fields may be in different languages, swapped on reverse cards.
   const voice = $derived(look.speak !== 'off' && canSpeak());
-  // Which fields are read aloud: the deck may read only its question field or
-  // only its answer field. On a reverse card the answer field is asked.
-  const voiceQ = $derived(voice && (!ex ? true : (ex.reverse ? look.speakAnswer : look.speakQuestion) !== false));
-  const voiceA = $derived(voice && (!ex ? true : (ex.reverse || ex.cloze || ex.picture ? look.speakQuestion : look.speakAnswer) !== false));
+  // What is asked and what is revealed each come from a field, read in that
+  // field's language; whether each is read follows the deck's boxes (see readAloud.ts).
+  const voices = $derived(cardVoices(look, ex));
+  const voiceQ = $derived(voice && voices.qOn);
+  const voiceA = $derived(voice && voices.aOn);
   const autoRead = $derived(data.settings.autoRead ?? 'off');
-  const qLang = $derived(!ex ? look.lang : ex.reverse ? look.langBack || look.lang : look.lang);
-  const answerLang = (e: Exercise) => (e.reverse || e.cloze || e.picture ? look.lang : look.langBack || look.lang);
-  const aLang = $derived(!ex ? look.lang : answerLang(ex));
+  const qLang = $derived(voices.qLang);
+  const answerLang = (e: Exercise) => cardVoices(look, e).aLang;
+  const aLang = $derived(voices.aLang);
   let voiceNote = $state('');
   // Words marked with their own language in the card editor, and the deck's quote rule.
   const marks = $derived(ex ? (deck.notes[ex.noteId]?.voices ?? []) : []);
@@ -591,6 +603,7 @@
 
 <section
   class="session font-{look.font}"
+  class:pinned={!s.finished && !!ex}
   style="--scale: {scale}"
   dir={look.rtl ? 'rtl' : undefined}
   aria-live="polite"
@@ -668,6 +681,7 @@
       </div>{/if}
     </div>
 
+    <div class="scroll" bind:this={scroller}>
     <div class="head" class:hidden={!!pick}>
       <p class="label" data-tour="stage">
         {where}{fromLesson && !testing ? ` · ${fromLesson}` : ''} · {stageWord}
@@ -693,7 +707,7 @@
     {#if pick}
       <PickAllRound question={pick} onDone={() => ((pick = null), next())} />
     {:else if contrast}
-      <SideBySide known={contrast.known} fresh={contrast.fresh} note={contrast.note} canSpeak={voiceQ} {say} {qLang} onDone={() => (contrastSeen = new Set([...contrastSeen, ex.cardId]))} />
+      <SideBySide known={contrast.known} fresh={contrast.fresh} note={contrast.note} canSpeak={voice && fieldOn(look, 'front')} {say} qLang={look.lang} onDone={() => (contrastSeen = new Set([...contrastSeen, ex.cardId]))} />
     {:else if ex.kind === 'meet'}
       <div class="meet card">
         {#if meetFront}
@@ -912,6 +926,9 @@
 
     {/if}
 
+    </div>
+
+    <div class="foot">
     {#if mode === 'full'}
       <div class="thoth-row">
         <div class="portrait"><Thoth size={84} portrait {cue} mood={marking || explaining ? 'think' : 'idle'} /></div>
@@ -922,6 +939,7 @@
     {#if !pick && !contrast && ((ex.kind !== 'free' && ex.kind !== 'self') || done)}
       <button class="primary" data-tour="act" disabled={!canAct || judging} onclick={act}>{actionLabel}</button>
     {/if}
+    </div>
   {/if}
   {#if rightToo && ex}
     <div class="sheet-back" role="presentation" onclick={() => (rightToo = false)}></div>
@@ -975,6 +993,39 @@
   .grow {
     flex: 1;
     min-height: 4px;
+  }
+  /* In a card, the top bar and the foot (Thoth and Check/Continue) stay put;
+     only the card between them scrolls when it grows. */
+  .session.pinned {
+    flex: none;
+    height: 100dvh;
+    min-height: 0;
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+  }
+  .scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .pinned .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0 -6px;
+    padding: 4px 6px 8px;
+  }
+  .foot {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pinned .foot {
+    flex: none;
+  }
+  .foot:empty {
+    display: none;
   }
   .top {
     display: flex;

@@ -68,3 +68,40 @@
 1535|“{name}” destesini buraya taşımak için bırak
 1536|“{name}” destesini bir ders ya da konunun üstüne sürükle
 1537|Bir desteyi taşımak kartlarını ya da ilerlemeni asla değiştirmez. Kütüphanenin Listeler görünümünde bir desteye basılı tutup başka bir ders ya da konuya da sürükleyebilirsin.
+1538|cihazın dili
+1539|Soru olarak {x} duyarsın, cevapladıktan sonra bir kez daha.
+1540|Soru olarak {x}, cevapladıktan sonra {y} duyarsın.
+1541|Soru olarak {x} duyarsın.
+1542|Cevapladıktan sonra {y} duyarsın.
+1543|Kendiliğinden bir şey okunmaz. {x} ya da {y} duymak için bir hoparlör düğmesine dokun.
+1544|Kendiliğinden bir şey okunmaz. {x} duymak için bir hoparlör düğmesine dokun.
+1545|Hiçbir şey sesli okunmaz.
+1546|Her alanın yanında bir hoparlör düğmesi, bu cihazın kendi sesleriyle
+1547|Soru alanı · {x}
+1548|Burada kutusu, kartın sorduğu her şeyi okur. Her alan yine kendi dilinde okunur.
+1549|Nerede görünürse görünsün bu dilde okunur. Ters kartlarda cevap olarak sorulur.
+1550|Nerede görünürse görünsün bu dilde okunur.
+1551|Soru alanının dili
+1552|Soru alanının sesini dene
+1553|Cevap alanı · {x}
+1554|Burada kutusu, kartın gösterdiği her şeyi okur. Her alan yine kendi dilinde okunur.
+1555|Nerede görünürse görünsün bu dilde okunur. Ters kartlarda soru olarak sorulur.
+1556|Cevap alanının dili
+1557|Cevap alanının sesini dene
+1558|Ters kartlarda oku
+1559|Her kartta ilk kutu sorulanı, ikincisi gösterileni okur.
+1560|Her kutu iki tür kartta da kendi dilini korur; böylece kart hangi yönde gelirse gelsin tek bir dili duyarsın.
+1561|Aynı diller
+1562|Ne sorulursa
+1563|Ne duyacaksın
+1564|Normal kartlar
+1565|Her kart
+1566|Ters kartlar
+1567|Kartların sen ilerlerken kendiliğinden okunması için ne zaman olacağını Ayarlar › Sesli okuma'dan seç.
+1568|Bu deste iki alanı da sesli okumuyor (Deste seçenekleri › Sesli okuma), bu yüzden sadece kendi sesi olan kartlar kullanılabilir.
+1569|Her kart göründüğünde
+1570|Cevaplandığında
+1571|Kartın sorduğu şey, kart göründüğünde okunur.
+1572|Kartın gösterdiği şey, sen cevapladıktan sonra okunur.
+1573|Kartın sorduğu şey göründüğünde, gösterdiği şey de sen cevapladıktan sonra okunur.
+1574|Yalnızca destenin sesli okuduğu diller okunur; bunu destenin seçeneklerinde Sesli okuma altından seçersin.
