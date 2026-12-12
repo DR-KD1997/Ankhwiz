@@ -11,6 +11,7 @@ import type {
   Deck,
   DeckOptions,
   DeckStats,
+  FitResult,
   Edit,
   AnkiExport,
   ProposedChanges,
@@ -257,6 +258,7 @@ export const pathView = (deck: Deck, progress: Progress) =>
   call<{ view: DeckView; testable: string[] }>('pathView', { deck, progress });
 export const noteLessons = (deck: Deck) => call<Record<string, string>>('noteLessons', { deck });
 export const deckStats = (deck: Deck, progress: Progress) => call<DeckStats>('deckStats', { deck, progress });
+export const fitFsrs = (deck: Deck, progress: Progress) => call<FitResult>('fitFsrs', { deck, progress });
 export const defaultOptions = () => call<DeckOptions>('defaultOptions');
 export const applyEdits = (deck: Deck, edits: Edit[], ai = false) =>
   withAnki(deck, call<{ deck: Deck; added: string[]; removed: string[]; skipped: number }>('applyEdits', { deck, edits, ai }));

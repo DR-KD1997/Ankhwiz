@@ -23,6 +23,9 @@
   import Settings from './lib/ui/Settings.svelte';
   import UpdatePrompt from './lib/ui/UpdatePrompt.svelte';
   import Tour from './lib/ui/Tour.svelte';
+  import LookupSheet from './lib/ui/LookupSheet.svelte';
+  import ConnectAsk from './lib/ui/ConnectAsk.svelte';
+  import { closeLookup, lookupState } from './lib/lookup.svelte';
   import { data, deckLoaded, goLibrary, ui } from './lib/store.svelte';
 
   let width = $state(window.innerWidth);
@@ -71,7 +74,8 @@
 {:else}
   <Library />
 {/if}
-{#if ui.ready && !ui.failed}<UpdatePrompt /><Tour /><ShareSheet />{/if}
+{#if ui.ready && !ui.failed}<UpdatePrompt /><Tour /><ShareSheet /><ConnectAsk />{/if}
+{#if lookupState.open}{@const o = lookupState.open}{#key o}<LookupSheet text={o.text} sentence={o.sentence} lang={o.lang} deckId={o.deckId} asked={o.asked} onHelped={o.onHelped} onClose={closeLookup} />{/key}{/if}
 {/key}
 
 <style>

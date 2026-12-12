@@ -7,6 +7,8 @@
   import { dropPackage, importAnkh, readPackage, type AnkiPackage } from '../exporting';
   import ImportMap from './ImportMap.svelte';
   import { parseList } from '../import/paste';
+  import { readTable, type Table } from '../import/csv';
+  import CsvImport from './CsvImport.svelte';
   import {
     addBuiltDeck,
     addEmptyDeck,
@@ -105,6 +107,8 @@
     };
   }
 
+  let csv = $state<{ table: Table; name: string } | null>(null);
+
   async function onFile(e: Event) {
     const input = e.currentTarget as HTMLInputElement;
     const file = input.files?.[0];
@@ -117,7 +121,11 @@
       // Let the bar show before the file is read in one long step.
       await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
       const bytes = new Uint8Array(await file.arrayBuffer());
-      if (/\.ankh$/i.test(file.name)) {
+      if (/\.(csv|tsv|txt)$/i.test(file.name)) {
+        const table = readTable(new TextDecoder().decode(bytes));
+        if (!table.rows.length) throw new Error('No rows found in that file.');
+        csv = { table, name: file.name };
+      } else if (/\.ankh$/i.test(file.name)) {
         const id = await importAnkh(bytes);
         report(data.decks[id].name, Object.keys(data.decks[id].notes).length, 0, id);
       } else {
@@ -224,10 +232,10 @@
   <div class="group">
     {#if reminderText}<p class="reminder"><Icon name="bell" size={16} /> {reminderText}</p>{/if}
     <p class="label">{t('Add a deck')}</p>
-    <input bind:this={picker} type="file" accept=".apkg,.ankh" hidden onchange={onFile} />
+    <input bind:this={picker} type="file" accept=".apkg,.ankh,.csv,.tsv,.txt,text/csv,text/plain" hidden onchange={onFile} />
     <div class="adds">
       <button class="quiet" disabled={busy} onclick={() => picker?.click()}>
-        <Icon name="plus" size={18} /> {busy ? t('Reading…') : t('Import a deck (.apkg or .ankh)')}
+        <Icon name="plus" size={18} /> {busy ? t('Reading…') : t('Import a deck (.apkg, .ankh, .csv or .txt)')}
       </button>
       {#if busy && readingName}<ProgressBar label={`Reading ${readingName}…`} />{/if}
       <button class="quiet" aria-expanded={building} onclick={() => (building = !building)}><Icon name="plus" size={18} /> {t('Build a deck')}</button>
@@ -254,6 +262,19 @@
             ui.aiTab = 'improve';
             openPanel('ai');
           }
+        }}
+      />
+    {/if}
+
+    {#if csv}
+      <CsvImport
+        table={csv.table}
+        fileName={csv.name}
+        onCancel={() => (csv = null)}
+        onDone={(name, r) => {
+          const id = addFromRows(name, r.rows);
+          csv = null;
+          report(name, r.rows.length, r.skipped, id);
         }}
       />
     {/if}

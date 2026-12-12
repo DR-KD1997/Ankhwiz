@@ -3,7 +3,7 @@
   // Anki's names appear as small hints for people who know them.
   import { limits } from '../core';
   import type { Look } from '../core/types';
-  import { exportAnkh, exportApkg } from '../exporting';
+  import { exportAnkh, exportApkg, exportTable } from '../exporting';
   import { canSpeak, hasVoice, speak, voiceHelp } from '../speech';
   import {
     copyOptionsToAll,
@@ -111,11 +111,18 @@
     return t('Nothing is read aloud.');
   }
 
-  async function run(kind: 'apkg' | 'ankh') {
+  const cssPresets = [
+    { name: t('Larger question'), css: '.question { font-size: 1.3em !important; }' },
+    { name: t('Serif type'), css: '.question, .answer, .option { font-family: Georgia, "Times New Roman", serif !important; }' },
+    { name: t('Answer in green'), css: '.answer { color: #2e7d5b !important; }' },
+    { name: t('Roomier options'), css: '.option { padding-block: 18px !important; }' },
+  ];
+
+  async function run(kind: 'apkg' | 'ankh' | 'csv' | 'txt') {
     exporting = kind;
     message = '';
     try {
-      message = kind === 'apkg' ? await exportApkg(deck.id, withProgress) : await exportAnkh(deck.id, withProgress);
+      message = kind === 'apkg' ? await exportApkg(deck.id, withProgress) : kind === 'ankh' ? await exportAnkh(deck.id, withProgress) : await exportTable(deck.id, kind, withProgress);
     } catch (e) {
       message = e instanceof Error ? t(e.message) : t('The deck could not be exported.');
     } finally {
@@ -191,6 +198,7 @@
       <span class="ends"><small>{t('Review less')}</small><small>{t('Remember more')}</small></span>
       <p>{t('Cards come back when you are likely to still remember {pct}% of them. Higher means more reviews. (Anki: desired retention)', { pct })}</p>
     </div>
+    <p class="hint">{o.fsrs ? t('Timing fitted to your own answers. Statistics can fit it again or go back to the standard settings.') : t('Timing uses the standard settings. Once you have enough typed answers, Statistics can fit it to how you remember.')}</p>
   </div>
 
   <div class="group" id="deck-place">
@@ -370,6 +378,19 @@
     {/if}
   </div>
 
+  <div class="group" id="deck-style">
+    <p class="label">{t('Card style')}</p>
+    <div class="cssbox plain">
+      <p class="hint">{t('Your own CSS for this deck’s lesson cards. It can change type, colours, sizes and spacing; scripts and outside files are not used.')}</p>
+      <div class="chips">
+        {#each cssPresets as p (p.name)}<button class="chip" onclick={() => look({ cardCss: ((o.look.cardCss ?? '').trim() + '\n' + p.css).trim() })}>+ {p.name}</button>{/each}
+      </div>
+      <textarea class="input mono" rows="6" spellcheck="false" aria-label={t('Card style (CSS)')} placeholder={'.question { font-size: 1.2em; }\n.answer { color: #14513f; }'} value={o.look.cardCss ?? ''} onchange={(e) => look({ cardCss: e.currentTarget.value })}></textarea>
+      <p class="hint">{t('Parts you can style: .question, .answer, .option, .extra, .meet. Use !important to win over Ankhwiz’s own styles.')}</p>
+      {#if o.look.cardCss}<button class="link" onclick={() => look({ cardCss: '' })}>{t('Clear the style')}</button>{/if}
+    </div>
+  </div>
+
   {#if japanese}
     <div class="group">
       <p class="label">{t('Readings')}</p>
@@ -391,6 +412,14 @@
       <button class="quiet" disabled={!!exporting} onclick={() => run('ankh')}>
         <Icon name="download" size={18} />
         <span><strong>{exporting === 'ankh' ? t('Exporting…') : t('For Ankhwiz (.ankh)')}</strong><small>{t('Everything, exactly as it is here')}</small></span>
+      </button>
+      <button class="quiet" disabled={!!exporting} onclick={() => run('csv')}>
+        <Icon name="download" size={18} />
+        <span><strong>{exporting === 'csv' ? t('Exporting…') : t('Spreadsheet (.csv)')}</strong><small>{t('One note per row, for Excel, Sheets or Numbers')}</small></span>
+      </button>
+      <button class="quiet" disabled={!!exporting} onclick={() => run('txt')}>
+        <Icon name="download" size={18} />
+        <span><strong>{exporting === 'txt' ? t('Exporting…') : t('Text (.txt)')}</strong><small>{t('Tab-separated, for Anki\'s text import and other apps')}</small></span>
       </button>
     </div>
     {#if message}<p class="hint" role="status">{message}</p>{/if}
@@ -744,5 +773,31 @@
   .seg-mini button[aria-checked='true'] {
     background: var(--emerald);
     color: var(--surface);
+  }
+  .cssbox {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+  .cssbox .mono {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    min-height: 110px;
+  }
+  .cssbox .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cssbox .chip {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
   }
 </style>

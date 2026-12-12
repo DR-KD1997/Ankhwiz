@@ -3917,7 +3917,8 @@
  {
   "text": "Progress",
   "kind": "text",
-  "where": "src/lib/ui/Path.svelte"
+  "where": "src/lib/ui/Path.svelte",
+  "unused": true
  },
  {
   "text": "Practice{x}",
@@ -4327,17 +4328,20 @@
  {
   "text": "Tmrw",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "Met",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "of {total} cards",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "Remembered",
@@ -4347,12 +4351,14 @@
  {
   "text": "last 30 days, {answers30} answers",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "best {best}",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "Cards by stage",
@@ -4367,32 +4373,38 @@
  {
   "text": "The week ahead",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "Reviews due over the next seven days: {x}",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "Days studied · last 12 weeks",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "{length} days studied in the last 12 weeks",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "Missed twice or more (Anki: leeches). Practise them, or let Thoth suggest better answers and wrong options.",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "{lapses} wrong",
   "kind": "text",
-  "where": "src/lib/ui/Progress.svelte"
+  "where": "src/lib/ui/Progress.svelte",
+  "unused": true
  },
  {
   "text": "Practise them",
@@ -7026,7 +7038,8 @@
  {
   "text": "Import a deck (.apkg or .ankh)",
   "kind": "text",
-  "where": "src/lib/ui/Library.svelte"
+  "where": "src/lib/ui/Library.svelte",
+  "unused": true
  },
  {
   "text": "One try a day: come back tomorrow",
@@ -7895,5 +7908,985 @@
   "text": "Only the languages a deck reads aloud are read, as chosen in its options under Read aloud.",
   "kind": "text",
   "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "{n} notes exported. {where}",
+  "kind": "plural:{n} note exported. {where}",
+  "where": "src/lib/exporting.ts"
+ },
+ {
+  "text": "From reading",
+  "kind": "text",
+  "where": "src/lib/mining.ts"
+ },
+ {
+  "text": "the deck you have open, or “From reading”",
+  "kind": "text",
+  "where": "src/lib/ui/ConnectAsk.svelte"
+ },
+ {
+  "text": "An app on this device",
+  "kind": "text",
+  "where": "src/lib/ui/ConnectAsk.svelte"
+ },
+ {
+  "text": "Let {site} add cards?",
+  "kind": "text",
+  "where": "src/lib/ui/ConnectAsk.svelte"
+ },
+ {
+  "text": "It is using the dictionary connection (the same way it talks to Anki). Cards it sends go to {deck}, in a lesson called “New from reading”. You can take this back in Settings › Dictionary connection.",
+  "kind": "text",
+  "where": "src/lib/ui/ConnectAsk.svelte"
+ },
+ {
+  "text": "Allow",
+  "kind": "text",
+  "where": "src/lib/ui/ConnectAsk.svelte"
+ },
+ {
+  "text": "Label added to {n} cards.",
+  "kind": "plural:Label added to {n} card.",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Label “{l}” removed.",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "{n} cards moved.",
+  "kind": "plural:{n} card moved.",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "{n} cards will not be asked until resumed.",
+  "kind": "plural:{n} card will not be asked until resumed.",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "{n} cards resumed.",
+  "kind": "plural:{n} card resumed.",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Before removing {n} cards",
+  "kind": "plural:Before removing {n} card",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "{n} cards removed. A backup was made first.",
+  "kind": "plural:{n} card removed. A backup was made first.",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Before replacing “{a}” with “{b}”",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Replaced in {n} cards. A backup was made first.",
+  "kind": "plural:Replaced in {n} card. A backup was made first.",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Record",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Search words",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "both words, anywhere",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "together",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "leave out",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "question",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "answer",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "extra",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Questions written twice",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Done choosing",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Choose cards",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Find and replace",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Chosen cards",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "{n} cards chosen",
+  "kind": "plural:{n} card chosen",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Choose all {n} shown",
+  "kind": "plural:Choose all {n} shown",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "New or existing label",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Label to add",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Add label",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Remove:",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Move to lesson",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Move to lesson…",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Remove {n} cards",
+  "kind": "plural:Remove {n} card",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Keep them",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Find",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Replace with",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Where",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Question, answer and extra",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Answer and also accepted",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Match capitals",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "In the chosen cards.",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "In the cards shown by the search and filters.",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "{n} cards will change.",
+  "kind": "plural:{n} card will change.",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Replace in {n} cards",
+  "kind": "plural:Replace in {n} card",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "Leave out",
+  "kind": "text",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "Import {file}",
+  "kind": "text",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "The first row holds headings",
+  "kind": "text",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "Column {n}",
+  "kind": "text",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "What column {n} holds",
+  "kind": "text",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "Several answers or wrong options in one cell can be separated with | or ;. Labels are separated by spaces. A Unit column groups notes into units.",
+  "kind": "text",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "First notes",
+  "kind": "text",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "{n} notes will be made.",
+  "kind": "plural:{n} note will be made.",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "{n} rows have no question or answer and are left out.",
+  "kind": "plural:{n} row has no question or answer and is left out.",
+  "where": "src/lib/ui/CsvImport.svelte"
+ },
+ {
+  "text": "Larger question",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Serif type",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Answer in green",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Roomier options",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Timing fitted to your own answers. Statistics can fit it again or go back to the standard settings.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Timing uses the standard settings. Once you have enough typed answers, Statistics can fit it to how you remember.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Card style",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Your own CSS for this deck’s lesson cards. It can change type, colours, sizes and spacing; scripts and outside files are not used.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Card style (CSS)",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Parts you can style: .question, .answer, .option, .extra, .meet. Use !important to win over Ankhwiz’s own styles.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Clear the style",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Spreadsheet (.csv)",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "One note per row, for Excel, Sheets or Numbers",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Text (.txt)",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Tab-separated, for Anki's text import and other apps",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Look up {word}",
+  "kind": "text",
+  "where": "src/lib/ui/Dictation.svelte"
+ },
+ {
+  "text": "Import a deck (.apkg, .ankh, .csv or .txt)",
+  "kind": "text",
+  "where": "src/lib/ui/Library.svelte"
+ },
+ {
+  "text": "“{title}” added: {n} entries.",
+  "kind": "plural:“{title}” added: {n} entry.",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "That file could not be read as a dictionary.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Word look-up",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Tap a word to look it up",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "In questions, answers, stories and dictation. Shows your own cards first, then your dictionaries, then Thoth’s meaning in that sentence.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Thoth’s meaning in the sentence",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "When I ask",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "By itself when unsure",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Thoth answers by himself when your dictionaries have no entry or several meanings. Each answer uses your AI connection.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Thoth answers only when you tap Ask Thoth. Your deck and dictionaries work without an AI connection.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Words the card asks about",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Count as help",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Wait for the answer",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Looking up the card’s own question or answer warns first, then counts as help: the card does not move up a stage.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "The card’s own question and answer can be looked up only once you’ve answered.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Dictionaries",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "{n} entries",
+  "kind": "plural:{n} entry",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "No dictionaries yet. Look-up still finds words on your own cards, and Thoth can explain any word.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Adding… {p}%",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Add a dictionary (.zip)",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Dictionaries made for Yomitan work here, such as JMdict for Japanese or the Wiktionary dictionaries for many languages. They stay on this device.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Dictionary connection",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Let dictionary tools add cards",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Yomitan, asbplayer and other tools that add cards to Anki through AnkiConnect can add them to Ankhwiz instead. Only on this device.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Could not start: {error}. Another app (Anki with AnkiConnect, perhaps) may be using port {port}.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Listening at {address}. In the tool, choose AnkiConnect with this address.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "{n} cards added so far.",
+  "kind": "plural:{n} card added so far.",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Port",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "8765 is the one tools expect. Change it only if Anki runs here too.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "New cards go to",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "In a lesson called “{unit}”. A tool can also choose a deck by name.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "The deck the tool chooses",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Sites allowed",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Browser extensions and apps on this device can connect. A web page is asked about first.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSettings.svelte"
+ },
+ {
+  "text": "Thoth could not answer.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Added to “{unit}”.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "New from reading",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "The card needs a question and an answer.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Close look-up",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Look-up: {word}",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "That’s part of the question",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Looking up the words a card asks about is off during questions (Settings › Word look-up). It opens once you’ve answered.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Back to the question",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Looking up <strong>{word}</strong> now counts as help, so this card won’t move up a stage, just as when you peek at a hidden reading.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Keep trying",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Show it anyway",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "from {word}",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Hear it",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Counted as help on this card",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "In your deck",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Dictionary",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Not in your dictionaries.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "No dictionaries yet. Settings › Word look-up can import one (Yomitan format).",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Thoth · in this sentence",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Ask Thoth what it means here",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "uses your AI connection",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Connect an AI service in Settings to ask Thoth about a word in its sentence.",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "With the sentence: {s}",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Add as card, with this sentence",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Already in your deck",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Statistics",
+  "kind": "text",
+  "where": "src/lib/ui/Path.svelte"
+ },
+ {
+  "text": "today",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "tomorrow",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "{m} min",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "{h} h {m} min",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Not enough typed answers yet.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "The standard settings already suit your answers, so nothing changed.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Fitted. Predictions match your answers {gain}% better than the standard settings.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Month",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "3 months",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Year",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Statistics for",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Range",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "aim {x}%",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "{n} a day",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "{n} min a day",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "counted from 0.8.0",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Days studied",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "of {n} · streak {s}",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Remembered when typed",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "typed answers only",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Share of typed answers remembered, from {a} to {b}, against an aim of {c}",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "On or above your aim of {x}%.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "{a} remembered, under your aim of {x}%. Reviews come a little sooner when that happens.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "This fills in as you answer typed questions on days after you last saw a card.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Coming up",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "next 30 days",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Reviews due each day for the next 30 days: {x}",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "<strong>{n} reviews a day</strong> on average; the busiest is {day} ({m}).",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Nothing comes back in the next 30 days. New cards join as you meet them.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Scheduler: fitted to you",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Scheduler: standard settings",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Fitted on {date} from {n} typed answers.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "You have {n} typed answers, enough to fit the timing to how you remember.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Fitting needs {need} typed answers on days after a card was last seen; you have {n} so far.",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Fitting…",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Fit again",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Fit to me",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Use standard",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Days you studied",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "last 15 weeks",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Mon",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Wed",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Fri",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Sun",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Answers each day for the last 15 weeks; studied on {n} days",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "{n} answers",
+  "kind": "plural:{n} answer",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "40+ answers",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "each week",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Cards in each stage over 12 weeks; now {x}",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "12 weeks ago",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "This week",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Right first time, by stage",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Most often missed",
+  "kind": "text",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "{n} misses",
+  "kind": "plural:{n} miss",
+  "where": "src/lib/ui/Progress.svelte"
+ },
+ {
+  "text": "Ankhwiz may not use the microphone. Allow it in your device’s settings to record.",
+  "kind": "text",
+  "where": "src/lib/ui/RecordButton.svelte"
+ },
+ {
+  "text": "This device can’t record here.",
+  "kind": "text",
+  "where": "src/lib/ui/RecordButton.svelte"
+ },
+ {
+  "text": "The microphone could not be started.",
+  "kind": "text",
+  "where": "src/lib/ui/RecordButton.svelte"
+ },
+ {
+  "text": "Stop recording",
+  "kind": "text",
+  "where": "src/lib/ui/RecordButton.svelte"
+ },
+ {
+  "text": "Record yourself",
+  "kind": "text",
+  "where": "src/lib/ui/RecordButton.svelte"
+ },
+ {
+  "text": "Record yourself, then compare",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
  }
 ]

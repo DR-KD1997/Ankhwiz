@@ -1,6 +1,6 @@
 [package]
 name = "ankhwiz"
-version = "0.7.1+2"
+version = "0.8.0"
 description = "Ankhwiz desktop shell"
 authors = ["DR-KD1997"]
 license = "AGPL-3.0-or-later"
@@ -33,6 +33,12 @@ tauri-plugin-tts = "=0.2.1"
 ureq = "2"
 keyring = { version = "3", features = ["sync-secret-service", "windows-native"] }
 base64 = "0.22"
+# The dictionary connection (AnkiConnect protocol) on 127.0.0.1.
+tiny_http = "0.12"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Turning on the microphone in the Linux web view, for recording your voice.
+webkit2gtk = "=2.0.2"
 
 [profile.release]
 opt-level = "s"

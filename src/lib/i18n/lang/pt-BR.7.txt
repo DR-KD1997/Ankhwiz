@@ -105,3 +105,199 @@
 1572|O que o cartão revela é lido depois que você responde.
 1573|O que o cartão pergunta quando aparece, depois o que ele revela quando você responde.
 1574|Só são lidos os idiomas que um baralho lê em voz alta, como escolhido nas opções dele em Ler em voz alta.
+1575|{"one": "{n} nota exportada. {where}", "other": "{n} notas exportadas. {where}"}
+1576|Da leitura
+1577|o baralho que você tem aberto, ou “Da leitura”
+1578|Um app deste dispositivo
+1579|Deixar {site} adicionar cartões?
+1580|Ele está usando a conexão de dicionário (do mesmo jeito que fala com o Anki). Os cartões que ele enviar vão para {deck}, numa lição chamada “Novos da leitura”. Dá para desfazer isso em Configurações › Conexão de dicionário.
+1581|Permitir
+1582|{"one": "Etiqueta adicionada a {n} cartão.", "other": "Etiqueta adicionada a {n} cartões."}
+1583|Etiqueta “{l}” removida.
+1584|{"one": "{n} cartão movido.", "other": "{n} cartões movidos."}
+1585|{"one": "{n} cartão não será perguntado até ser retomado.", "other": "{n} cartões não serão perguntados até serem retomados."}
+1586|{"one": "{n} cartão retomado.", "other": "{n} cartões retomados."}
+1587|{"one": "Antes de remover {n} cartão", "other": "Antes de remover {n} cartões"}
+1588|{"one": "{n} cartão removido. Antes foi feito um backup.", "other": "{n} cartões removidos. Antes foi feito um backup."}
+1589|Antes de trocar “{a}” por “{b}”
+1590|{"one": "Substituído em {n} cartão. Antes foi feito um backup.", "other": "Substituído em {n} cartões. Antes foi feito um backup."}
+1591|Gravar
+1592|Palavras de busca
+1593|as duas palavras, em qualquer lugar
+1594|juntas
+1595|excluir
+1596|pergunta
+1597|resposta
+1598|extra
+1599|Perguntas escritas duas vezes
+1600|Seleção pronta
+1601|Escolher cartões
+1602|Localizar e substituir
+1603|Cartões escolhidos
+1604|{"one": "{n} cartão escolhido", "other": "{n} cartões escolhidos"}
+1605|{"one": "Escolher o {n} mostrado", "other": "Escolher todos os {n} mostrados"}
+1606|Etiqueta nova ou existente
+1607|Etiqueta para adicionar
+1608|Adicionar etiqueta
+1609|Remover:
+1610|Mover para a lição
+1611|Mover para a lição…
+1612|{"one": "Remover {n} cartão", "other": "Remover {n} cartões"}
+1613|Manter
+1614|Localizar
+1615|Substituir por
+1616|Onde
+1617|Pergunta, resposta e extra
+1618|Resposta e também as aceitas
+1619|Diferenciar maiúsculas
+1620|Nos cartões escolhidos.
+1621|Nos cartões mostrados pela busca e pelos filtros.
+1622|{"one": "{n} cartão vai mudar.", "other": "{n} cartões vão mudar."}
+1623|{"one": "Substituir em {n} cartão", "other": "Substituir em {n} cartões"}
+1624|Excluir
+1625|Importar {file}
+1626|A primeira linha tem os títulos
+1627|Coluna {n}
+1628|O que a coluna {n} contém
+1629|Várias respostas ou opções erradas numa célula podem ser separadas com | ou ;. Etiquetas são separadas por espaços. Uma coluna Unidade agrupa as notas em unidades.
+1630|Primeiras notas
+1631|{"one": "{n} nota será criada.", "other": "{n} notas serão criadas."}
+1632|{"one": "{n} linha não tem pergunta nem resposta e fica de fora.", "other": "{n} linhas não têm pergunta nem resposta e ficam de fora."}
+1633|Pergunta maior
+1634|Fonte serifada
+1635|Resposta em verde
+1636|Opções mais espaçadas
+1637|Ritmo ajustado às suas próprias respostas. Em Estatísticas dá para ajustar de novo ou voltar às configurações padrão.
+1638|O ritmo usa as configurações padrão. Quando você tiver respostas digitadas suficientes, Estatísticas pode ajustá-lo ao jeito como você lembra.
+1639|Estilo dos cartões
+1640|Seu próprio CSS para os cartões de lição deste baralho. Ele pode mudar fonte, cores, tamanhos e espaçamentos; scripts e arquivos externos não são usados.
+1641|Estilo dos cartões (CSS)
+1642|Partes que você pode estilizar: .question, .answer, .option, .extra, .meet. Use !important para vencer os estilos do Ankhwiz.
+1643|Limpar o estilo
+1644|Planilha (.csv)
+1645|Uma nota por linha, para Excel, Sheets ou Numbers
+1646|Texto (.txt)
+1647|Separado por tabulações, para a importação de texto do Anki e outros apps
+1648|Procurar {word}
+1649|Importar um baralho (.apkg, .ankh, .csv ou .txt)
+1650|{"one": "“{title}” adicionado: {n} verbete.", "other": "“{title}” adicionado: {n} verbetes."}
+1651|Não foi possível ler esse arquivo como dicionário.
+1652|Busca de palavras
+1653|Toque numa palavra para procurá-la
+1654|Em perguntas, respostas, histórias e ditados. Mostra primeiro seus próprios cartões, depois seus dicionários e então o sentido que Thoth dá naquela frase.
+1655|O sentido de Thoth na frase
+1656|Quando eu pedir
+1657|Sozinho quando houver dúvida
+1658|Thoth responde sozinho quando seus dicionários não têm verbete ou têm vários sentidos. Cada resposta usa sua conexão com IA.
+1659|Thoth só responde quando você toca em Perguntar ao Thoth. Seu baralho e seus dicionários funcionam sem conexão com IA.
+1660|Palavras que o cartão pergunta
+1661|Contar como ajuda
+1662|Esperar a resposta
+1663|Procurar a própria pergunta ou resposta do cartão avisa primeiro e depois conta como ajuda: o cartão não sobe de etapa.
+1664|A pergunta e a resposta do próprio cartão só podem ser procuradas depois que você responder.
+1665|Dicionários
+1666|{"one": "{n} verbete", "other": "{n} verbetes"}
+1667|Ainda não há dicionários. A busca continua achando palavras nos seus próprios cartões, e Thoth pode explicar qualquer palavra.
+1668|Adicionando… {p}%
+1669|Adicionar um dicionário (.zip)
+1670|Dicionários feitos para o Yomitan funcionam aqui, como o JMdict para japonês ou os dicionários do Wiktionary para muitos idiomas. Eles ficam neste dispositivo.
+1671|Conexão de dicionário
+1672|Deixar ferramentas de dicionário adicionarem cartões
+1673|Yomitan, asbplayer e outras ferramentas que adicionam cartões ao Anki pelo AnkiConnect podem adicioná-los ao Ankhwiz. Só neste dispositivo.
+1674|Não foi possível iniciar: {error}. Talvez outro app (o Anki com AnkiConnect?) esteja usando a porta {port}.
+1675|Escutando em {address}. Na ferramenta, escolha AnkiConnect com este endereço.
+1676|{"one": "{n} cartão adicionado até agora.", "other": "{n} cartões adicionados até agora."}
+1677|Porta
+1678|As ferramentas esperam a 8765. Só mude se o Anki também rodar aqui.
+1679|Novos cartões vão para
+1680|Numa lição chamada “{unit}”. Uma ferramenta também pode escolher um baralho pelo nome.
+1681|O baralho que a ferramenta escolher
+1682|Sites permitidos
+1683|Extensões do navegador e apps deste dispositivo podem se conectar. Para uma página da web, você é consultado antes.
+1684|Thoth não conseguiu responder.
+1685|Adicionado a “{unit}”.
+1686|Novos da leitura
+1687|O cartão precisa de uma pergunta e de uma resposta.
+1688|Fechar a busca
+1689|Busca: {word}
+1690|Isso faz parte da pergunta
+1691|Procurar as palavras que um cartão pergunta fica desligado durante as perguntas (Configurações › Busca de palavras). Libera assim que você responder.
+1692|Voltar à pergunta
+1693|Procurar <strong>{word}</strong> agora conta como ajuda, então este cartão não vai subir de etapa, igual a quando você espia uma leitura escondida.
+1694|Continuar tentando
+1695|Mostrar mesmo assim
+1696|de {word}
+1697|Ouvir
+1698|Contado como ajuda neste cartão
+1699|No seu baralho
+1700|Dicionário
+1701|Não está nos seus dicionários.
+1702|Ainda não há dicionários. Em Configurações › Busca de palavras dá para importar um (formato Yomitan).
+1703|Thoth · nesta frase
+1704|Perguntar ao Thoth o que significa aqui
+1705|usa sua conexão com IA
+1706|Conecte um serviço de IA nas Configurações para perguntar ao Thoth sobre uma palavra na frase.
+1707|Com a frase: {s}
+1708|Adicionar como cartão, com esta frase
+1709|Já está no seu baralho
+1710|Estatísticas
+1711|hoje
+1712|amanhã
+1713|{m} min
+1714|{h} h {m} min
+1715|Ainda não há respostas digitadas suficientes.
+1716|As configurações padrão já combinam com suas respostas, então nada mudou.
+1717|Ajustado. As previsões acertam suas respostas {gain}% melhor que as configurações padrão.
+1718|Mês
+1719|3 meses
+1720|Ano
+1721|Estatísticas de
+1722|Período
+1723|meta {x}%
+1724|{n} por dia
+1725|{n} min por dia
+1726|contado desde a 0.8.0
+1727|Dias de estudo
+1728|de {n} · sequência {s}
+1729|Lembradas ao digitar
+1730|só respostas digitadas
+1731|Parcela das respostas digitadas lembradas, de {a} a {b}, frente a uma meta de {c}
+1732|Na sua meta de {x}% ou acima.
+1733|{a} lembradas, abaixo da sua meta de {x}%. Quando isso acontece, as revisões vêm um pouco antes.
+1734|Isto se preenche conforme você responde perguntas digitadas em dias depois da última vez que viu um cartão.
+1735|Em breve
+1736|próximos 30 dias
+1737|Revisões previstas por dia nos próximos 30 dias: {x}
+1738|<strong>{n} revisões por dia</strong> em média; o dia mais cheio é {day} ({m}).
+1739|Nada volta nos próximos 30 dias. Cartões novos entram conforme você os conhece.
+1740|Ritmo: ajustado a você
+1741|Ritmo: configurações padrão
+1742|Ajustado em {date} a partir de {n} respostas digitadas.
+1743|Você tem {n} respostas digitadas, o suficiente para ajustar o ritmo ao jeito como você lembra.
+1744|Para ajustar são precisas {need} respostas digitadas em dias depois da última vez que um cartão foi visto; você tem {n} até agora.
+1745|Ajustando…
+1746|Ajustar de novo
+1747|Ajustar a mim
+1748|Usar o padrão
+1749|Dias em que você estudou
+1750|últimas 15 semanas
+1751|seg
+1752|qua
+1753|sex
+1754|dom
+1755|Respostas por dia nas últimas 15 semanas; estudou em {n} dias
+1756|{"one": "{n} resposta", "other": "{n} respostas"}
+1757|40+ respostas
+1758|por semana
+1759|Cartões em cada etapa ao longo de 12 semanas; agora {x}
+1760|12 semanas atrás
+1761|Esta semana
+1762|Certas de primeira, por etapa
+1763|Mais erradas
+1764|{"one": "{n} erro", "other": "{n} erros"}
+1765|O Ankhwiz não pode usar o microfone. Permita nas configurações do dispositivo para gravar.
+1766|Este dispositivo não consegue gravar aqui.
+1767|Não foi possível iniciar o microfone.
+1768|Parar a gravação
+1769|Gravar a si mesmo
+1770|Gravar e depois comparar

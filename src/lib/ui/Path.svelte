@@ -198,7 +198,7 @@
     </button>
     <div class="trio">
       <button class="quiet" class:here={ui.panel === 'contents'} onclick={() => openPanel('contents')}><Icon name="cards" size={18} /> {t('Cards')}</button>
-      <button class="quiet" class:here={ui.panel === 'progress'} onclick={() => openPanel('progress')}><Icon name="chart" size={18} /> {t('Progress')}</button>
+      <button class="quiet" class:here={ui.panel === 'progress'} onclick={() => openPanel('progress')}><Icon name="chart" size={18} /> {t('Statistics')}</button>
       <button class="quiet" class:here={ui.panel === 'practice'} onclick={() => openPanel('practice')}>
         <Icon name="target" size={18} /> {t('Practice{x}', { x: sum.tricky ? ` (${sum.tricky})` : '' })}
       </button>

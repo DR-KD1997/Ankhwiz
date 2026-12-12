@@ -20,10 +20,14 @@
   // words. Outside a lesson every reading shows; in one, the deck decides.
   import { t } from '../i18n';
   import { pieces } from '../furigana';
+  import { hasMath, renderMath, splitMath } from '../maths';
+  import Furi from './Furi.svelte';
 
   let { text }: { text: string } = $props();
   const ctx = furiganaContext();
-  const parts = $derived(text.includes('[') ? pieces(text) : null);
+  // Maths (\( … \), \[ … \], [$] … [/$]) is drawn; the text around it keeps its readings.
+  const maths = $derived(hasMath(text) ? splitMath(text) : null);
+  const parts = $derived(!maths && text.includes('[') ? pieces(text) : null);
   let peeked = $state<Record<string, boolean>>({});
 
   /** 'show', 'light' (still learning: shown lighter), 'hidden' (tap to see) or 'none' (no readings at all). */
@@ -41,9 +45,18 @@
   }
 </script>
 
-{#if !parts}{text}{:else}{#each parts as p, i (i)}{#if !p.reading}{p.base}{:else}{@const h = how(p.base)}{#if h === 'none'}{p.base}{:else if h === 'hidden'}<button type="button" class="furi-hidden" lang="ja" aria-label={t('{word}: tap to see the reading', { word: p.base })} onclick={(e) => (e.stopPropagation(), peek(p.base))}><ruby>{p.base}<rt aria-hidden="true">{p.reading}</rt></ruby></button>{:else}<ruby class:light={h === 'light'} lang="ja">{p.base}<rt>{p.reading}</rt></ruby>{/if}{/if}{/each}{/if}
+{#if maths}{#each maths as m, i (i)}{#if 'tex' in m}<span class="math" class:display={m.display} role="math" aria-label={m.tex}>{@html renderMath(m.tex, m.display)}</span>{:else}<Furi text={m.text} />{/if}{/each}{:else if !parts}{text}{:else}{#each parts as p, i (i)}{#if !p.reading}{p.base}{:else}{@const h = how(p.base)}{#if h === 'none'}{p.base}{:else if h === 'hidden'}<button type="button" class="furi-hidden" lang="ja" aria-label={t('{word}: tap to see the reading', { word: p.base })} onclick={(e) => (e.stopPropagation(), peek(p.base))}><ruby>{p.base}<rt aria-hidden="true">{p.reading}</rt></ruby></button>{:else}<ruby class:light={h === 'light'} lang="ja">{p.base}<rt>{p.reading}</rt></ruby>{/if}{/if}{/each}{/if}
 
 <style>
+  .math :global(.katex) {
+    font-size: 1.05em;
+  }
+  .math.display {
+    display: block;
+    margin: 0.3em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
   ruby {
     ruby-position: over;
     ruby-align: center;

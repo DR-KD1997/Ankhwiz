@@ -6,12 +6,13 @@
   import { runs, type Mark } from '../voices';
   import { langName } from '../languages';
   import Furi from './Furi.svelte';
+  import WordText from './WordText.svelte';
 
-  let { text, lang, marks = [], quoteLang = '', show = true }: { text: string; lang: string; marks?: Mark[]; quoteLang?: string; show?: boolean } = $props();
+  let { text, lang, marks = [], quoteLang = '', show = true, look = false, within }: { text: string; lang: string; marks?: Mark[]; quoteLang?: string; show?: boolean; look?: boolean; within?: string[] } = $props();
   const parts = $derived(show ? runs(text, lang, marks, quoteLang) : [{ text, from: 'base' as const, lang }]);
 </script>
 
-{#each parts as r, i (i)}{#if r.from === 'base'}<Furi text={r.text} />{:else}<span class="v-{r.from}" lang={r.lang} title={t('Read in {lang}', { lang: langName(r.lang) })}><Furi text={r.text} /></span>{/if}{/each}
+{#each parts as r, i (i)}{#if r.from === 'base'}{#if look}<WordText text={r.text} lang={r.lang} sentence={text} {within} />{:else}<Furi text={r.text} />{/if}{:else}<span class="v-{r.from}" lang={r.lang} title={t('Read in {lang}', { lang: langName(r.lang) })}>{#if look}<WordText text={r.text} lang={r.lang} sentence={text} {within} />{:else}<Furi text={r.text} />{/if}</span>{/if}{/each}
 
 <style>
   span {

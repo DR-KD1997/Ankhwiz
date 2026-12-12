@@ -105,3 +105,199 @@
 1572|Ce qu’une carte révèle est lu une fois que tu as répondu.
 1573|Ce qu’une carte demande dès qu’elle apparaît, puis ce qu’elle révèle une fois que tu as répondu.
 1574|Seules les langues qu’un paquet lit à voix haute sont lues, comme choisi dans ses options sous Lecture à voix haute.
+1575|{"one": "{n} note exportée. {where}", "other": "{n} notes exportées. {where}"}
+1576|De la lecture
+1577|le paquet que tu as ouvert, ou « De la lecture »
+1578|Une app de cet appareil
+1579|Laisser {site} ajouter des cartes ?
+1580|Il utilise la connexion dictionnaire (comme il le fait avec Anki). Les cartes qu’il envoie vont dans {deck}, dans une leçon appelée « Nouveautés de la lecture ». Tu peux revenir là-dessus dans Réglages › Connexion dictionnaire.
+1581|Autoriser
+1582|{"one": "Étiquette ajoutée à {n} carte.", "other": "Étiquette ajoutée à {n} cartes."}
+1583|Étiquette « {l} » retirée.
+1584|{"one": "{n} carte déplacée.", "other": "{n} cartes déplacées."}
+1585|{"one": "{n} carte ne sera plus demandée jusqu’à sa reprise.", "other": "{n} cartes ne seront plus demandées jusqu’à leur reprise."}
+1586|{"one": "{n} carte reprise.", "other": "{n} cartes reprises."}
+1587|{"one": "Avant de retirer {n} carte", "other": "Avant de retirer {n} cartes"}
+1588|{"one": "{n} carte retirée. Une sauvegarde a été faite avant.", "other": "{n} cartes retirées. Une sauvegarde a été faite avant."}
+1589|Avant de remplacer « {a} » par « {b} »
+1590|{"one": "Remplacé dans {n} carte. Une sauvegarde a été faite avant.", "other": "Remplacé dans {n} cartes. Une sauvegarde a été faite avant."}
+1591|Enregistrer
+1592|Mots de recherche
+1593|les deux mots, n’importe où
+1594|ensemble
+1595|exclure
+1596|question
+1597|réponse
+1598|extra
+1599|Questions écrites deux fois
+1600|Choix terminé
+1601|Choisir des cartes
+1602|Rechercher et remplacer
+1603|Cartes choisies
+1604|{"one": "{n} carte choisie", "other": "{n} cartes choisies"}
+1605|{"one": "Choisir la {n} affichée", "other": "Choisir les {n} affichées"}
+1606|Étiquette nouvelle ou existante
+1607|Étiquette à ajouter
+1608|Ajouter l’étiquette
+1609|Retirer :
+1610|Déplacer vers la leçon
+1611|Déplacer vers la leçon…
+1612|{"one": "Retirer {n} carte", "other": "Retirer {n} cartes"}
+1613|Les garder
+1614|Rechercher
+1615|Remplacer par
+1616|Où
+1617|Question, réponse et extra
+1618|Réponse et réponses acceptées
+1619|Respecter la casse
+1620|Dans les cartes choisies.
+1621|Dans les cartes affichées par la recherche et les filtres.
+1622|{"one": "{n} carte va changer.", "other": "{n} cartes vont changer."}
+1623|{"one": "Remplacer dans {n} carte", "other": "Remplacer dans {n} cartes"}
+1624|Exclure
+1625|Importer {file}
+1626|La première ligne contient les en-têtes
+1627|Colonne {n}
+1628|Ce que contient la colonne {n}
+1629|Plusieurs réponses ou mauvaises options dans une cellule peuvent être séparées par | ou ;. Les étiquettes sont séparées par des espaces. Une colonne Unité regroupe les notes en unités.
+1630|Premières notes
+1631|{"one": "{n} note sera créée.", "other": "{n} notes seront créées."}
+1632|{"one": "{n} ligne n’a ni question ni réponse et est exclue.", "other": "{n} lignes n’ont ni question ni réponse et sont exclues."}
+1633|Question plus grande
+1634|Police à empattements
+1635|Réponse en vert
+1636|Options plus aérées
+1637|Rythme ajusté à tes propres réponses. Les Statistiques peuvent l’ajuster à nouveau ou revenir aux réglages standard.
+1638|Le rythme utilise les réglages standard. Quand tu auras assez de réponses tapées, les Statistiques pourront l’ajuster à ta mémoire.
+1639|Style des cartes
+1640|Ton propre CSS pour les cartes de leçon de ce paquet. Il peut changer la police, les couleurs, les tailles et les espacements ; les scripts et fichiers externes ne sont pas utilisés.
+1641|Style des cartes (CSS)
+1642|Parties stylables : .question, .answer, .option, .extra, .meet. Utilise !important pour l’emporter sur les styles d’Ankhwiz.
+1643|Effacer le style
+1644|Tableur (.csv)
+1645|Une note par ligne, pour Excel, Sheets ou Numbers
+1646|Texte (.txt)
+1647|Séparé par des tabulations, pour l’import texte d’Anki et d’autres apps
+1648|Chercher {word}
+1649|Importer un paquet (.apkg, .ankh, .csv ou .txt)
+1650|{"one": "« {title} » ajouté : {n} entrée.", "other": "« {title} » ajouté : {n} entrées."}
+1651|Ce fichier n’a pas pu être lu comme dictionnaire.
+1652|Recherche de mots
+1653|Touche un mot pour le chercher
+1654|Dans les questions, réponses, histoires et dictées. Montre d’abord tes propres cartes, puis tes dictionnaires, puis le sens que donne Thoth dans cette phrase.
+1655|Le sens selon Thoth dans la phrase
+1656|Quand je demande
+1657|Tout seul en cas de doute
+1658|Thoth répond tout seul quand tes dictionnaires n’ont pas d’entrée ou ont plusieurs sens. Chaque réponse utilise ta connexion IA.
+1659|Thoth ne répond que si tu touches Demander à Thoth. Ton paquet et tes dictionnaires fonctionnent sans connexion IA.
+1660|Mots sur lesquels porte la carte
+1661|Compter comme aide
+1662|Attendre la réponse
+1663|Chercher la question ou la réponse de la carte elle-même prévient d’abord, puis compte comme aide : la carte ne monte pas d’étape.
+1664|La question et la réponse de la carte ne peuvent être cherchées qu’après avoir répondu.
+1665|Dictionnaires
+1666|{"one": "{n} entrée", "other": "{n} entrées"}
+1667|Pas encore de dictionnaire. La recherche trouve quand même les mots de tes propres cartes, et Thoth peut expliquer n’importe quel mot.
+1668|Ajout… {p} %
+1669|Ajouter un dictionnaire (.zip)
+1670|Les dictionnaires faits pour Yomitan fonctionnent ici, comme JMdict pour le japonais ou les dictionnaires Wiktionary pour de nombreuses langues. Ils restent sur cet appareil.
+1671|Connexion dictionnaire
+1672|Laisser les outils de dictionnaire ajouter des cartes
+1673|Yomitan, asbplayer et d’autres outils qui ajoutent des cartes à Anki via AnkiConnect peuvent les ajouter à Ankhwiz à la place. Sur cet appareil seulement.
+1674|Impossible de démarrer : {error}. Une autre app (Anki avec AnkiConnect ?) utilise peut-être le port {port}.
+1675|À l’écoute sur {address}. Dans l’outil, choisis AnkiConnect avec cette adresse.
+1676|{"one": "{n} carte ajoutée jusqu’ici.", "other": "{n} cartes ajoutées jusqu’ici."}
+1677|Port
+1678|Les outils attendent le 8765. Ne le change que si Anki tourne aussi ici.
+1679|Les nouvelles cartes vont dans
+1680|Dans une leçon appelée « {unit} ». Un outil peut aussi choisir un paquet par son nom.
+1681|Le paquet choisi par l’outil
+1682|Sites autorisés
+1683|Les extensions du navigateur et les apps de cet appareil peuvent se connecter. Pour une page web, on te demande d’abord.
+1684|Thoth n’a pas pu répondre.
+1685|Ajoutée à « {unit} ».
+1686|Nouveautés de la lecture
+1687|La carte a besoin d’une question et d’une réponse.
+1688|Fermer la recherche
+1689|Recherche : {word}
+1690|Ça fait partie de la question
+1691|Chercher les mots sur lesquels porte une carte est désactivé pendant les questions (Réglages › Recherche de mots). C’est possible dès que tu as répondu.
+1692|Retour à la question
+1693|Chercher <strong>{word}</strong> maintenant compte comme aide : cette carte ne montera pas d’étape, comme quand tu dévoiles une lecture cachée.
+1694|Continuer d’essayer
+1695|Montrer quand même
+1696|de {word}
+1697|L’écouter
+1698|Compté comme aide sur cette carte
+1699|Dans ton paquet
+1700|Dictionnaire
+1701|Pas dans tes dictionnaires.
+1702|Pas encore de dictionnaire. Réglages › Recherche de mots permet d’en importer un (format Yomitan).
+1703|Thoth · dans cette phrase
+1704|Demander à Thoth ce que ça veut dire ici
+1705|utilise ta connexion IA
+1706|Connecte un service d’IA dans les Réglages pour demander à Thoth le sens d’un mot dans sa phrase.
+1707|Avec la phrase : {s}
+1708|Ajouter comme carte, avec cette phrase
+1709|Déjà dans ton paquet
+1710|Statistiques
+1711|aujourd’hui
+1712|demain
+1713|{m} min
+1714|{h} h {m} min
+1715|Pas encore assez de réponses tapées.
+1716|Les réglages standard conviennent déjà à tes réponses, rien n’a donc changé.
+1717|Ajusté. Les prédictions collent à tes réponses {gain} % mieux que les réglages standard.
+1718|Mois
+1719|3 mois
+1720|Année
+1721|Statistiques de
+1722|Période
+1723|objectif {x} %
+1724|{n} par jour
+1725|{n} min par jour
+1726|compté depuis la 0.8.0
+1727|Jours d’étude
+1728|sur {n} · série {s}
+1729|Retenu en tapant
+1730|réponses tapées seulement
+1731|Part des réponses tapées retenues, de {a} à {b}, face à un objectif de {c}
+1732|À ton objectif de {x} % ou au-dessus.
+1733|{a} retenu, sous ton objectif de {x} %. Dans ce cas, les révisions arrivent un peu plus tôt.
+1734|Ceci se remplit à mesure que tu réponds à des questions tapées les jours qui suivent ta dernière vue d’une carte.
+1735|À venir
+1736|30 prochains jours
+1737|Révisions prévues chaque jour pour les 30 prochains jours : {x}
+1738|<strong>{n} révisions par jour</strong> en moyenne ; le jour le plus chargé est {day} ({m}).
+1739|Rien ne revient dans les 30 prochains jours. Les nouvelles cartes s’ajoutent à mesure que tu les découvres.
+1740|Rythme : ajusté à toi
+1741|Rythme : réglages standard
+1742|Ajusté le {date} à partir de {n} réponses tapées.
+1743|Tu as {n} réponses tapées, assez pour ajuster le rythme à ta mémoire.
+1744|L’ajustement demande {need} réponses tapées les jours qui suivent la dernière vue d’une carte ; tu en as {n} pour l’instant.
+1745|Ajustement…
+1746|Ajuster à nouveau
+1747|M’ajuster
+1748|Utiliser le standard
+1749|Jours où tu as étudié
+1750|15 dernières semaines
+1751|lun
+1752|mer
+1753|ven
+1754|dim
+1755|Réponses par jour sur les 15 dernières semaines ; étudié {n} jours
+1756|{"one": "{n} réponse", "other": "{n} réponses"}
+1757|40+ réponses
+1758|chaque semaine
+1759|Cartes par étape sur 12 semaines ; maintenant {x}
+1760|il y a 12 semaines
+1761|Cette semaine
+1762|Juste du premier coup, par étape
+1763|Les plus souvent ratées
+1764|{"one": "{n} raté", "other": "{n} ratés"}
+1765|Ankhwiz n’a pas accès au micro. Autorise-le dans les réglages de ton appareil pour enregistrer.
+1766|Cet appareil ne peut pas enregistrer ici.
+1767|Le micro n’a pas pu démarrer.
+1768|Arrêter l’enregistrement
+1769|T’enregistrer
+1770|T’enregistrer, puis comparer

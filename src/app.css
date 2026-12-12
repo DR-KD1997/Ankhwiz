@@ -68,6 +68,18 @@
   --go-text: #fbf4e2;
   --go-line: #1f1a14;
   --home-link: #14513f;
+  /* Statistics: the five stages and the activity grid, light to dark as cards grow. */
+  --st1: #e4d3ae;
+  --st2: #e9c461;
+  --st3: #ba902a;
+  --st4: #4f8a6e;
+  --st5: #14513f;
+  --heat0: #e9dcbd;
+  --heat1: #c9d6bf;
+  --heat2: #8fb39d;
+  --heat3: #4f8a6e;
+  --heat4: #14513f;
+  --chart: #14513f;
 
   --display: 'Twemoji Country Flags', 'Marcellus', 'Palatino Linotype', Georgia, serif;
   --body: 'Twemoji Country Flags', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -113,6 +125,17 @@
     --go-text: #1f1a14;
     --go-line: #1f1a14;
     --home-link: #e8c861;
+    --st1: #4a3b22;
+    --st2: #6e5a36;
+    --st3: #9a7a3a;
+    --st4: #c9a24a;
+    --st5: #e8c861;
+    --heat0: #2c2414;
+    --heat1: #5a4720;
+    --heat2: #8a6c2a;
+    --heat3: #bf9131;
+    --heat4: #e8c861;
+    --chart: #e8c861;
   }
 }
 :root[data-theme='dark'] {
@@ -153,6 +176,17 @@
   --go-text: #1f1a14;
   --go-line: #1f1a14;
   --home-link: #e8c861;
+  --st1: #4a3b22;
+  --st2: #6e5a36;
+  --st3: #9a7a3a;
+  --st4: #c9a24a;
+  --st5: #e8c861;
+  --heat0: #2c2414;
+  --heat1: #5a4720;
+  --heat2: #8a6c2a;
+  --heat3: #bf9131;
+  --heat4: #e8c861;
+  --chart: #e8c861;
 }
 
 * {
@@ -286,7 +320,8 @@ p {
 .seg button + button {
   border-left: 2px solid var(--line);
 }
-.seg button[aria-pressed='true'] {
+.seg button[aria-pressed='true'],
+.seg button[aria-selected='true'] {
   background: var(--emerald);
   color: #fbf4e2;
 }

@@ -239,3 +239,44 @@ describe('label fields', () => {
     expect(avoidLabels(t, rows)).toEqual({});
   });
 });
+
+import { guessColumns, readTable, splitCells, tableRows, writeTable } from './csv';
+
+describe('spreadsheet and text files', () => {
+  it('splits CSV with quotes, commas and line breaks inside cells', () => {
+    expect(splitCells('a,"b, c","d ""e"""\n"line\nbreak",x', ',')).toEqual([
+      ['a', 'b, c', 'd "e"'],
+      ['line\nbreak', 'x'],
+    ]);
+  });
+
+  it('reads headings and guesses columns', () => {
+    const t = readTable('Question,Answer,Tags,Deck\nla casa,the house,home a1,Spanish::Home\nel perro,the dog,,Spanish::Animals\n');
+    expect(t.headers).toEqual(['Question', 'Answer', 'Tags', 'Deck']);
+    expect(guessColumns(t)).toEqual(['front', 'back', 'labels', 'group']);
+    const { rows } = tableRows(t, guessColumns(t));
+    expect(rows[0]).toMatchObject({ front: 'la casa', back: 'the house', labels: ['home', 'a1'], group: 'Spanish::Home' });
+  });
+
+  it("understands Anki's plain-text export", () => {
+    const t = readTable('#separator:tab\n#html:true\n#tags column:3\nuno\t<b>one</b>\tnum\ndos\ttwo<br>2\tnum\n');
+    expect(t.separator).toBe('\t');
+    expect(t.html).toBe(true);
+    const { rows } = tableRows(t, ['front', 'back', 'labels']);
+    expect(rows[1].back).toBe('two\n2');
+  });
+
+  it('guesses tabs and semicolons without headings', () => {
+    expect(readTable('uno\tone\ndos\ttwo').separator).toBe('\t');
+    expect(readTable('uno;one\ndos;two').separator).toBe(';');
+    expect(readTable('uno;one\ndos;two').headers).toBeNull();
+  });
+
+  it('writes a deck back out', () => {
+    const deck = { id: 'd', name: 'D', notes: { a: { id: 'a', front: 'x, y', back: 'z', alts: ['w'] } }, lessons: { l: { id: 'l', name: 'L1', noteIds: ['a'] } }, units: [{ id: 'u', name: 'U1', lessonIds: ['l'] }] } as never;
+    const out = writeTable(deck, null, ',', [], () => '');
+    expect(out).toContain('"x, y",z,,w,,,U1,L1');
+    const back = readTable(out);
+    expect(tableRows(back, guessColumns(back)).rows[0]).toMatchObject({ front: 'x, y', back: 'z', alts: ['w'] });
+  });
+});

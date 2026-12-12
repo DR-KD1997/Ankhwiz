@@ -63,7 +63,8 @@ back a few cards later. Wrong options come from the same lesson first, then
 the unit, then the deck, and grow more similar to the answer as the card
 advances. When reviews are due they join your next lesson (up to three), or
 you can review on their own. Scheduling uses the FSRS formulas Anki uses,
-with a retention slider per deck.
+with a retention slider per deck; once a deck has 300 typed answers,
+Statistics can fit the formulas to how you remember.
 
 ## Features
 
@@ -71,6 +72,11 @@ with a retention slider per deck.
 - **Lessons and units** that open in order; lesson size 3 to 12 cards.
 - **Reviews** woven into lessons, or as a session of their own.
 - **Study all decks:** every deck's due reviews in one mixed session.
+- **Word look-up:** tap a word in a question, answer, story or dictation
+  to see it on your own cards, in your dictionaries (any Yomitan dictionary,
+  such as JMdict or Wiktionary, kept on the device) and, with your AI
+  connection, Thoth's meaning in that sentence. Add it as a card with its
+  sentence in one tap. Looking up what a card asks counts as help.
 - **Test out of a unit** you already know: up to 12 questions without hints;
   pass 10 and the unit opens with its cards at stage 3.
 - **Practice** rounds (tricky cards, one unit, or the weakest cards) that
@@ -119,8 +125,17 @@ with a retention slider per deck.
 - **Also accepted** answers, hand-picked **wrong options**, **labels**,
   pictures and sounds on either side, text size, font and right-to-left per
   deck.
-- **Card browser and editor** with search, filters and each card's history;
-  rename and reorder lessons and units; up to five backups per deck.
+- **Card browser and editor** with search (`label:`, `stage:`, `is:due`,
+  `is:dup`, `q:`/`a:`, `-word`, `"exact words"`), filters and each card's
+  history. Choose several cards to label, move, stop or remove them, and
+  find and replace across cards, with a backup first. Rename and reorder
+  lessons and units; up to five backups per deck.
+- **Maths:** `\( … \)`, `\[ … \]` and Anki's `[$] … [/$]` are drawn with KaTeX
+  in lessons, the browser and previews, with no internet needed.
+- **Card style:** your own CSS for a deck's lesson cards, with presets
+  (larger question, serif type, answer in green, roomier options).
+- **Record** your voice as a card's sound in the editor, or record yourself
+  in a lesson and compare with the card's own sound.
 - **Deck builder:** a new deck for words and phrases, formulas, dates and
   events, or questions and answers, with fields to match; type cards or
   paste rows from a spreadsheet.
@@ -189,6 +204,12 @@ keyring, the Android Keystore) and never goes into decks or backups.
 - **Export** to `.apkg`: units become subdecks, lessons travel as `ankh::`
   tags, and progress can come along. Anki keeps each card's FSRS memory and
   its exact Ankhwiz stage.
+- **Spreadsheets and text:** import `.csv`, `.tsv` and `.txt` (including
+  Anki's text exports and their `#separator`/`#columns` headers) with a
+  column mapper, and export any deck as `.csv` or tab-separated `.txt`.
+- **Dictionary connection** (desktop and Android): Yomitan, asbplayer and
+  other tools that add cards to Anki through AnkiConnect can add them to
+  Ankhwiz, on this device only. Web pages are asked about first.
 - **Round trip:** tested with Anki 26.09's own library. Notes that came from
   Anki go back under their own note type, and unchanged notes go back
   exactly as they came.
@@ -265,7 +286,7 @@ On a deck's screen, under the lesson path's top:
 | Study with Thoth | Ask, Add cards, Improve, Challenge, Reading | – |
 | Deck options | Daily goal, remembering slider, card kinds, lessons, look, export, backups, advanced | Deck options, presets |
 | Cards | Every card by unit and lesson, the card editor | Browser |
-| Progress | Stages, the week ahead, share remembered, streak, tricky cards | Statistics, leeches |
+| Statistics | Retention against your aim, the next 30 days, days studied, cards by stage, most missed, fitting the scheduler | Statistics, leeches, FSRS optimiser |
 | Practice | Tricky cards, one unit, or cram | Custom study, filtered decks |
 | Test out (on each unit) | A short quiz to skip ahead | – |
 
@@ -274,7 +295,8 @@ On a deck's screen, under the lesson path's top:
 ```
 core/          Rust. Every learning rule: stages, grading, sessions, lesson
                splitting, scheduling, test outs, Anki import and export,
-               AI prompts and reply checking. One JSON entry point, 63 tests.
+               AI prompts and reply checking, FSRS fitting. One JSON entry
+               point, 90 tests.
 src/           The shared interface (Svelte 5, TypeScript). Calls the core,
                compiled to WebAssembly, through src/lib/core/index.ts.
 src/lib/platform.ts
@@ -339,12 +361,8 @@ connection or ask it to check for updates; see Settings for what each sends.
 
 ## Roadmap
 
-- **Anki's own engine** (`rslib`) in place of today's stand-ins (the FSRS
-  formulas in the core, `.apkg` handling in the web view, storage in the
-  web view), bringing **sync** through Anki's sync server.
-- Translations beyond English.
-- A dictionary-tool connection (AnkiConnect-compatible) for adding cards
-  while reading.
+- **Sync between your own devices** without an account to run: through an
+  app folder on your own cloud drive, or directly over your home network.
 - The Tauri Android shell, and signed Windows builds.
 
 ## Licence and credits

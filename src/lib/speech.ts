@@ -13,6 +13,7 @@
 // is told, so it can suggest installing one rather than reading Spanish in an
 // English voice.
 
+import { hasMath, mathAsText } from './maths/split';
 import { piperSpeak, piperStop } from './piper';
 import { data } from './store.svelte';
 import { t } from './i18n';
@@ -119,6 +120,7 @@ function webVoice(lang: string): boolean | null {
  * `rate` slows it down (0.7) or speeds it up, where the device allows.
  */
 export async function speak(text: string, lang: string, rate = 1): Promise<SpeakResult> {
+  if (hasMath(text)) text = mathAsText(text);
   if (!text.trim() || typeof window === 'undefined') return 'unavailable';
   const mine = ++turn;
   const piper = piperFor(lang);

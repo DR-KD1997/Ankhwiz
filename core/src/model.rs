@@ -216,6 +216,9 @@ pub struct Look {
     /// is revealed, each still in its own field's language.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub reverse_read: String,
+    /// The deck's own card styling, CSS only (no scripts or outside files).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub card_css: String,
 }
 
 impl Default for Look {
@@ -235,6 +238,7 @@ impl Default for Look {
             furigana: String::new(),
             reading_cards: "off".into(),
             reverse_read: String::new(),
+            card_css: String::new(),
         }
     }
 }
@@ -273,6 +277,8 @@ pub struct DeckOptions {
     /// Separate days with a counted correct answer needed to leave stages 2, 3 and 4.
     pub stage_days: [usize; 3],
     pub look: Look,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fsrs: Option<FsrsFit>,
 }
 
 impl Default for DeckOptions {
@@ -287,6 +293,7 @@ impl Default for DeckOptions {
             max_interval: 36500,
             stage_days: [2, 2, 2],
             look: Look::default(),
+            fsrs: None,
         }
     }
 }
@@ -439,9 +446,31 @@ pub struct Seen {
     pub ok: bool,
     /// Stage the card was at when answered.
     pub stage: u8,
+    /// The scheduler's grade, 1 Again to 4 Easy (from 0.8.0; older entries have none).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub g: Option<u8>,
+    /// Seconds taken to answer (from 0.8.0).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub s: Option<u16>,
 }
 
-pub const HISTORY: usize = 30;
+/// Answers kept per card: enough for statistics and for fitting the scheduler.
+pub const HISTORY: usize = 64;
+
+/// Scheduler weights fitted to one person's answers in a deck (Statistics ›
+/// Fit to me). Missing: the standard FSRS weights.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct FsrsFit {
+    pub w: Vec<f64>,
+    /// Typed answers the fit was made from.
+    pub reviews: u32,
+    /// Local day of the fit.
+    pub day: i64,
+    /// Average log loss of the standard and the fitted weights on those answers.
+    pub loss_before: f64,
+    pub loss_after: f64,
+}
 
 /// Progress for one deck: only introduced notes have an entry.
 pub type Progress = BTreeMap<String, CardState>;

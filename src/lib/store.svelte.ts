@@ -112,6 +112,10 @@ export interface AppData {
     pinned?: string[];
     /** The library strip's tab. */
     strip?: 'due' | 'recent';
+    /** The dictionary connection (AnkiConnect protocol): on or off, its port, and web pages allowed to use it. */
+    ankiConnect?: { on: boolean; port: number; allowed: string[]; deck?: string };
+    /** Word look-up: on or off, whether Thoth is asked by itself, and what tapping the word a question asks about does. */
+    lookup?: { on: boolean; thoth: 'tap' | 'auto'; asked: 'help' | 'block'; dicts?: { id: string; on: boolean }[] };
   };
   ai: AiSettings;
   streak: Streak;

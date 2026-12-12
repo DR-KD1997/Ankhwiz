@@ -21,6 +21,7 @@ import android.security.keystore.KeyProperties;
 import android.speech.tts.TextToSpeech;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -55,10 +56,15 @@ public class MainActivity extends Activity {
     private static final int SAVE_FILE = 2;
 
     private WebView web;
+    /** The dictionary connection, when the learner turned it on. */
+    private AnkiConnectServer ankiConnect;
     /** The phone's own text-to-speech, for reading cards aloud. */
     private TextToSpeech tts;
     private volatile boolean ttsReady = false;
     private ValueCallback<Uri[]> pendingPick;
+    /** A page's request for the microphone, waiting for the learner's answer to Android's own question. */
+    private PermissionRequest pendingMic;
+    private static final int MIC = 4;
     private byte[] pendingSave;
 
     @Override
@@ -101,6 +107,25 @@ public class MainActivity extends Activity {
         });
 
         web.setWebChromeClient(new WebChromeClient() {
+            // The microphone, for recording your own voice: only audio, and only after Android's own question.
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                boolean audio = false;
+                for (String r : request.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) audio = true;
+                if (!audio) {
+                    request.deny();
+                    return;
+                }
+                final String[] grant = new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE };
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    request.grant(grant);
+                } else {
+                    if (pendingMic != null) pendingMic.deny();
+                    pendingMic = request;
+                    requestPermissions(new String[] { android.Manifest.permission.RECORD_AUDIO }, MIC);
+                }
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (pendingPick != null) pendingPick.onReceiveValue(null);
@@ -233,6 +258,16 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request == MIC && pendingMic != null) {
+            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) pendingMic.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+            else pendingMic.deny();
+            pendingMic = null;
+        }
+    }
+
+    @Override
     protected void onActivityResult(int request, int result, Intent data) {
         if (request == PICK_FILE) {
             Uri[] picked = result == RESULT_OK && data != null && data.getData() != null ? new Uri[] { data.getData() } : null;
@@ -280,7 +315,51 @@ public class MainActivity extends Activity {
     }
 
     /** What the interface can ask of this shell. Mirrors src/lib/platform.ts. */
+    private java.util.List<String> listOf(String json) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(json);
+            for (int i = 0; i < a.length(); i++) out.add(a.getString(i));
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
     private class Bridge {
+        /** Start the dictionary connection on 127.0.0.1:port. Returns where, or "error:…". */
+        @JavascriptInterface
+        public String ankiConnectStart(int port, String allowedJson) {
+            if (ankiConnect == null) {
+                ankiConnect = new AnkiConnectServer(new AnkiConnectServer.Hand() {
+                    @Override
+                    public void forward(final long id, final String origin, final String body) {
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                web.evaluateJavascript("window.__ankiconnect && window.__ankiconnect(" + id + "," + org.json.JSONObject.quote(origin) + "," + org.json.JSONObject.quote(body) + ")", null);
+                            }
+                        });
+                    }
+                });
+            }
+            return ankiConnect.start(port, listOf(allowedJson));
+        }
+
+        @JavascriptInterface
+        public void ankiConnectStop() {
+            if (ankiConnect != null) ankiConnect.stop();
+        }
+
+        @JavascriptInterface
+        public void ankiConnectAllow(String allowedJson) {
+            if (ankiConnect != null) ankiConnect.allow(listOf(allowedJson));
+        }
+
+        @JavascriptInterface
+        public void ankiConnectReply(long id, String body) {
+            if (ankiConnect != null) ankiConnect.reply(id, body);
+        }
+
         /** The item shared to Ankhwiz, once: JSON, or empty when there is none. */
         @JavascriptInterface
         public String takeShared() {

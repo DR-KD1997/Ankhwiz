@@ -23,12 +23,17 @@
   import { mediaToken, mediaUrl, plainText } from '../media';
   import { kanaOf, plainOf, readingWords, romajiToKana } from '../furigana';
   import { cardVoices, fieldOn } from '../readAloud';
+  import { scopeCss } from '../cardTypes';
+  import RecordButton from './RecordButton.svelte';
+  import { playRecording, type Recording } from '../record';
   import Furi, { setFurigana } from './Furi.svelte';
   import Media from './Media.svelte';
   import Picture from './Picture.svelte';
   import Icon from './Icon.svelte';
   import Thoth, { type Cue, type Reaction } from './Thoth.svelte';
   import { offerPart, signal } from '../tour.svelte';
+  import { lookupState, partOfCard, setLookup } from '../lookup.svelte';
+  import WordText from './WordText.svelte';
 
   const s = $derived(ui.session!);
   const ex = $derived(s.exercise);
@@ -77,6 +82,9 @@
   const voice = $derived(look.speak !== 'off' && canSpeak());
   // What is asked and what is revealed each come from a field, read in that
   // field's language; whether each is read follows the deck's boxes (see readAloud.ts).
+  // The deck's own card styling (Deck options › Card style), kept to this lesson.
+  const cssScope = 'deck-css';
+  const deckCss = $derived(look.cardCss?.trim() ? scopeCss(look.cardCss, cssScope + '.' + cssScope).replace(/position\s*:\s*fixed/gi, 'position: static') : '');
   const voices = $derived(cardVoices(look, ex));
   const voiceQ = $derived(voice && voices.qOn);
   const voiceA = $derived(voice && voices.aOn);
@@ -88,6 +96,12 @@
   // Words marked with their own language in the card editor, and the deck's quote rule.
   const marks = $derived(ex ? (deck.notes[ex.noteId]?.voices ?? []) : []);
   const quoteLang = $derived(look.quoteLang ?? '');
+  // Record yourself after answering, then hear yours followed by the card's voice.
+  async function compare(r: Recording) {
+    await playRecording(r);
+    if (ex && voiceA && answerText) await say(ex.answer, aLang);
+  }
+
   async function say(text: string, lang: string) {
     // Words with readings are read by their readings: 今日 as きょう, not こんにち.
     text = kanaOf(plainText(text));
@@ -177,6 +191,16 @@
       return done || ex?.kind === 'meet';
     },
     peek: () => (peeked = true),
+  });
+  // Word look-up: before answering, looking up the card's own question or
+  // answer counts as help, as peeking at a reading does.
+  setLookup({
+    get deckId() {
+      return s.deckId;
+    },
+    lang: () => qLang,
+    asked: (w: string) => !done && !!ex && ex.kind !== 'meet' && partOfCard(w, [...cardWords, ex.answer, ...(ex.cloze ? [] : [ex.prompt])]),
+    helped: () => (peeked = true),
   });
   /** An answer as one line of text: its readings in brackets after it. */
   const lineOf = (text: string) => (text.includes('[') && plainOf(text) !== text ? `${plainOf(text)} (${kanaOf(text)})` : text);
@@ -456,7 +480,7 @@
    *  or, when building, 1–9 place a word and Backspace takes back the last),
    *  E explains, R reads aloud, S skips for today, Esc leaves, ? shows the keys. */
   function onKey(e: KeyboardEvent) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || lookupState.open) return;
     const typing = e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLInputElement && e.target.type !== 'checkbox');
     if (e.key === 'Escape') {
       if (help) help = false;
@@ -540,6 +564,10 @@
   const stageWord = $derived(
     !ex ? '' : testing ? (ex.reverse ? t('Other way round') : t('No hints')) : (ex.kind === 'meet' ? t('New') : t('Stage {stage} · {name}', { stage: ex.stage, name: stageName(limits.stageNames[ex.stage - 1]) })) + (ex.reverse ? t(' · Other way round') : ex.cloze ? t(' · Fill the gap') : ''),
   );
+  const cardWords = $derived.by(() => {
+    const n = ex ? deck.notes[ex.noteId] : undefined;
+    return n ? [n.front, n.back, n.extra ?? ''].map(plainText) : [];
+  });
   const meetFront = $derived(plainText(!ex ? '' : ex.reverse || ex.cloze ? ex.prompt : deck.notes[ex.noteId]?.front ?? ex.prompt));
   /** The answer as text; empty when it is a picture or a sound, which shows with the answer's media. */
   const answerText = $derived(plainText(ex?.answer));
@@ -601,8 +629,9 @@
 
 <svelte:window onkeydown={onKey} />
 
+{#if deckCss}<svelte:element this={'style'}>{deckCss}</svelte:element>{/if}
 <section
-  class="session font-{look.font}"
+  class="session font-{look.font} {cssScope}"
   class:pinned={!s.finished && !!ex}
   style="--scale: {scale}"
   dir={look.rtl ? 'rtl' : undefined}
@@ -689,11 +718,11 @@
       </p>
       {#if ex.kind !== 'meet'}
         {#if ex.kana}<div class="said-row">
-          <h1 class="display" lang="ja" style="font-size: calc({promptSize}px * var(--scale))">{#if ex.mark && ex.prompt.includes(ex.mark)}{ex.prompt.slice(0, ex.prompt.indexOf(ex.mark))}<mark class="kana-mark">{ex.mark}</mark>{ex.prompt.slice(ex.prompt.indexOf(ex.mark) + ex.mark.length)}{:else}{ex.prompt}{/if}</h1>
+          <h1 class="display question" lang="ja" style="font-size: calc({promptSize}px * var(--scale))">{#if ex.mark && ex.prompt.includes(ex.mark)}{ex.prompt.slice(0, ex.prompt.indexOf(ex.mark))}<mark class="kana-mark">{ex.mark}</mark>{ex.prompt.slice(ex.prompt.indexOf(ex.mark) + ex.mark.length)}{:else}{ex.prompt}{/if}</h1>
         </div>
         <p class="ask-line">{ex.mark ? t('How is the marked word read?') : t('How is it read?')}</p>
         {:else if plainText(ex.prompt)}<div class="said-row">
-          <h1 class="display" dir="auto" style="font-size: calc({promptSize}px * var(--scale))"><VoiceText text={ex.picture && /^(Which part is hidden\?|What is under the hidden part\?)$/.test(ex.prompt) ? t(ex.prompt) : ex.prompt} lang={qLang} {marks} {quoteLang} show={voice} /></h1>
+          <h1 class="display question" dir="auto" style="font-size: calc({promptSize}px * var(--scale))"><VoiceText text={ex.picture && /^(Which part is hidden\?|What is under the hidden part\?)$/.test(ex.prompt) ? t(ex.prompt) : ex.prompt} lang={qLang} {marks} {quoteLang} show={voice} look={!ex.picture} within={ex.cloze ? undefined : cardWords} /></h1>
           {#if voiceQ && !ex.cloze}<button class="icon-btn speak" aria-label={t('Hear the question')} onclick={() => say(ex.prompt, qLang)}><Icon name="sound" /></button>{/if}
         </div>{/if}
         <Fields items={ex.frontMore} first={2} base={promptSize * 0.8} label={t('question fields')} />
@@ -712,7 +741,7 @@
       <div class="meet card">
         {#if meetFront}
           <div class="said-row">
-            <p class="display front" dir="auto"><VoiceText text={meetFront} lang={qLang} {marks} {quoteLang} show={voice} /></p>
+            <p class="display front question" dir="auto"><VoiceText text={meetFront} lang={qLang} {marks} {quoteLang} show={voice} look /></p>
             {#if voiceQ}<button class="icon-btn speak" aria-label={t('Hear the question')} onclick={() => say(meetFront, qLang)}><Icon name="sound" /></button>{/if}
           </div>
         {/if}
@@ -722,7 +751,7 @@
         <hr />
         {#if answerText}
           <div class="said-row">
-            <p class="back" dir="auto"><VoiceText text={ex.answer} lang={aLang} {marks} {quoteLang} show={voice} /></p>
+            <p class="back answer" dir="auto"><VoiceText text={ex.answer} lang={aLang} {marks} {quoteLang} show={voice} look /></p>
             {#if voiceA}<button class="icon-btn speak" aria-label={t('Hear the answer')} onclick={() => say(ex.answer, aLang)}><Icon name="sound" /></button>{/if}
           </div>
         {/if}
@@ -823,8 +852,8 @@
             <p class="label">{t('The answer')}</p>
             {#if answerText}
               <div class="said-row">
-                <p class="back" dir="auto"><Furi text={ex.answer} /></p>
-                {#if voiceA}<button class="icon-btn speak" aria-label={t('Hear the answer')} onclick={() => say(ex.answer, aLang)}><Icon name="sound" /></button>{/if}
+                <p class="back answer" dir="auto"><WordText text={ex.answer} lang={aLang} /></p>
+                {#if voiceA}<button class="icon-btn speak" aria-label={t('Hear the answer')} onclick={() => say(ex.answer, aLang)}><Icon name="sound" /></button><RecordButton compact label={t('Record yourself, then compare')} onRecorded={compare} />{/if}
               </div>
             {/if}
             <Fields items={ex.answerMore} first={2} base={18} label={t('fields')} />
@@ -857,7 +886,7 @@
           {/if}
         {:else}
           {#if free.trim()}<div class="meet card yours"><p class="label">{t('You wrote')}</p><p class="back">{free}</p></div>{/if}
-          <div class="meet card"><p class="label">{t('Answer')}</p>{#if answerText}<p class="back"><Furi text={ex.answer} /></p>{/if}<Media deckId={s.deckId} names={ex.amedia} align={look.pictures ?? 'center'} /></div>
+          <div class="meet card"><p class="label">{t('Answer')}</p>{#if answerText}<p class="back answer" dir="auto"><WordText text={ex.answer} lang={aLang} /></p>{/if}<Media deckId={s.deckId} names={ex.amedia} align={look.pictures ?? 'center'} /></div>
           {#if !done && marked}
             <p class="label">{t('Thoth\'s mark: {x}', { x: marked.correct ? t('correct') : t('not yet') })} <span class="tag">{t('AI')}</span></p>
             <div class="pair">
@@ -901,7 +930,7 @@
           {#if result.promoted}<span>{t('movedUp')}</span>{/if}
           {#if s.practice}<span>{t('practiceUnchanged')}</span>{/if}
         </div>
-        {#if voiceA && answerText && ex.kind !== 'self'}<button class="icon-btn speak in-banner" aria-label={t('Hear the answer')} onclick={() => say(ex.answer, aLang)}><Icon name="sound" /></button>{/if}
+        {#if voiceA && answerText && ex.kind !== 'self'}<span class="in-banner banner-tools"><button class="icon-btn speak" aria-label={t('Hear the answer')} onclick={() => say(ex.answer, aLang)}><Icon name="sound" /></button><RecordButton compact label={t('Record yourself, then compare')} onRecorded={compare} /></span>{/if}
       </div>
       {#if ex.kind !== 'self' && (ex.amedia.length || extras.some((x) => x.trim()) || ex.answerMore.length)}
         <div class="after plain">
@@ -1730,5 +1759,10 @@
     border-bottom-width: 3px;
     border-radius: 4px;
     font: 600 12px var(--body);
+  }
+  .banner-tools {
+    display: inline-flex;
+    gap: 6px;
+    align-items: flex-start;
   }
 </style>

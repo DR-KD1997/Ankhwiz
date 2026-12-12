@@ -105,3 +105,199 @@
 1572|Was eine Karte aufdeckt, wird vorgelesen, sobald du geantwortet hast.
 1573|Was eine Karte fragt, sobald sie erscheint, dann was sie aufdeckt, sobald du geantwortet hast.
 1574|Vorgelesen werden nur die Sprachen, die ein Stapel vorliest, wie in seinen Optionen unter Vorlesen gewählt.
+1575|{"one": "{n} Notiz exportiert. {where}", "other": "{n} Notizen exportiert. {where}"}
+1576|Aus dem Lesen
+1577|den Stapel, den du offen hast, oder „Aus dem Lesen“
+1578|Eine App auf diesem Gerät
+1579|Darf {site} Karten hinzufügen?
+1580|Es nutzt die Wörterbuch-Verbindung (so, wie es mit Anki spricht). Karten, die es schickt, kommen in {deck}, in eine Lektion namens „Neu aus dem Lesen“. Du kannst das unter Einstellungen › Wörterbuch-Verbindung zurücknehmen.
+1581|Erlauben
+1582|{"one": "Schlagwort zu {n} Karte hinzugefügt.", "other": "Schlagwort zu {n} Karten hinzugefügt."}
+1583|Schlagwort „{l}“ entfernt.
+1584|{"one": "{n} Karte verschoben.", "other": "{n} Karten verschoben."}
+1585|{"one": "{n} Karte wird nicht abgefragt, bis du sie fortsetzt.", "other": "{n} Karten werden nicht abgefragt, bis du sie fortsetzt."}
+1586|{"one": "{n} Karte fortgesetzt.", "other": "{n} Karten fortgesetzt."}
+1587|{"one": "Vor dem Entfernen von {n} Karte", "other": "Vor dem Entfernen von {n} Karten"}
+1588|{"one": "{n} Karte entfernt. Vorher wurde eine Sicherung gemacht.", "other": "{n} Karten entfernt. Vorher wurde eine Sicherung gemacht."}
+1589|Vor dem Ersetzen von „{a}“ durch „{b}“
+1590|{"one": "In {n} Karte ersetzt. Vorher wurde eine Sicherung gemacht.", "other": "In {n} Karten ersetzt. Vorher wurde eine Sicherung gemacht."}
+1591|Aufnehmen
+1592|Suchwörter
+1593|beide Wörter, irgendwo
+1594|zusammen
+1595|weglassen
+1596|Frage
+1597|Antwort
+1598|Extra
+1599|Doppelt geschriebene Fragen
+1600|Auswahl fertig
+1601|Karten auswählen
+1602|Suchen und ersetzen
+1603|Ausgewählte Karten
+1604|{"one": "{n} Karte ausgewählt", "other": "{n} Karten ausgewählt"}
+1605|{"one": "Die {n} angezeigte auswählen", "other": "Alle {n} angezeigten auswählen"}
+1606|Neues oder vorhandenes Schlagwort
+1607|Schlagwort zum Hinzufügen
+1608|Schlagwort hinzufügen
+1609|Entfernen:
+1610|In Lektion verschieben
+1611|In Lektion verschieben…
+1612|{"one": "{n} Karte entfernen", "other": "{n} Karten entfernen"}
+1613|Behalten
+1614|Suchen
+1615|Ersetzen durch
+1616|Wo
+1617|Frage, Antwort und Extra
+1618|Antwort und auch akzeptierte
+1619|Groß-/Kleinschreibung beachten
+1620|In den ausgewählten Karten.
+1621|In den Karten, die Suche und Filter zeigen.
+1622|{"one": "{n} Karte wird geändert.", "other": "{n} Karten werden geändert."}
+1623|{"one": "In {n} Karte ersetzen", "other": "In {n} Karten ersetzen"}
+1624|Weglassen
+1625|{file} importieren
+1626|Die erste Zeile enthält Überschriften
+1627|Spalte {n}
+1628|Was Spalte {n} enthält
+1629|Mehrere Antworten oder falsche Optionen in einer Zelle lassen sich mit | oder ; trennen. Schlagwörter werden durch Leerzeichen getrennt. Eine Spalte „Einheit“ ordnet Notizen in Einheiten.
+1630|Erste Notizen
+1631|{"one": "{n} Notiz wird erstellt.", "other": "{n} Notizen werden erstellt."}
+1632|{"one": "{n} Zeile hat keine Frage oder Antwort und wird weggelassen.", "other": "{n} Zeilen haben keine Frage oder Antwort und werden weggelassen."}
+1633|Größere Frage
+1634|Serifenschrift
+1635|Antwort in Grün
+1636|Mehr Platz bei den Optionen
+1637|Zeitplan an deine eigenen Antworten angepasst. In der Statistik kannst du ihn neu anpassen oder zu den Standardwerten zurückkehren.
+1638|Der Zeitplan nutzt die Standardwerte. Sobald du genug getippte Antworten hast, kann die Statistik ihn an dein Gedächtnis anpassen.
+1639|Kartenstil
+1640|Dein eigenes CSS für die Lektionskarten dieses Stapels. Es kann Schrift, Farben, Größen und Abstände ändern; Skripte und externe Dateien werden nicht verwendet.
+1641|Kartenstil (CSS)
+1642|Gestaltbare Teile: .question, .answer, .option, .extra, .meet. Mit !important setzt du dich gegen Ankhwiz’ eigene Stile durch.
+1643|Stil löschen
+1644|Tabelle (.csv)
+1645|Eine Notiz pro Zeile, für Excel, Sheets oder Numbers
+1646|Text (.txt)
+1647|Tabulatorgetrennt, für Ankis Textimport und andere Apps
+1648|{word} nachschlagen
+1649|Stapel importieren (.apkg, .ankh, .csv oder .txt)
+1650|{"one": "„{title}“ hinzugefügt: {n} Eintrag.", "other": "„{title}“ hinzugefügt: {n} Einträge."}
+1651|Diese Datei konnte nicht als Wörterbuch gelesen werden.
+1652|Wörter nachschlagen
+1653|Tippe auf ein Wort, um es nachzuschlagen
+1654|In Fragen, Antworten, Geschichten und Diktaten. Zeigt zuerst deine eigenen Karten, dann deine Wörterbücher, dann Thoths Bedeutung in diesem Satz.
+1655|Thoths Bedeutung im Satz
+1656|Wenn ich frage
+1657|Von selbst, wenn unklar
+1658|Thoth antwortet von selbst, wenn deine Wörterbücher keinen Eintrag oder mehrere Bedeutungen haben. Jede Antwort nutzt deine KI-Verbindung.
+1659|Thoth antwortet nur, wenn du auf „Thoth fragen“ tippst. Dein Stapel und deine Wörterbücher funktionieren ohne KI-Verbindung.
+1660|Wörter, nach denen die Karte fragt
+1661|Als Hilfe zählen
+1662|Auf die Antwort warten
+1663|Wer die Frage oder Antwort der Karte selbst nachschlägt, wird zuerst gewarnt; dann zählt es als Hilfe: Die Karte steigt keine Stufe auf.
+1664|Frage und Antwort der Karte lassen sich erst nachschlagen, wenn du geantwortet hast.
+1665|Wörterbücher
+1666|{"one": "{n} Eintrag", "other": "{n} Einträge"}
+1667|Noch keine Wörterbücher. Das Nachschlagen findet trotzdem Wörter auf deinen eigenen Karten, und Thoth kann jedes Wort erklären.
+1668|Wird hinzugefügt… {p} %
+1669|Wörterbuch hinzufügen (.zip)
+1670|Wörterbücher für Yomitan funktionieren hier, etwa JMdict für Japanisch oder die Wiktionary-Wörterbücher für viele Sprachen. Sie bleiben auf diesem Gerät.
+1671|Wörterbuch-Verbindung
+1672|Wörterbuch-Tools Karten hinzufügen lassen
+1673|Yomitan, asbplayer und andere Tools, die über AnkiConnect Karten zu Anki hinzufügen, können sie stattdessen zu Ankhwiz hinzufügen. Nur auf diesem Gerät.
+1674|Konnte nicht starten: {error}. Vielleicht nutzt eine andere App (Anki mit AnkiConnect?) den Port {port}.
+1675|Erreichbar unter {address}. Wähle im Tool AnkiConnect mit dieser Adresse.
+1676|{"one": "Bisher {n} Karte hinzugefügt.", "other": "Bisher {n} Karten hinzugefügt."}
+1677|Port
+1678|8765 erwarten die Tools. Ändere ihn nur, wenn hier auch Anki läuft.
+1679|Neue Karten kommen in
+1680|In eine Lektion namens „{unit}“. Ein Tool kann auch einen Stapel per Namen wählen.
+1681|Den Stapel, den das Tool wählt
+1682|Erlaubte Seiten
+1683|Browser-Erweiterungen und Apps auf diesem Gerät können sich verbinden. Bei einer Webseite wirst du zuerst gefragt.
+1684|Thoth konnte nicht antworten.
+1685|Zu „{unit}“ hinzugefügt.
+1686|Neu aus dem Lesen
+1687|Die Karte braucht eine Frage und eine Antwort.
+1688|Nachschlagen schließen
+1689|Nachschlagen: {word}
+1690|Das gehört zur Frage
+1691|Das Nachschlagen der Wörter, nach denen eine Karte fragt, ist während der Fragen aus (Einstellungen › Wörter nachschlagen). Es geht, sobald du geantwortet hast.
+1692|Zurück zur Frage
+1693|<strong>{word}</strong> jetzt nachzuschlagen zählt als Hilfe, also steigt diese Karte keine Stufe auf, genau wie beim Aufdecken einer verborgenen Lesung.
+1694|Weiter versuchen
+1695|Trotzdem zeigen
+1696|von {word}
+1697|Anhören
+1698|Bei dieser Karte als Hilfe gezählt
+1699|In deinem Stapel
+1700|Wörterbuch
+1701|Nicht in deinen Wörterbüchern.
+1702|Noch keine Wörterbücher. Unter Einstellungen › Wörter nachschlagen kannst du eins importieren (Yomitan-Format).
+1703|Thoth · in diesem Satz
+1704|Thoth fragen, was es hier bedeutet
+1705|nutzt deine KI-Verbindung
+1706|Verbinde in den Einstellungen einen KI-Dienst, um Thoth nach einem Wort in seinem Satz zu fragen.
+1707|Mit dem Satz: {s}
+1708|Als Karte hinzufügen, mit diesem Satz
+1709|Schon in deinem Stapel
+1710|Statistik
+1711|heute
+1712|morgen
+1713|{m} Min.
+1714|{h} Std. {m} Min.
+1715|Noch nicht genug getippte Antworten.
+1716|Die Standardwerte passen schon zu deinen Antworten, also hat sich nichts geändert.
+1717|Angepasst. Die Vorhersagen treffen deine Antworten {gain} % besser als die Standardwerte.
+1718|Monat
+1719|3 Monate
+1720|Jahr
+1721|Statistik für
+1722|Zeitraum
+1723|Ziel {x} %
+1724|{n} pro Tag
+1725|{n} Min. pro Tag
+1726|gezählt ab 0.8.0
+1727|Lerntage
+1728|von {n} · Serie {s}
+1729|Behalten beim Tippen
+1730|nur getippte Antworten
+1731|Anteil behaltener getippter Antworten von {a} bis {b}, verglichen mit dem Ziel von {c}
+1732|Auf oder über deinem Ziel von {x} %.
+1733|{a} behalten, unter deinem Ziel von {x} %. Wiederholungen kommen dann etwas früher.
+1734|Das füllt sich, wenn du getippte Fragen an Tagen beantwortest, nachdem du eine Karte zuletzt gesehen hast.
+1735|Demnächst
+1736|nächste 30 Tage
+1737|Fällige Wiederholungen pro Tag für die nächsten 30 Tage: {x}
+1738|<strong>{n} Wiederholungen pro Tag</strong> im Schnitt; am meisten am {day} ({m}).
+1739|In den nächsten 30 Tagen kommt nichts zurück. Neue Karten kommen hinzu, sobald du sie kennenlernst.
+1740|Zeitplan: an dich angepasst
+1741|Zeitplan: Standardwerte
+1742|Angepasst am {date} anhand von {n} getippten Antworten.
+1743|Du hast {n} getippte Antworten, genug, um den Zeitplan an dein Gedächtnis anzupassen.
+1744|Zum Anpassen braucht es {need} getippte Antworten an Tagen, nachdem eine Karte zuletzt gesehen wurde; du hast bisher {n}.
+1745|Wird angepasst…
+1746|Neu anpassen
+1747|An mich anpassen
+1748|Standard nutzen
+1749|Tage, an denen du gelernt hast
+1750|letzte 15 Wochen
+1751|Mo
+1752|Mi
+1753|Fr
+1754|So
+1755|Antworten pro Tag in den letzten 15 Wochen; an {n} Tagen gelernt
+1756|{"one": "{n} Antwort", "other": "{n} Antworten"}
+1757|40+ Antworten
+1758|pro Woche
+1759|Karten pro Stufe über 12 Wochen; jetzt {x}
+1760|vor 12 Wochen
+1761|Diese Woche
+1762|Beim ersten Mal richtig, nach Stufe
+1763|Am häufigsten verfehlt
+1764|{"one": "{n} Fehler", "other": "{n} Fehler"}
+1765|Ankhwiz darf das Mikrofon nicht nutzen. Erlaube es in den Einstellungen deines Geräts, um aufzunehmen.
+1766|Dieses Gerät kann hier nicht aufnehmen.
+1767|Das Mikrofon konnte nicht gestartet werden.
+1768|Aufnahme beenden
+1769|Dich selbst aufnehmen
+1770|Dich aufnehmen, dann vergleichen

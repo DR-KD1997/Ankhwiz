@@ -227,6 +227,21 @@ pub fn explain_request(deck: &Deck, note_id: &str, given: &str) -> AiRequest {
     request("explain", vec![sys("Answer in at most 90 words of plain text, with no headings or lists."), user(ask)], false, false, 0.4)
 }
 
+/// The meaning of one word or phrase as it is used in one sentence (word
+/// look-up). The sentence itself is never translated, so a question is not
+/// given away.
+pub fn lookup_request(deck: &Deck, word: &str, sentence: &str, lang: &str) -> AiRequest {
+    let into = if lang.trim().is_empty() { "the learner's language".to_string() } else { lang.trim().to_string() };
+    let ask = format!(
+        "Deck: {}\nSentence: {}\nWord or phrase: {}\n\nWhat does the word or phrase mean in this sentence? Give its meaning in {into}, then its dictionary form if it differs. \
+Do not translate or explain the rest of the sentence.",
+        deck.name,
+        clip(sentence.trim(), 600),
+        clip(word.trim(), 80)
+    );
+    request("lookup", vec![sys("Answer in at most 25 words of plain text: the meaning first, then (if useful) the dictionary form in brackets. No headings, lists or quotes."), user(ask)], false, false, 0.2)
+}
+
 /// A conversation with Thoth, grounded in the open deck.
 pub fn chat_request(deck: &Deck, history: &[Message], question: &str) -> AiRequest {
     let grounding = format!(

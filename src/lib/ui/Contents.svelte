@@ -11,12 +11,15 @@
   import { cardIds, filledIn, gapNumbers } from './cardIds';
   import type { CardState, Edit, Note, Occlusion } from '../core/types';
   import { freeName, isAudio, putMedia } from '../media';
-  import { data, editDeck, flagCard, now, openPanel, ui } from '../store.svelte';
+  import { data, editDeck, flagCard, makeBackup, now, openPanel, ui } from '../store.svelte';
   import Icon from './Icon.svelte';
   import Media from './Media.svelte';
   import OcclusionEditor from './OcclusionEditor.svelte';
   import { moved, sortable } from './sortable';
-  import { noteHas } from './searchIndex';
+  import RecordButton from './RecordButton.svelte';
+  import type { Recording } from '../record';
+  import { searchIndex } from './searchIndex';
+  import { compile, duplicateIds, type NoteFacts } from './searchQuery';
   import { flagOf, langName } from '../languages';
 
   const deck = $derived(data.decks[ui.deckId!]);
@@ -24,7 +27,7 @@
 
   let query = $state('');
   let label = $state('');
-  let show = $state<'all' | 'stopped' | 'tricky' | 'ai' | 'new' | 'unsourced'>('all');
+  let show = $state<'all' | 'stopped' | 'tricky' | 'ai' | 'new' | 'unsourced' | 'dups'>('all');
   let editing = $state<string | null>(ui.editNote);
   let adding = $state<string | null>(null);
   let renaming = $state<string | null>(null);
@@ -51,13 +54,42 @@
       met: states.length > 0,
     };
   }
-  const q = $derived(query.trim().toLowerCase());
+  // Search words (see searchQuery.ts): plain words, "phrases", -leave-out, label:, stage:, is:, unit:, lesson:, q:, a:, x:.
+  const tester = $derived(compile(query));
+  const wantsDups = $derived(show === 'dups' || /is:dup/i.test(query));
+  const dups = $derived(wantsDups ? duplicateIds(Object.values(deck.notes)) : new Set<string>());
+  const placeOf = $derived.by(() => {
+    const m = new Map<string, { unit: string; lesson: string }>();
+    for (const u of deck.units) for (const lid of u.lessonIds) for (const nid of deck.lessons[lid]?.noteIds ?? []) m.set(nid, { unit: u.name, lesson: deck.lessons[lid].name });
+    return m;
+  });
+  const facts: NoteFacts = {
+    text: (n) => searchIndex(deck.notes).get(n.id) ?? '',
+    stage: (n) => {
+      const st = stateOf(n);
+      return st.met ? st.stage : 0;
+    },
+    due: (n) => {
+      const at = now();
+      return cardsOf(n).some((c) => {
+        const p = progress[c];
+        return !!p && !p.suspended && p.due <= at;
+      });
+    },
+    stopped: (n) => stateOf(n).stopped,
+    lapses: (n) => stateOf(n).lapses,
+    unit: (n) => placeOf.get(n.id)?.unit ?? '',
+    lesson: (n) => placeOf.get(n.id)?.lesson ?? '',
+    dup: (n) => dups.has(n.id),
+  };
+  let searchHelp = $state(false);
   function matches(n: Note): boolean {
-    if (q && !noteHas(deck.notes, n, q)) return false;
+    if (tester && !tester(n, facts)) return false;
     if (label && !(n.labels ?? []).includes(label)) return false;
     if (show === 'all') return true;
     if (show === 'ai') return !!n.ai;
     if (show === 'unsourced') return !!n.source && !n.source.found;
+    if (show === 'dups') return dups.has(n.id);
     // Only these filters need the cards' progress, which is slower to look up for every note.
     const st = stateOf(n);
     if (show === 'stopped' && !st.stopped) return false;
@@ -80,6 +112,93 @@
     }));
   });
   const shown = $derived(groups.reduce((t, g) => t + g.lessons.reduce((s, l) => s + l.notes.length, 0), 0));
+  const shownNotes = $derived(groups.flatMap((g) => g.lessons.flatMap((l) => l.notes)));
+
+  // ---------- choosing several cards ----------
+  let selecting = $state(false);
+  let selected = $state<Set<string>>(new Set());
+  let bulkLabel = $state('');
+  let bulkLesson = $state('');
+  let confirmBulkDelete = $state(false);
+  function toggleSel(id: string) {
+    const next = new Set(selected);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    selected = next;
+  }
+  function selectShown() {
+    selected = new Set(shownNotes.map((n) => n.id));
+  }
+  function endSelecting() {
+    selecting = false;
+    selected = new Set();
+    confirmBulkDelete = false;
+  }
+  const chosen = $derived([...selected].map((id) => deck.notes[id]).filter(Boolean));
+  function addLabel() {
+    const l = bulkLabel.trim().replace(/\s+/g, '_');
+    if (!l) return;
+    edit(chosen.filter((n) => !(n.labels ?? []).includes(l)).map((n) => ({ op: 'update', noteId: n.id, labels: [...(n.labels ?? []), l] })), plural('Label added to {n} card.', 'Label added to {n} cards.', chosen.length));
+    bulkLabel = '';
+  }
+  function removeLabel(l: string) {
+    edit(chosen.filter((n) => (n.labels ?? []).includes(l)).map((n) => ({ op: 'update', noteId: n.id, labels: (n.labels ?? []).filter((x) => x !== l) })), t('Label “{l}” removed.', { l }));
+  }
+  function moveChosen() {
+    if (!bulkLesson) return;
+    edit(chosen.map((n) => ({ op: 'move', noteId: n.id, lessonId: bulkLesson })), plural('{n} card moved.', '{n} cards moved.', chosen.length));
+    bulkLesson = '';
+  }
+  function flagChosen(flag: 'stop' | 'resume') {
+    for (const n of chosen) for (const c of cardsOf(n)) if (progress[c] || flag === 'stop') flagCard(deck.id, c, flag);
+    notice = flag === 'stop' ? plural('{n} card will not be asked until resumed.', '{n} cards will not be asked until resumed.', chosen.length) : plural('{n} card resumed.', '{n} cards resumed.', chosen.length);
+  }
+  function deleteChosen() {
+    makeBackup(deck.id, plural('Before removing {n} card', 'Before removing {n} cards', chosen.length));
+    edit(chosen.map((n) => ({ op: 'delete', noteId: n.id })), plural('{n} card removed. A backup was made first.', '{n} cards removed. A backup was made first.', chosen.length));
+    endSelecting();
+  }
+  const chosenLabels = $derived([...new Set(chosen.flatMap((n) => n.labels ?? []))].sort());
+
+  // ---------- find and replace ----------
+  let replacing = $state(false);
+  let findText = $state('');
+  let replaceText = $state('');
+  let inField = $state<'all' | 'front' | 'back' | 'extra'>('all');
+  let matchCase = $state(false);
+  const finder = $derived(findText ? new RegExp(findText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), matchCase ? 'g' : 'gi') : null);
+  const swap = (s: string | undefined) => (s && finder ? s.replace(finder, replaceText) : s);
+  function changesFor(n: Note): Edit | null {
+    if (!finder) return null;
+    const e: Edit = { op: 'update', noteId: n.id };
+    let changed = false;
+    const take = (key: 'front' | 'back' | 'extra', v: string | undefined) => {
+      const next = swap(v);
+      if (v !== undefined && next !== v) {
+        (e as Record<string, unknown>)[key] = next;
+        changed = true;
+      }
+    };
+    if (inField === 'all' || inField === 'front') take('front', n.front);
+    if (inField === 'all' || inField === 'back') {
+      take('back', n.back);
+      const alts = n.alts?.map((a) => swap(a) ?? a);
+      if (alts && alts.join('\u0000') !== n.alts!.join('\u0000')) {
+        (e as { alts?: string[] }).alts = alts;
+        changed = true;
+      }
+    }
+    if (inField === 'all' || inField === 'extra') take('extra', n.extra);
+    return changed ? e : null;
+  }
+  const scope = $derived(selecting && selected.size ? chosen : shownNotes);
+  const pendingEdits = $derived(replacing && finder ? scope.map(changesFor).filter((x): x is Edit => !!x) : []);
+  function replaceAll() {
+    if (!pendingEdits.length) return;
+    makeBackup(deck.id, t('Before replacing “{a}” with “{b}”', { a: findText, b: replaceText }));
+    edit(pendingEdits, plural('Replaced in {n} card. A backup was made first.', 'Replaced in {n} cards. A backup was made first.', pendingEdits.length));
+  }
+
   // Very large decks list their cards a few hundred at a time, lesson by lesson.
   const PAGE = 400;
   let limit = $state(PAGE);
@@ -272,6 +391,12 @@
     }
   }
 
+  async function attachRecording(side: 'qmedia' | 'amedia', r: Recording) {
+    const name = await freeName(deck.id, `recording-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.${r.ext}`);
+    if (await putMedia(deck.id, name, r.blob)) form[side] = [...form[side], name];
+    else notice = t('This device could not store the file.');
+  }
+
   // ---------- history ----------
   const day = (d: number) => new Date(d * 86_400_000).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   const dueText = (c: CardState) => {
@@ -377,7 +502,7 @@
         {#each form.qmedia as m (m)}
           <button class="chip" onclick={() => (form.qmedia = form.qmedia.filter((x) => x !== m))}>{isAudio(m) ? '♪' : '▣'} {m} <Icon name="close" size={12} /></button>
         {/each}
-        <label class="quiet attach">{t('Add')}<input type="file" accept="image/*,audio/*" multiple onchange={(e) => attach('qmedia', e.currentTarget.files)} /></label>
+        <label class="quiet attach">{t('Add')}<input type="file" accept="image/*,audio/*" multiple onchange={(e) => attach('qmedia', e.currentTarget.files)} /></label><RecordButton label={t('Record')} onRecorded={(r) => attachRecording('qmedia', r)} />
       </div>
       {#if !isCloze}
         <div class="media-edit">
@@ -386,7 +511,7 @@
           {#each form.amedia as m (m)}
             <button class="chip" onclick={() => (form.amedia = form.amedia.filter((x) => x !== m))}>{isAudio(m) ? '♪' : '▣'} {m} <Icon name="close" size={12} /></button>
           {/each}
-          <label class="quiet attach">{t('Add')}<input type="file" accept="image/*,audio/*" multiple onchange={(e) => attach('amedia', e.currentTarget.files)} /></label>
+          <label class="quiet attach">{t('Add')}<input type="file" accept="image/*,audio/*" multiple onchange={(e) => attach('amedia', e.currentTarget.files)} /></label><RecordButton label={t('Record')} onRecorded={(r) => attachRecording('amedia', r)} />
         </div>
       {/if}
       <div class="field">
@@ -497,10 +622,20 @@
     </div>
   {:else}
     <div class="filters">
-      <label class="search">
-        <Icon name="search" size={18} />
-        <input bind:value={query} placeholder={t('Search cards')} aria-label={t('Search cards')} />
-      </label>
+      <div class="searchrow">
+        <label class="search">
+          <Icon name="search" size={18} />
+          <input bind:value={query} placeholder={t('Search cards')} aria-label={t('Search cards')} />
+        </label>
+        <button class="icon-btn" aria-label={t('Search words')} aria-expanded={searchHelp} onclick={() => (searchHelp = !searchHelp)}>?</button>
+      </div>
+      {#if searchHelp}
+        <div class="searchhelp plain">
+          <p><code>casa house</code> {t('both words, anywhere')} · <code>"the house"</code> {t('together')} · <code>-dog</code> {t('leave out')}</p>
+          <p><code>label:verbs</code> · <code>stage:3</code> · <code>stage:4-5</code> · <code>is:due</code> · <code>is:new</code> · <code>is:stopped</code> · <code>is:tricky</code> · <code>is:dup</code> · <code>is:ai</code></p>
+          <p><code>unit:food</code> · <code>lesson:2</code> · <code>q:casa</code> {t('question')} · <code>a:house</code> {t('answer')} · <code>x:word</code> {t('extra')}</p>
+        </div>
+      {/if}
       <div class="pair">
         <select class="input" bind:value={show} aria-label={t('Show')}>
           <option value="all">{t('All cards')}</option>
@@ -508,6 +643,7 @@
           <option value="tricky">{t('Tricky')}</option>
           <option value="stopped">{t('Stopped')}</option>
           <option value="ai">{t('Written by AI')}</option>
+          <option value="dups">{t('Questions written twice')}</option>
           {#if deck.sources?.length}<option value="unsourced">{t('Not found in sources')}</option>{/if}
         </select>
         {#if allLabels.length}
@@ -517,8 +653,72 @@
           </select>
         {/if}
       </div>
-      <button class="quiet add" onclick={() => open(null)}><Icon name="plus" size={18} /> {t('Add a card')}</button>
+      <div class="tools">
+        <button class="quiet add" onclick={() => open(null)}><Icon name="plus" size={18} /> {t('Add a card')}</button>
+        <button class="quiet" aria-pressed={selecting} onclick={() => (selecting ? endSelecting() : (selecting = true))}><Icon name="check" size={18} /> {selecting ? t('Done choosing') : t('Choose cards')}</button>
+        <button class="quiet" aria-expanded={replacing} onclick={() => (replacing = !replacing)}><Icon name="search" size={18} /> {t('Find and replace')}</button>
+      </div>
     </div>
+
+    {#if selecting}
+      <div class="bulk plain" role="region" aria-label={t('Chosen cards')}>
+        <div class="bulkhead">
+          <strong>{plural('{n} card chosen', '{n} cards chosen', selected.size)}</strong>
+          <button class="link" onclick={selectShown}>{plural('Choose all {n} shown', 'Choose all {n} shown', shownNotes.length)}</button>
+          {#if selected.size}<button class="link" onclick={() => (selected = new Set())}>{t('Clear')}</button>{/if}
+        </div>
+        {#if selected.size}
+          <div class="bulkrow">
+            <input class="input" bind:value={bulkLabel} placeholder={t('New or existing label')} aria-label={t('Label to add')} list="all-labels" onkeydown={(e) => e.key === 'Enter' && addLabel()} />
+            <datalist id="all-labels">{#each allLabels as l (l)}<option value={l}></option>{/each}</datalist>
+            <button class="quiet" disabled={!bulkLabel.trim()} onclick={addLabel}>{t('Add label')}</button>
+          </div>
+          {#if chosenLabels.length}
+            <div class="chips">
+              <span class="hint">{t('Remove:')}</span>
+              {#each chosenLabels as l (l)}<button class="chip" onclick={() => removeLabel(l)}>{l} ×</button>{/each}
+            </div>
+          {/if}
+          <div class="bulkrow">
+            <select class="input" bind:value={bulkLesson} aria-label={t('Move to lesson')}>
+              <option value="">{t('Move to lesson…')}</option>
+              {#each lessonList as l (l.id)}<option value={l.id}>{l.unit} · {l.name}</option>{/each}
+            </select>
+            <button class="quiet" disabled={!bulkLesson} onclick={moveChosen}>{t('Move')}</button>
+          </div>
+          <div class="bulkrow">
+            <button class="quiet" onclick={() => flagChosen('stop')}>{t('Stop asking')}</button>
+            <button class="quiet" onclick={() => flagChosen('resume')}>{t('Resume')}</button>
+            {#if confirmBulkDelete}
+              <button class="quiet danger" onclick={deleteChosen}>{plural('Remove {n} card', 'Remove {n} cards', selected.size)}</button>
+              <button class="link" onclick={() => (confirmBulkDelete = false)}>{t('Keep them')}</button>
+            {:else}
+              <button class="quiet" onclick={() => (confirmBulkDelete = true)}><Icon name="trash" size={18} /> {t('Remove')}</button>
+            {/if}
+          </div>
+        {/if}
+      </div>
+    {/if}
+
+    {#if replacing}
+      <div class="bulk plain" role="region" aria-label={t('Find and replace')}>
+        <div class="bulkrow">
+          <input class="input" bind:value={findText} placeholder={t('Find')} aria-label={t('Find')} />
+          <input class="input" bind:value={replaceText} placeholder={t('Replace with')} aria-label={t('Replace with')} />
+        </div>
+        <div class="bulkrow">
+          <select class="input" bind:value={inField} aria-label={t('Where')}>
+            <option value="all">{t('Question, answer and extra')}</option>
+            <option value="front">{t('Question')}</option>
+            <option value="back">{t('Answer and also accepted')}</option>
+            <option value="extra">{t('Extra')}</option>
+          </select>
+          <label class="check"><input type="checkbox" bind:checked={matchCase} /> {t('Match capitals')}</label>
+        </div>
+        <p class="hint">{selecting && selected.size ? t('In the chosen cards.') : t('In the cards shown by the search and filters.')} {findText ? plural('{n} card will change.', '{n} cards will change.', pendingEdits.length) : ''}</p>
+        <button class="primary" disabled={!pendingEdits.length} onclick={replaceAll}>{plural('Replace in {n} card', 'Replace in {n} cards', pendingEdits.length)}</button>
+      </div>
+    {/if}
 
     {#each groups as g (g.unit.id)}
       {#if !g.lessons.length || g.lessons[0].start < limit}
@@ -555,7 +755,8 @@
                 {#each l.notes.slice(0, Math.max(0, limit - l.start)) as n (n.id)}
                   {@const st = stateOf(n)}
                   <li>
-                    <button class="row" onclick={() => open(n.id)}>
+                    <button class="row" class:picked={selecting && selected.has(n.id)} aria-pressed={selecting ? selected.has(n.id) : undefined} onclick={() => (selecting ? toggleSel(n.id) : open(n.id))}>
+                      {#if selecting}<span class="tick" aria-hidden="true">{selected.has(n.id) ? '✓' : ''}</span>{/if}
                       <span class="grow">
                         <span class="front" dir="auto"><Furi text={text(n)} /></span>
                         {#if !n.cloze}<span class="back" dir="auto"><Furi text={n.back} /></span>{/if}
@@ -873,9 +1074,10 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    padding: 0 12px;
-    font-size: 14px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 14px;
+    font-weight: 700;
     cursor: pointer;
   }
   .attach input {
@@ -1018,5 +1220,100 @@
     background: var(--emerald);
     border-color: var(--emerald);
     color: #fbf4e2;
+  }
+  .searchrow {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .searchrow .search {
+    flex: 1;
+  }
+  .searchhelp {
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .searchhelp p {
+    margin: 2px 0;
+  }
+  .searchhelp code {
+    padding: 0 4px;
+    background: var(--bg);
+    border: 1px solid var(--hair);
+    font-size: 12px;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tools button {
+    flex: 1 1 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .bulk {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+  .bulkhead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: baseline;
+  }
+  .bulkrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .bulkrow .input {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .check {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .danger {
+    color: var(--off-text);
+  }
+  .tick {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    font-weight: 700;
+  }
+  .row.picked {
+    background: var(--sel-bg);
   }
 </style>

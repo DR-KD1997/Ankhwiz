@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LookupSettings from './LookupSettings.svelte';
   import { aiHost, aiReady, aiState, isLocal, listModels, saveKey } from '../ai.svelte';
   import { aiPresets, limits } from '../core';
   import type { ThothMode } from '../core/thoth';
@@ -429,6 +430,8 @@
       {/if}
     {/if}
   </div>
+
+  <LookupSettings />
 
   <div class="group">
     <p class="label">{t('Daily reminder')}</p>

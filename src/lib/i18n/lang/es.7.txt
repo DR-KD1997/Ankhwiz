@@ -105,3 +105,199 @@
 1572|Lo que revela una tarjeta se lee cuando has respondido.
 1573|Lo que pregunta una tarjeta al aparecer, y luego lo que revela cuando has respondido.
 1574|Solo se leen los idiomas que lee un mazo, según lo elegido en sus opciones en Leer en voz alta.
+1575|{"one": "{n} nota exportada. {where}", "other": "{n} notas exportadas. {where}"}
+1576|De la lectura
+1577|el mazo que tienes abierto, o «De la lectura»
+1578|Una app de este dispositivo
+1579|¿Dejar que {site} añada tarjetas?
+1580|Usa la conexión de diccionario (igual que habla con Anki). Las tarjetas que envíe irán a {deck}, en una lección llamada «Nuevas de la lectura». Puedes retirarlo en Ajustes › Conexión de diccionario.
+1581|Permitir
+1582|{"one": "Etiqueta añadida a {n} tarjeta.", "other": "Etiqueta añadida a {n} tarjetas."}
+1583|Etiqueta «{l}» quitada.
+1584|{"one": "{n} tarjeta movida.", "other": "{n} tarjetas movidas."}
+1585|{"one": "{n} tarjeta no se preguntará hasta que la reanudes.", "other": "{n} tarjetas no se preguntarán hasta que las reanudes."}
+1586|{"one": "{n} tarjeta reanudada.", "other": "{n} tarjetas reanudadas."}
+1587|{"one": "Antes de quitar {n} tarjeta", "other": "Antes de quitar {n} tarjetas"}
+1588|{"one": "{n} tarjeta quitada. Antes se hizo una copia.", "other": "{n} tarjetas quitadas. Antes se hizo una copia."}
+1589|Antes de cambiar «{a}» por «{b}»
+1590|{"one": "Cambiado en {n} tarjeta. Antes se hizo una copia.", "other": "Cambiado en {n} tarjetas. Antes se hizo una copia."}
+1591|Grabar
+1592|Palabras de búsqueda
+1593|ambas palabras, en cualquier sitio
+1594|juntas
+1595|excluir
+1596|pregunta
+1597|respuesta
+1598|extra
+1599|Preguntas escritas dos veces
+1600|Selección hecha
+1601|Elegir tarjetas
+1602|Buscar y reemplazar
+1603|Tarjetas elegidas
+1604|{"one": "{n} tarjeta elegida", "other": "{n} tarjetas elegidas"}
+1605|{"one": "Elegir la {n} mostrada", "other": "Elegir las {n} mostradas"}
+1606|Etiqueta nueva o existente
+1607|Etiqueta para añadir
+1608|Añadir etiqueta
+1609|Quitar:
+1610|Mover a la lección
+1611|Mover a la lección…
+1612|{"one": "Quitar {n} tarjeta", "other": "Quitar {n} tarjetas"}
+1613|Conservarlas
+1614|Buscar
+1615|Reemplazar por
+1616|Dónde
+1617|Pregunta, respuesta y extra
+1618|Respuesta y también las aceptadas
+1619|Distinguir mayúsculas
+1620|En las tarjetas elegidas.
+1621|En las tarjetas que muestran la búsqueda y los filtros.
+1622|{"one": "Cambiará {n} tarjeta.", "other": "Cambiarán {n} tarjetas."}
+1623|{"one": "Reemplazar en {n} tarjeta", "other": "Reemplazar en {n} tarjetas"}
+1624|Excluir
+1625|Importar {file}
+1626|La primera fila tiene los títulos
+1627|Columna {n}
+1628|Qué contiene la columna {n}
+1629|Varias respuestas u opciones incorrectas en una celda se pueden separar con | o ;. Las etiquetas se separan con espacios. Una columna Unidad agrupa las notas en unidades.
+1630|Primeras notas
+1631|{"one": "Se creará {n} nota.", "other": "Se crearán {n} notas."}
+1632|{"one": "{n} fila no tiene pregunta ni respuesta y se excluye.", "other": "{n} filas no tienen pregunta ni respuesta y se excluyen."}
+1633|Pregunta más grande
+1634|Letra con serifa
+1635|Respuesta en verde
+1636|Opciones más amplias
+1637|Ritmo ajustado a tus propias respuestas. En Estadísticas puedes ajustarlo de nuevo o volver a los valores estándar.
+1638|El ritmo usa los valores estándar. Cuando tengas suficientes respuestas escritas, Estadísticas puede ajustarlo a cómo recuerdas.
+1639|Estilo de las tarjetas
+1640|Tu propio CSS para las tarjetas de lección de este mazo. Puede cambiar letra, colores, tamaños y espacios; no se usan scripts ni archivos externos.
+1641|Estilo de las tarjetas (CSS)
+1642|Partes que puedes estilizar: .question, .answer, .option, .extra, .meet. Usa !important para imponerte a los estilos de Ankhwiz.
+1643|Borrar el estilo
+1644|Hoja de cálculo (.csv)
+1645|Una nota por fila, para Excel, Sheets o Numbers
+1646|Texto (.txt)
+1647|Separado por tabulaciones, para la importación de texto de Anki y otras apps
+1648|Buscar {word}
+1649|Importar un mazo (.apkg, .ankh, .csv o .txt)
+1650|{"one": "«{title}» añadido: {n} entrada.", "other": "«{title}» añadido: {n} entradas."}
+1651|Ese archivo no se pudo leer como diccionario.
+1652|Buscar palabras
+1653|Toca una palabra para buscarla
+1654|En preguntas, respuestas, historias y dictados. Muestra primero tus propias tarjetas, luego tus diccionarios y después el significado de Thoth en esa frase.
+1655|El significado de Thoth en la frase
+1656|Cuando yo lo pida
+1657|Solo cuando haya dudas
+1658|Thoth responde por sí mismo cuando tus diccionarios no tienen entrada o tienen varios significados. Cada respuesta usa tu conexión de IA.
+1659|Thoth responde solo cuando tocas Preguntar a Thoth. Tu mazo y tus diccionarios funcionan sin conexión de IA.
+1660|Palabras por las que pregunta la tarjeta
+1661|Contar como ayuda
+1662|Esperar a la respuesta
+1663|Buscar la propia pregunta o respuesta de la tarjeta avisa primero y luego cuenta como ayuda: la tarjeta no sube de etapa.
+1664|La pregunta y la respuesta de la tarjeta solo se pueden buscar después de responder.
+1665|Diccionarios
+1666|{"one": "{n} entrada", "other": "{n} entradas"}
+1667|Aún no hay diccionarios. La búsqueda sigue encontrando palabras en tus propias tarjetas, y Thoth puede explicar cualquier palabra.
+1668|Añadiendo… {p} %
+1669|Añadir un diccionario (.zip)
+1670|Aquí funcionan los diccionarios hechos para Yomitan, como JMdict para japonés o los diccionarios de Wiktionary para muchos idiomas. Se quedan en este dispositivo.
+1671|Conexión de diccionario
+1672|Dejar que las herramientas de diccionario añadan tarjetas
+1673|Yomitan, asbplayer y otras herramientas que añaden tarjetas a Anki mediante AnkiConnect pueden añadirlas a Ankhwiz. Solo en este dispositivo.
+1674|No se pudo iniciar: {error}. Puede que otra app (¿Anki con AnkiConnect?) use el puerto {port}.
+1675|Escuchando en {address}. En la herramienta, elige AnkiConnect con esta dirección.
+1676|{"one": "{n} tarjeta añadida hasta ahora.", "other": "{n} tarjetas añadidas hasta ahora."}
+1677|Puerto
+1678|Las herramientas esperan el 8765. Cámbialo solo si Anki también funciona aquí.
+1679|Las tarjetas nuevas van a
+1680|En una lección llamada «{unit}». Una herramienta también puede elegir un mazo por su nombre.
+1681|El mazo que elija la herramienta
+1682|Sitios permitidos
+1683|Las extensiones del navegador y las apps de este dispositivo pueden conectarse. Por una página web se te pregunta antes.
+1684|Thoth no pudo responder.
+1685|Añadida a «{unit}».
+1686|Nuevas de la lectura
+1687|La tarjeta necesita una pregunta y una respuesta.
+1688|Cerrar la búsqueda
+1689|Buscar: {word}
+1690|Eso es parte de la pregunta
+1691|Buscar las palabras por las que pregunta una tarjeta está desactivado durante las preguntas (Ajustes › Buscar palabras). Se abre cuando hayas respondido.
+1692|Volver a la pregunta
+1693|Buscar <strong>{word}</strong> ahora cuenta como ayuda, así que esta tarjeta no subirá de etapa, igual que al destapar una lectura oculta.
+1694|Seguir intentando
+1695|Mostrar de todos modos
+1696|de {word}
+1697|Escucharla
+1698|Contado como ayuda en esta tarjeta
+1699|En tu mazo
+1700|Diccionario
+1701|No está en tus diccionarios.
+1702|Aún no hay diccionarios. En Ajustes › Buscar palabras puedes importar uno (formato Yomitan).
+1703|Thoth · en esta frase
+1704|Preguntar a Thoth qué significa aquí
+1705|usa tu conexión de IA
+1706|Conecta un servicio de IA en Ajustes para preguntar a Thoth por una palabra en su frase.
+1707|Con la frase: {s}
+1708|Añadir como tarjeta, con esta frase
+1709|Ya está en tu mazo
+1710|Estadísticas
+1711|hoy
+1712|mañana
+1713|{m} min
+1714|{h} h {m} min
+1715|Todavía no hay suficientes respuestas escritas.
+1716|Los valores estándar ya se ajustan a tus respuestas, así que no cambió nada.
+1717|Ajustado. Las predicciones aciertan tus respuestas un {gain} % mejor que los valores estándar.
+1718|Mes
+1719|3 meses
+1720|Año
+1721|Estadísticas de
+1722|Periodo
+1723|meta {x} %
+1724|{n} al día
+1725|{n} min al día
+1726|contado desde la 0.8.0
+1727|Días de estudio
+1728|de {n} · racha {s}
+1729|Recordadas al escribir
+1730|solo respuestas escritas
+1731|Proporción de respuestas escritas recordadas, de {a} a {b}, frente a una meta de {c}
+1732|En tu meta del {x} % o por encima.
+1733|{a} recordadas, por debajo de tu meta del {x} %. Cuando pasa eso, los repasos llegan un poco antes.
+1734|Esto se llena a medida que respondes preguntas escritas en días posteriores a la última vez que viste una tarjeta.
+1735|Próximamente
+1736|próximos 30 días
+1737|Repasos pendientes cada día durante los próximos 30 días: {x}
+1738|<strong>{n} repasos al día</strong> de media; el día con más es {day} ({m}).
+1739|Nada vuelve en los próximos 30 días. Las tarjetas nuevas se suman a medida que las conoces.
+1740|Ritmo: ajustado a ti
+1741|Ritmo: valores estándar
+1742|Ajustado el {date} con {n} respuestas escritas.
+1743|Tienes {n} respuestas escritas, suficientes para ajustar el ritmo a cómo recuerdas.
+1744|Para ajustar hacen falta {need} respuestas escritas en días posteriores a la última vez que se vio una tarjeta; por ahora tienes {n}.
+1745|Ajustando…
+1746|Ajustar de nuevo
+1747|Ajustar a mí
+1748|Usar el estándar
+1749|Días que estudiaste
+1750|últimas 15 semanas
+1751|lu
+1752|mi
+1753|vi
+1754|do
+1755|Respuestas cada día en las últimas 15 semanas; estudiaste {n} días
+1756|{"one": "{n} respuesta", "other": "{n} respuestas"}
+1757|40+ respuestas
+1758|cada semana
+1759|Tarjetas en cada etapa durante 12 semanas; ahora {x}
+1760|hace 12 semanas
+1761|Esta semana
+1762|Acertadas a la primera, por etapa
+1763|Las que más fallas
+1764|{"one": "{n} fallo", "other": "{n} fallos"}
+1765|Ankhwiz no puede usar el micrófono. Permítelo en los ajustes de tu dispositivo para grabar.
+1766|Este dispositivo no puede grabar aquí.
+1767|No se pudo iniciar el micrófono.
+1768|Detener la grabación
+1769|Grabarte
+1770|Grabarte y luego comparar

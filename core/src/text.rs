@@ -15,7 +15,7 @@ pub fn strip_accents(s: &str) -> String {
 pub fn normalize(s: &str, strict_accents: bool) -> String {
     // Readings in brackets are not part of the answer, and katakana and
     // hiragana count the same (ベンキョウ is べんきょう).
-    let s = crate::furigana::to_hiragana(&crate::furigana::plain(s));
+    let s = crate::furigana::to_hiragana(&crate::furigana::plain(&without_math_marks(s)));
     let lowered: String = s.nfkc().collect::<String>().to_lowercase();
     let cleaned: String = lowered.chars().filter(|c| !PUNCT.contains(c)).collect();
     let spaced = cleaned.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -24,6 +24,19 @@ pub fn normalize(s: &str, strict_accents: bool) -> String {
     } else {
         strip_accents(&spaced)
     }
+}
+
+/// Maths written as \( \), \[ \], [$] [/$] or [$$] [/$$] (Anki's forms) is
+/// matched on its source, without the marks around it.
+pub fn without_math_marks(s: &str) -> String {
+    if !(s.contains("\\(") || s.contains("\\[") || s.contains("[$")) {
+        return s.to_string();
+    }
+    let mut out = s.to_string();
+    for mark in ["[/$$]", "[$$]", "[/$]", "[$]", "\\(", "\\)", "\\[", "\\]"] {
+        out = out.replace(mark, "");
+    }
+    out
 }
 
 /// Edit distance where a swap of two neighbouring letters counts as one edit.
@@ -299,6 +312,12 @@ pub fn is_buildable(answer: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn maths_marks_are_ignored_when_matching() {
+        assert_eq!(normalize("\\(x^2\\)", false), normalize("x^2", false));
+        assert_eq!(without_math_marks("[$]a+b[/$]"), "a+b");
+    }
 
     #[test]
     fn sentences_and_unspaced_text_can_be_built() {

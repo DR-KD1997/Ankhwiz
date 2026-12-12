@@ -85,7 +85,7 @@ pub fn apply_outcome(card: &CardState, o: &Outcome, clock: Clock, answer_len: us
 pub fn apply_with(card: &CardState, o: &Outcome, clock: Clock, answer_len: usize, opts: &DeckOptions) -> Applied {
     let before = card.stage;
     let grade = grade_of(before, o, answer_len);
-    let limits = Limits { retention: opts.retention, max_interval: opts.max_interval as f64 };
+    let limits = Limits { retention: opts.retention, max_interval: opts.max_interval as f64, w: crate::schedule::weights_of(opts.fsrs.as_ref()) };
     let sched = review_with(card.mem, grade, clock, limits);
 
     let mut stage = before;
@@ -124,7 +124,14 @@ pub fn apply_with(card: &CardState, o: &Outcome, clock: Clock, answer_len: usize
     }
 
     let mut hist = card.hist.clone();
-    hist.push(Seen { day: clock.day(), ok: o.correct, stage: before });
+    let rating = match grade {
+        Grade::Again => 1,
+        Grade::Hard => 2,
+        Grade::Good => 3,
+        Grade::Easy => 4,
+    };
+    let secs = if o.ms > 0.0 { Some((o.ms / 1000.0).round().min(3600.0) as u16) } else { None };
+    hist.push(Seen { day: clock.day(), ok: o.correct, stage: before, g: Some(rating), s: secs });
     if hist.len() > HISTORY {
         hist.drain(..hist.len() - HISTORY);
     }

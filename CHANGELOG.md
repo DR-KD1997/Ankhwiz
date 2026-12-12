@@ -3,6 +3,82 @@
 What changed in each version of Ankhwiz. Downloads are on the
 [Releases page](https://github.com/DR-KD1997/Ankhwiz/releases).
 
+## 0.8.0 · 2026-12-12
+
+[Every change to the code since 0.7.1.2](https://github.com/DR-KD1997/Ankhwiz/compare/v0.7.1.2...v0.8.0)
+
+Statistics, a scheduler fitted to how you remember, word look-up while you study, maths on cards, spreadsheet import and export, a stronger card browser, card styling, voice recording, and a dictionary connection for Yomitan and other AnkiConnect tools.
+
+### Added
+- **Word look-up** (Settings › Word look-up): tap a word in a question, an
+  answer, a reading story or a dictation result. A sheet slides up with, in
+  layers:
+  - **In your deck:** cards that already have this word.
+  - **Dictionary:** your own dictionaries, imported from Yomitan `.zip`
+    files (JMdict, Wiktionary and many more) and kept on the device. Word
+    forms are found too ("ate" finds "eat", 食べました finds 食べる).
+  - **Thoth · in this sentence:** with your AI connection, what the word
+    means here, without translating the whole sentence. Thoth answers when
+    you ask, or by himself when the dictionary has no entry or several
+    meanings.
+  - **Add as card, with this sentence** puts it in a lesson called
+    "New from reading".
+  - Looking up the word a card is asking about warns you first and then
+    counts as help (the card doesn't move up a stage), or can wait until
+    you've answered.
+- **Statistics** (replaces Progress): remembered when typed against your
+  aim, answers, time and days studied for a month, 3 months or a year; the
+  next 30 days; a calendar of the days you studied; cards by stage week by
+  week; right first time by stage; and the cards you miss most. For one deck
+  or all decks.
+- **Scheduler fitted to you:** once a deck has 300 typed answers on days
+  after a card was last seen, Statistics › Fit to me tunes the FSRS formulas
+  to your own answers. Use standard goes back. Answers now record how long
+  you took and how well you did, for better fitting later.
+- **Maths on cards:** `\( … \)`, `\[ … \]` and Anki's `[$] … [/$]` are drawn
+  with KaTeX in lessons, the card browser and previews, offline. Typed
+  answers ignore the maths marks, and read aloud skips them.
+- **Spreadsheets and text:** import `.csv`, `.tsv` and `.txt` files
+  (including Anki's text exports with their `#separator`, `#html` and
+  `#columns` headers) with a column mapper and a preview. Deck options ›
+  Export adds **Spreadsheet (.csv)** and **Text (.txt)**.
+- **Card browser:**
+  - Search words: `label:` (or `tag:`), `stage:3`, `is:due`, `is:new`,
+    `is:stopped`, `is:tricky`, `is:ai`, `is:dup`, `unit:`, `lesson:`,
+    `q:`/`a:`/`x:` for one side, `-word` to leave out, `"exact words"`. The
+    **?** beside the search lists them.
+  - **Questions written twice** filter.
+  - **Choose cards** to add or remove a label, move them to a lesson, stop
+    or resume them, or remove them (a backup is made first).
+  - **Find and replace** in the chosen cards or everything shown, in the
+    question, answer and extra, or the answer and accepted answers, with a
+    backup first.
+- **Card style:** Deck options › Card style takes your own CSS for the
+  deck's lesson cards, with presets (Larger question, Serif type, Answer in
+  green, Roomier options). It stays inside the card.
+- **Voice recording:** **Record** beside Add in the card editor puts your
+  recording on the card as its sound. In a lesson, the record button beside
+  the answer's read-aloud button records you, then plays your recording
+  and the answer read aloud, one after the other.
+- **Dictionary connection** (Settings, desktop and Android): Yomitan,
+  asbplayer and other tools that add cards to Anki through AnkiConnect can
+  add them to Ankhwiz instead, on 127.0.0.1 only. Browser extensions can
+  connect; a web page asks you first. Cards go to the deck you choose (or
+  the one the tool names), in "New from reading", with their sounds and
+  pictures.
+
+### Changed
+- The deck screen's **Progress** button is now **Statistics**.
+- Picture and sound **Add** buttons in the card editor are full size.
+
+### Notes
+- Recording asks for the microphone the first time (Android asks once
+  through the system).
+- The dictionary connection uses port 8765, the one tools expect; if Anki
+  with AnkiConnect is running on the same computer, change the port in one
+  of them.
+- Android build number 15.
+
 ## 0.7.1.1 · 2026-11-26
 
 [Every change to the code since 0.7.1](https://github.com/DR-KD1997/Ankhwiz/compare/v0.7.1...v0.7.1.1)

@@ -267,6 +267,7 @@ fn run(c: &Call) -> Result<Value, String> {
             let a = stages::apply_with(&card, &arg::<Outcome>(v, "outcome")?, clock, opt::<f64>(v, "answerLength") as usize, &options);
             out(json!({ "card": a.card, "grade": a.grade.as_str(), "promoted": a.promoted, "demoted": a.demoted }))
         }
+        "fitFsrs" => out(crate::fit::fit(&*c.progress(), clock.day())),
         "streakAfter" => out(session::streak_after(&opt::<Streak>(v, "streak"), clock)),
         "currentStreak" => out(session::current_streak(&opt::<Streak>(v, "streak"), clock)),
         "today" => out(clock.day()),
@@ -283,6 +284,7 @@ fn run(c: &Call) -> Result<Value, String> {
                 "lessons" => ai::lessons_request(&deck),
                 "improve" => ai::improve_request(&deck, &arg::<Vec<String>>(v, "noteIds")?),
                 "explain" => ai::explain_request(&deck, &s("noteId"), &s("given")),
+                "lookup" => ai::lookup_request(&deck, &s("word"), &s("sentence"), &s("lang")),
                 "chat" => ai::chat_request(&deck, &opt::<Vec<Message>>(v, "history"), &s("question")),
                 "challenge" => ai::challenge_request(&deck, &*c.progress(), n("count", 5)),
                 "grade" => ai::grade_request(&deck, &s("noteId"), &s("given")),
@@ -307,7 +309,7 @@ fn run(c: &Call) -> Result<Value, String> {
             let text = ai::chat_reply(opt::<f64>(v, "status") as u16, &opt::<String>(v, "body"))?;
             let task: String = arg(v, "task")?;
             match task.as_str() {
-                "explain" | "chat" => out(text),
+                "explain" | "chat" | "lookup" => out(text),
                 "challenge" => out(ai::parse_challenge(&text)?),
                 "grade" => out(ai::parse_grade(&text)?),
                 "reading" | "story" => out(ai::parse_reading(&text, &opt::<String>(v, "passage"))?),

@@ -27,7 +27,7 @@ impl Grade {
 /// (MIT licence, (c) 2023 Open Spaced Repetition; see THIRD-PARTY.md).
 /// They are copied rather than linked because the crate reads the system
 /// clock, which the WebAssembly build does not have.
-mod fsrs {
+pub mod fsrs {
     pub const W: [f64; 19] = [
         0.4072, 1.1829, 3.1262, 15.4722, 7.2102, 0.5316, 1.0651, 0.0234, 1.616, 0.1544, 1.0824,
         1.9813, 0.0953, 0.2975, 2.2042, 0.2407, 2.9466, 0.5034, 0.6567,
@@ -41,36 +41,49 @@ mod fsrs {
         (1.0 + FACTOR * elapsed_days / stability).powf(DECAY)
     }
 
-    pub fn init_difficulty(rating: u8) -> f64 {
-        (W[4] - f64::exp(W[5] * (rating as f64 - 1.0)) + 1.0).clamp(1.0, 10.0)
+    pub fn init_difficulty(w: &[f64; 19], rating: u8) -> f64 {
+        (w[4] - f64::exp(w[5] * (rating as f64 - 1.0)) + 1.0).clamp(1.0, 10.0)
     }
 
-    pub fn init_stability(rating: u8) -> f64 {
-        W[(rating - 1) as usize].max(0.1)
+    pub fn init_stability(w: &[f64; 19], rating: u8) -> f64 {
+        w[(rating - 1) as usize].max(0.1)
     }
 
     pub fn next_interval(stability: f64, retention: f64, maximum: f64) -> f64 {
         (stability / FACTOR * (retention.powf(1.0 / DECAY) - 1.0)).round().clamp(1.0, maximum.max(1.0))
     }
 
-    pub fn next_difficulty(difficulty: f64, rating: u8) -> f64 {
-        let next = W[6].mul_add(-(rating as f64 - 3.0), difficulty);
-        W[7].mul_add(init_difficulty(4), (1.0 - W[7]) * next).clamp(1.0, 10.0)
+    pub fn next_difficulty(w: &[f64; 19], difficulty: f64, rating: u8) -> f64 {
+        let next = w[6].mul_add(-(rating as f64 - 3.0), difficulty);
+        w[7].mul_add(init_difficulty(w, 4), (1.0 - w[7]) * next).clamp(1.0, 10.0)
     }
 
-    pub fn next_recall_stability(difficulty: f64, stability: f64, retrievability: f64, rating: u8) -> f64 {
+    pub fn next_recall_stability(w: &[f64; 19], difficulty: f64, stability: f64, retrievability: f64, rating: u8) -> f64 {
         let modifier = match rating {
-            2 => W[15],
-            4 => W[16],
+            2 => w[15],
+            4 => w[16],
             _ => 1.0,
         };
         stability
-            * ((W[8].exp() * (11.0 - difficulty) * stability.powf(-W[9]) * ((1.0 - retrievability) * W[10]).exp_m1())
+            * ((w[8].exp() * (11.0 - difficulty) * stability.powf(-w[9]) * ((1.0 - retrievability) * w[10]).exp_m1())
                 .mul_add(modifier, 1.0))
     }
 
-    pub fn next_forget_stability(difficulty: f64, stability: f64, retrievability: f64) -> f64 {
-        W[11] * difficulty.powf(-W[12]) * ((stability + 1.0).powf(W[13]) - 1.0) * f64::exp((1.0 - retrievability) * W[14])
+    pub fn next_forget_stability(w: &[f64; 19], difficulty: f64, stability: f64, retrievability: f64) -> f64 {
+        w[11] * difficulty.powf(-w[12]) * ((stability + 1.0).powf(w[13]) - 1.0) * f64::exp((1.0 - retrievability) * w[14])
+    }
+
+    /// Stability and difficulty after one answer, from no memory or a previous one.
+    pub fn step(w: &[f64; 19], prev: Option<(f64, f64)>, elapsed_days: f64, rating: u8) -> (f64, f64) {
+        match prev {
+            None => (init_stability(w, rating), init_difficulty(w, rating)),
+            Some((s, d)) => {
+                let r = forgetting_curve(elapsed_days, s);
+                let nd = next_difficulty(w, d, rating);
+                let ns = if rating == 1 { next_forget_stability(w, d, s, r) } else { next_recall_stability(w, d, s, r, rating) };
+                (ns.max(0.01), nd)
+            }
+        }
     }
 }
 
@@ -91,11 +104,25 @@ pub struct Scheduled {
 pub struct Limits {
     pub retention: f64,
     pub max_interval: f64,
+    /// The deck's fitted weights, or the standard ones.
+    pub w: [f64; 19],
 }
 
 impl Default for Limits {
     fn default() -> Self {
-        Self { retention: 0.9, max_interval: 36500.0 }
+        Self { retention: 0.9, max_interval: 36500.0, w: fsrs::W }
+    }
+}
+
+/// Weights to schedule with: a deck's fit when it has a full set, else the standard ones.
+pub fn weights_of(fit: Option<&crate::model::FsrsFit>) -> [f64; 19] {
+    match fit {
+        Some(f) if f.w.len() == 19 && f.w.iter().all(|x| x.is_finite()) => {
+            let mut w = [0.0; 19];
+            w.copy_from_slice(&f.w);
+            w
+        }
+        _ => fsrs::W,
     }
 }
 
@@ -112,19 +139,13 @@ pub fn review_with(mem: Option<Memory>, grade: Grade, clock: Clock, limits: Limi
     match mem {
         None => {
             for r in RATINGS {
-                next.push((fsrs::init_stability(r), fsrs::init_difficulty(r)));
+                next.push((fsrs::init_stability(&limits.w, r), fsrs::init_difficulty(&limits.w, r)));
             }
         }
         Some(m) => {
             elapsed = (today - m.last_day).max(0);
-            let retrievability = fsrs::forgetting_curve(elapsed as f64, m.stability);
             for r in RATINGS {
-                let difficulty = fsrs::next_difficulty(m.difficulty, r);
-                let stability = match r {
-                    1 => fsrs::next_forget_stability(m.difficulty, m.stability, retrievability),
-                    _ => fsrs::next_recall_stability(m.difficulty, m.stability, retrievability, r),
-                };
-                next.push((stability, difficulty));
+                next.push(fsrs::step(&limits.w, Some((m.stability, m.difficulty)), elapsed as f64, r));
             }
         }
     }
@@ -184,10 +205,10 @@ mod tests {
         let clock = Clock::new(1_800_000_000_000.0, 0.0);
         let first = review(None, Grade::Good, clock);
         let later = Clock::new(first.due, 0.0);
-        let relaxed = review_with(Some(first.mem), Grade::Good, later, Limits { retention: 0.8, max_interval: 36500.0 });
-        let strict = review_with(Some(first.mem), Grade::Good, later, Limits { retention: 0.95, max_interval: 36500.0 });
+        let relaxed = review_with(Some(first.mem), Grade::Good, later, Limits { retention: 0.8, max_interval: 36500.0, ..Default::default() });
+        let strict = review_with(Some(first.mem), Grade::Good, later, Limits { retention: 0.95, max_interval: 36500.0, ..Default::default() });
         assert!(strict.days < relaxed.days, "{} vs {}", strict.days, relaxed.days);
-        let capped = review_with(Some(first.mem), Grade::Easy, later, Limits { retention: 0.8, max_interval: 3.0 });
+        let capped = review_with(Some(first.mem), Grade::Easy, later, Limits { retention: 0.8, max_interval: 3.0, ..Default::default() });
         assert!(capped.days <= 3, "{}", capped.days);
     }
 

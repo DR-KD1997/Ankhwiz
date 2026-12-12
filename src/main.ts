@@ -5,10 +5,12 @@ import { loadKey } from './lib/ai.svelte';
 import { startReminders } from './lib/reminders';
 import { deckView } from './lib/core';
 import { goBack, load, readAhead, saveNow } from './lib/store.svelte';
+import { applyConnection } from './lib/ankiconnect.svelte';
 
 mount(App, { target: document.getElementById('app')! });
 void load().then(() => {
   startReminders();
+  void applyConnection();
   readAhead((deck, progress) => void deckView(deck, progress));
   return loadKey();
 });

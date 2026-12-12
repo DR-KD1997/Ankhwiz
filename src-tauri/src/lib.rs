@@ -10,6 +10,8 @@ use std::path::PathBuf;
 use std::time::Duration;
 use tauri::Manager;
 
+mod ankiconnect;
+
 const SERVICE: &str = "app.ankhwiz";
 
 #[derive(Serialize)]
@@ -162,10 +164,43 @@ pub fn run() {
     // The daily reminder, shown while Ankhwiz is open (it can be minimised).
     .plugin(tauri_plugin_notification::init())
     .plugin(tauri_plugin_tts::init())
-    .invoke_handler(tauri::generate_handler![http_send, key_set, key_get, key_delete, save_file, save_bytes, open_link])
+    .invoke_handler(tauri::generate_handler![
+      http_send,
+      key_set,
+      key_get,
+      key_delete,
+      save_file,
+      save_bytes,
+      open_link,
+      ankiconnect::ankiconnect_start,
+      ankiconnect::ankiconnect_stop,
+      ankiconnect::ankiconnect_allow,
+      ankiconnect::ankiconnect_next,
+      ankiconnect::ankiconnect_reply
+    ])
     .setup(|app| {
       if cfg!(debug_assertions) {
         app.handle().plugin(tauri_plugin_log::Builder::default().level(log::LevelFilter::Info).build())?;
+      }
+      // Linux: let the page use the microphone (asked for only when the learner records).
+      #[cfg(target_os = "linux")]
+      for (_, window) in app.webview_windows() {
+        let _ = window.with_webview(|webview| {
+          use webkit2gtk::glib::object::ObjectExt;
+          use webkit2gtk::{PermissionRequestExt, SettingsExt, WebViewExt};
+          let view = webview.inner();
+          if let Some(settings) = WebViewExt::settings(&view) {
+            settings.set_enable_media_stream(true);
+          }
+          view.connect_permission_request(|_, request| {
+            if request.is::<webkit2gtk::UserMediaPermissionRequest>() {
+              request.allow();
+              true
+            } else {
+              false
+            }
+          });
+        });
       }
       Ok(())
     })

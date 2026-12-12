@@ -166,6 +166,8 @@ export interface Look {
    *  language, wherever that field appears. 'side': the first box reads what is asked, the second
    *  what is revealed. */
   reverseRead?: '' | 'side';
+  /** The deck's own card styling: CSS only, kept to the lesson card (from 0.8.0). */
+  cardCss?: string;
 }
 
 export interface DeckOptions {
@@ -180,6 +182,24 @@ export interface DeckOptions {
   maxInterval: number;
   stageDays: [number, number, number];
   look: Look;
+  /** Scheduler weights fitted to this person's answers (from 0.8.0). Missing: the standard weights. */
+  fsrs?: FsrsFit;
+}
+
+export interface FsrsFit {
+  w: number[];
+  reviews: number;
+  day: number;
+  lossBefore: number;
+  lossAfter: number;
+}
+
+export interface FitResult {
+  reviews: number;
+  needed: number;
+  enough: boolean;
+  fit: FsrsFit | null;
+  improved: boolean;
 }
 
 export interface Lesson {
@@ -306,7 +326,8 @@ export interface CardState {
   /** Local day the card was first met. */
   added?: number | null;
   /** Recent answers, newest last. */
-  hist?: { day: number; ok: boolean; stage: Stage }[];
+  /** Recent answers, newest last: g is the scheduler's grade (1–4) and s the seconds taken, both from 0.8.0. */
+  hist?: { day: number; ok: boolean; stage: Stage; g?: number; s?: number }[];
 }
 
 /** Progress for one deck: only introduced notes have an entry. */

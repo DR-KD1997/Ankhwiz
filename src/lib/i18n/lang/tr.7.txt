@@ -105,3 +105,199 @@
 1572|Kartın gösterdiği şey, sen cevapladıktan sonra okunur.
 1573|Kartın sorduğu şey göründüğünde, gösterdiği şey de sen cevapladıktan sonra okunur.
 1574|Yalnızca destenin sesli okuduğu diller okunur; bunu destenin seçeneklerinde Sesli okuma altından seçersin.
+1575|{"one": "{n} not dışa aktarıldı. {where}", "other": "{n} not dışa aktarıldı. {where}"}
+1576|Okumadan
+1577|açık olan deste ya da “Okumadan”
+1578|Bu cihazdaki bir uygulama
+1579|{site} kart eklesin mi?
+1580|Sözlük bağlantısını kullanıyor (Anki ile konuştuğu gibi). Gönderdiği kartlar {deck} içinde “Okumadan yeniler” adlı bir derse gider. Bunu Ayarlar › Sözlük bağlantısı bölümünden geri alabilirsin.
+1581|İzin ver
+1582|{"one": "Etiket {n} karta eklendi.", "other": "Etiket {n} karta eklendi."}
+1583|“{l}” etiketi kaldırıldı.
+1584|{"one": "{n} kart taşındı.", "other": "{n} kart taşındı."}
+1585|{"one": "{n} kart, devam ettirilene kadar sorulmayacak.", "other": "{n} kart, devam ettirilene kadar sorulmayacak."}
+1586|{"one": "{n} kart devam ettirildi.", "other": "{n} kart devam ettirildi."}
+1587|{"one": "{n} kart kaldırılmadan önce", "other": "{n} kart kaldırılmadan önce"}
+1588|{"one": "{n} kart kaldırıldı. Önce yedek alındı.", "other": "{n} kart kaldırıldı. Önce yedek alındı."}
+1589|“{a}” yerine “{b}” yazılmadan önce
+1590|{"one": "{n} kartta değiştirildi. Önce yedek alındı.", "other": "{n} kartta değiştirildi. Önce yedek alındı."}
+1591|Ses kaydet
+1592|Arama sözcükleri
+1593|iki sözcük de, herhangi bir yerde
+1594|birlikte
+1595|hariç tut
+1596|soru
+1597|cevap
+1598|ek
+1599|İki kez yazılmış sorular
+1600|Seçim tamam
+1601|Kart seç
+1602|Bul ve değiştir
+1603|Seçilen kartlar
+1604|{"one": "{n} kart seçildi", "other": "{n} kart seçildi"}
+1605|{"one": "Gösterilen {n} kartı seç", "other": "Gösterilen {n} kartın hepsini seç"}
+1606|Yeni ya da var olan etiket
+1607|Eklenecek etiket
+1608|Etiket ekle
+1609|Kaldır:
+1610|Derse taşı
+1611|Derse taşı…
+1612|{"one": "{n} kartı kaldır", "other": "{n} kartı kaldır"}
+1613|Kalsınlar
+1614|Bul
+1615|Şununla değiştir
+1616|Nerede
+1617|Soru, cevap ve ek
+1618|Cevap ve kabul edilenler
+1619|Büyük/küçük harfe dikkat et
+1620|Seçilen kartlarda.
+1621|Arama ve filtrelerin gösterdiği kartlarda.
+1622|{"one": "{n} kart değişecek.", "other": "{n} kart değişecek."}
+1623|{"one": "{n} kartta değiştir", "other": "{n} kartta değiştir"}
+1624|Hariç tut
+1625|{file} içe aktar
+1626|İlk satırda başlıklar var
+1627|{n}. sütun
+1628|{n}. sütunda ne var
+1629|Bir hücredeki birden çok cevap ya da yanlış seçenek | veya ; ile ayrılabilir. Etiketler boşlukla ayrılır. Ünite sütunu notları ünitelere ayırır.
+1630|İlk notlar
+1631|{"one": "{n} not oluşturulacak.", "other": "{n} not oluşturulacak."}
+1632|{"one": "{n} satırda soru ya da cevap yok, dışarıda bırakılıyor.", "other": "{n} satırda soru ya da cevap yok, dışarıda bırakılıyor."}
+1633|Daha büyük soru
+1634|Tırnaklı yazı tipi
+1635|Cevap yeşil
+1636|Daha ferah seçenekler
+1637|Zamanlama kendi cevaplarına göre ayarlandı. İstatistikler bölümünden yeniden ayarlayabilir ya da standart ayarlara dönebilirsin.
+1638|Zamanlama standart ayarları kullanıyor. Yeterince yazılı cevabın olunca İstatistikler onu hatırlama biçimine göre ayarlayabilir.
+1639|Kart stili
+1640|Bu destenin ders kartları için kendi CSS’in. Yazı tipini, renkleri, boyutları ve boşlukları değiştirebilir; betikler ve dış dosyalar kullanılmaz.
+1641|Kart stili (CSS)
+1642|Stil verebileceğin bölümler: .question, .answer, .option, .extra, .meet. Ankhwiz’in kendi stillerini geçmek için !important kullan.
+1643|Stili temizle
+1644|Tablo (.csv)
+1645|Her satırda bir not; Excel, Sheets ya da Numbers için
+1646|Metin (.txt)
+1647|Sekmeyle ayrılmış; Anki’nin metin içe aktarması ve diğer uygulamalar için
+1648|{word} sözcüğüne bak
+1649|Deste içe aktar (.apkg, .ankh, .csv ya da .txt)
+1650|{"one": "“{title}” eklendi: {n} madde.", "other": "“{title}” eklendi: {n} madde."}
+1651|Bu dosya sözlük olarak okunamadı.
+1652|Sözcük arama
+1653|Bakmak için bir sözcüğe dokun
+1654|Sorularda, cevaplarda, hikâyelerde ve diktede. Önce kendi kartlarını, sonra sözlüklerini, sonra Thoth’un o cümledeki anlamını gösterir.
+1655|Thoth’un cümledeki anlamı
+1656|Ben isteyince
+1657|Emin olmayınca kendiliğinden
+1658|Sözlüklerinde madde yoksa ya da birden çok anlam varsa Thoth kendiliğinden cevap verir. Her cevap yapay zekâ bağlantını kullanır.
+1659|Thoth yalnızca Thoth’a sor’a dokununca cevap verir. Desten ve sözlüklerin yapay zekâ bağlantısı olmadan çalışır.
+1660|Kartın sorduğu sözcükler
+1661|Yardım say
+1662|Cevabı bekle
+1663|Kartın kendi sorusuna ya da cevabına bakmak önce uyarır, sonra yardım sayılır: kart bir aşama ilerlemez.
+1664|Kartın kendi sorusuna ve cevabına ancak cevap verdikten sonra bakılabilir.
+1665|Sözlükler
+1666|{"one": "{n} madde", "other": "{n} madde"}
+1667|Henüz sözlük yok. Arama yine de kendi kartlarındaki sözcükleri bulur, Thoth da her sözcüğü açıklayabilir.
+1668|Ekleniyor… %{p}
+1669|Sözlük ekle (.zip)
+1670|Yomitan için hazırlanmış sözlükler burada çalışır; örneğin Japonca için JMdict ya da birçok dil için Wiktionary sözlükleri. Bu cihazda kalırlar.
+1671|Sözlük bağlantısı
+1672|Sözlük araçları kart eklesin
+1673|Yomitan, asbplayer ve AnkiConnect üzerinden Anki’ye kart ekleyen diğer araçlar, kartları bunun yerine Ankhwiz’e ekleyebilir. Yalnızca bu cihazda.
+1674|Başlatılamadı: {error}. {port} bağlantı noktasını başka bir uygulama (AnkiConnect’li Anki olabilir) kullanıyor olabilir.
+1675|{address} adresinde dinleniyor. Araçta bu adresle AnkiConnect’i seç.
+1676|{"one": "Şimdiye kadar {n} kart eklendi.", "other": "Şimdiye kadar {n} kart eklendi."}
+1677|Bağlantı noktası
+1678|Araçlar 8765’i bekler. Yalnızca burada Anki de çalışıyorsa değiştir.
+1679|Yeni kartlar şuraya gider
+1680|“{unit}” adlı bir derse. Bir araç adıyla bir deste de seçebilir.
+1681|Aracın seçtiği deste
+1682|İzin verilen siteler
+1683|Tarayıcı eklentileri ve bu cihazdaki uygulamalar bağlanabilir. Bir web sayfası için önce sana sorulur.
+1684|Thoth cevap veremedi.
+1685|“{unit}” dersine eklendi.
+1686|Okumadan yeniler
+1687|Kartın bir soruya ve bir cevaba ihtiyacı var.
+1688|Aramayı kapat
+1689|Arama: {word}
+1690|Bu sorunun bir parçası
+1691|Kartın sorduğu sözcüklere bakmak sorular sırasında kapalı (Ayarlar › Sözcük arama). Cevap verdiğinde açılır.
+1692|Soruya dön
+1693|<strong>{word}</strong> sözcüğüne şimdi bakmak yardım sayılır; gizli bir okunuşa göz attığında olduğu gibi bu kart bir aşama ilerlemez.
+1694|Denemeye devam et
+1695|Yine de göster
+1696|{word} sözcüğünden
+1697|Dinle
+1698|Bu kartta yardım sayıldı
+1699|Destende
+1700|Sözlük
+1701|Sözlüklerinde yok.
+1702|Henüz sözlük yok. Ayarlar › Sözcük arama bölümünden bir tane içe aktarabilirsin (Yomitan biçimi).
+1703|Thoth · bu cümlede
+1704|Burada ne anlama geldiğini Thoth’a sor
+1705|yapay zekâ bağlantını kullanır
+1706|Bir sözcüğü cümlesi içinde Thoth’a sormak için Ayarlar’da bir yapay zekâ hizmeti bağla.
+1707|Cümleyle: {s}
+1708|Bu cümleyle kart olarak ekle
+1709|Zaten destende
+1710|İstatistikler
+1711|bugün
+1712|yarın
+1713|{m} dk
+1714|{h} sa {m} dk
+1715|Henüz yeterince yazılı cevap yok.
+1716|Standart ayarlar zaten cevaplarına uyuyor, bu yüzden hiçbir şey değişmedi.
+1717|Ayarlandı. Tahminler cevaplarına standart ayarlardan %{gain} daha iyi uyuyor.
+1718|Ay
+1719|3 ay
+1720|Yıl
+1721|İstatistikler:
+1722|Aralık
+1723|hedef %{x}
+1724|günde {n}
+1725|günde {n} dk
+1726|0.8.0’dan beri sayılıyor
+1727|Çalışılan günler
+1728|{n} günün · seri {s}
+1729|Yazarken hatırlanan
+1730|yalnızca yazılı cevaplar
+1731|{a} ile {b} arasında hatırlanan yazılı cevapların oranı, hedef {c}
+1732|%{x} hedefinde ya da üstünde.
+1733|{a} hatırlandı, %{x} hedefinin altında. Böyle olunca tekrarlar biraz daha erken gelir.
+1734|Bir kartı son gördüğün günden sonraki günlerde yazılı sorulara cevap verdikçe burası dolar.
+1735|Sırada
+1736|önümüzdeki 30 gün
+1737|Önümüzdeki 30 günde her gün gelecek tekrarlar: {x}
+1738|Ortalama <strong>günde {n} tekrar</strong>; en yoğun gün {day} ({m}).
+1739|Önümüzdeki 30 günde geri gelen kart yok. Yeni kartlar onlarla tanıştıkça eklenir.
+1740|Zamanlama: sana göre ayarlı
+1741|Zamanlama: standart ayarlar
+1742|{date} tarihinde {n} yazılı cevaptan ayarlandı.
+1743|{n} yazılı cevabın var; zamanlamayı hatırlama biçimine göre ayarlamaya yeter.
+1744|Ayarlamak için bir kart son görüldükten sonraki günlerde {need} yazılı cevap gerekiyor; şimdilik {n} tane var.
+1745|Ayarlanıyor…
+1746|Yeniden ayarla
+1747|Bana göre ayarla
+1748|Standardı kullan
+1749|Çalıştığın günler
+1750|son 15 hafta
+1751|Pzt
+1752|Çar
+1753|Cum
+1754|Paz
+1755|Son 15 haftada günlük cevaplar; {n} gün çalışıldı
+1756|{"one": "{n} cevap", "other": "{n} cevap"}
+1757|40+ cevap
+1758|her hafta
+1759|12 hafta boyunca her aşamadaki kartlar; şimdi {x}
+1760|12 hafta önce
+1761|Bu hafta
+1762|Aşamaya göre ilk seferde doğru
+1763|En çok kaçırılanlar
+1764|{"one": "{n} kaçırma", "other": "{n} kaçırma"}
+1765|Ankhwiz mikrofonu kullanamıyor. Kayıt için cihazının ayarlarından izin ver.
+1766|Bu cihaz burada kayıt yapamıyor.
+1767|Mikrofon başlatılamadı.
+1768|Kaydı durdur
+1769|Kendini kaydet
+1770|Kendini kaydet, sonra karşılaştır

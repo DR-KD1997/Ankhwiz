@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { lookupSettings, openLookup, sentenceAt } from '../lookup.svelte';
   import { t } from '../i18n';
   // The reading round: a short text to read, then a few questions on it.
   // With the AI connection, Thoth writes a story from the words the learner
@@ -94,19 +95,24 @@
   }
 
   /** A passage as words and the spaces between them, each word marked as studied or new. */
-  function tokens(text: string): { t: string; word: boolean; known: boolean }[] {
-    const out: { t: string; word: boolean; known: boolean }[] = [];
+  function tokens(text: string): { t: string; word: boolean; known: boolean; at: number }[] {
+    const out: { t: string; word: boolean; known: boolean; at: number }[] = [];
     const re = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
     let at = 0;
     for (const m of text.matchAll(re)) {
-      if (m.index! > at) out.push({ t: text.slice(at, m.index), word: false, known: false });
-      out.push({ t: m[0], word: true, known: known.has(fold(m[0])) });
+      if (m.index! > at) out.push({ t: text.slice(at, m.index), word: false, known: false, at });
+      out.push({ t: m[0], word: true, known: known.has(fold(m[0])), at: m.index! });
       at = m.index! + m[0].length;
     }
-    if (at < text.length) out.push({ t: text.slice(at), word: false, known: false });
+    if (at < text.length) out.push({ t: text.slice(at), word: false, known: false, at });
     return out;
   }
-  function tap(w: string) {
+  function tap(w: string, text = '', at = 0) {
+    // With word look-up on, the full sheet opens: your cards, your dictionaries, Thoth.
+    if (lookupSettings().on) {
+      openLookup({ text: w, sentence: text ? sentenceAt(text, at) : w, lang, deckId: deck.id, asked: false });
+      return;
+    }
     const hit = lookUp(deck, w);
     word = hit ?? { text: w, meaning: null };
   }
@@ -173,7 +179,7 @@
           {#if lang && voiced}<button class="icon-btn" aria-label={t('Read it to me')} onclick={() => shown?.kind === 'story' && speak(shown.reading.passage, lang)}><Icon name="sound" /></button>{/if}
         </div>
         <p class="text">
-          {#each tokens(shown.reading.passage) as tk, i (i)}{#if tk.word}<button class="tok" class:new={!tk.known} onclick={() => tap(tk.t)}>{tk.t}</button>{:else}{tk.t}{/if}{/each}
+          {#each tokens(shown.reading.passage) as tk, i (i)}{#if tk.word}<button class="tok" class:new={!tk.known} onclick={() => shown?.kind === 'story' && tap(tk.t, shown.reading.passage, tk.at)}>{tk.t}</button>{:else}{tk.t}{/if}{/each}
         </p>
         <p class="small">{t('Underlined words are not on the cards you have studied yet.')}</p>
       </article>
@@ -182,7 +188,7 @@
         {#each shown.round.sentences as s, i (i)}
           <li class="card" {lang}>
             <p class="text">
-              {#each tokens(s.text) as tk, j (j)}{#if tk.word}<button class="tok" class:new={!tk.known} onclick={() => tap(tk.t)}>{tk.t}</button>{:else}{tk.t}{/if}{/each}
+              {#each tokens(s.text) as tk, j (j)}{#if tk.word}<button class="tok" class:new={!tk.known} onclick={() => tap(tk.t, s.text, tk.at)}>{tk.t}</button>{:else}{tk.t}{/if}{/each}
               {#if lang && voiced}<button class="icon-btn small-btn" aria-label={t('Read it to me')} onclick={() => speak(s.text, lang)}><Icon name="sound" size={16} /></button>{/if}
             </p>
             {#if revealed.has(i)}<p class="small">{s.translation}</p>{:else}<button class="link" onclick={() => (revealed = new Set([...revealed, i]))}>{t('Show the translation')}</button>{/if}

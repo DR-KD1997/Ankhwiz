@@ -1,7 +1,7 @@
 // Exporting a deck as an .apkg (for Anki) or an .ankh (for Ankhwiz), and
 // importing either kind of file into the library.
 
-import { ankiImport, buildDeck } from './core';
+import { ankiImport, buildDeck, limits } from './core';
 import type { Deck, Progress, RawNote } from './core/types';
 import { buildAnkh, readAnkh } from './export/ankh';
 import { buildApkg } from './export/apkg';
@@ -11,10 +11,11 @@ import { readPackageAway, release, runInWorker, workerOf } from './import/backgr
 import { mediaBytes } from './media';
 import { dropUnused } from './fields';
 import { saveBytes } from './platform';
+import { writeTable } from './import/csv';
 import { addDeck, addImported, data, ensureAll, ensureDeck, markBackedUp, restoreLibrary, snap } from './store.svelte';
-import { plural, t } from './i18n';
+import { plural, stageName, t } from './i18n';
 
-export const APP = 'Ankhwiz 0.7.1.2';
+export const APP = 'Ankhwiz 0.8.0';
 
 const fileName = (name: string, ext: string) =>
   `${name.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || 'deck'}.${ext}`;
@@ -37,6 +38,15 @@ export async function exportAnkh(deckId: string, withProgress: boolean): Promise
   const result = await buildAnkh(deck, withProgress ? snap(data.progress[deckId] ?? {}) : null, (n) => mediaBytes(deckId, n), APP);
   const where = await saveBytes(fileName(deck.name, 'ankh'), result.bytes);
   return t('Deck saved as an Ankhwiz file{x}. {where}{missing}', { x: withProgress ? t(', with progress') : '', where, missing: missingNote(result.missing) });
+}
+
+/** A deck as a spreadsheet (.csv) or tab-separated text (.txt), one note per line. */
+export async function exportTable(deckId: string, kind: 'csv' | 'txt', withProgress: boolean): Promise<string> {
+  await ensureDeck(deckId);
+  const deck = snap(data.decks[deckId]);
+  const text = writeTable(deck, withProgress ? snap(data.progress[deckId] ?? {}) : null, kind === 'csv' ? ',' : '\t', limits.stageNames.map((n) => stageName(n)), (ms) => new Date(ms).toISOString().slice(0, 10));
+  const where = await saveBytes(fileName(deck.name, kind), new TextEncoder().encode(text), kind === 'csv' ? 'text/csv' : 'text/plain');
+  return plural('{n} note exported. {where}', '{n} notes exported. {where}', Object.keys(deck.notes).length, { where });
 }
 
 /** An .ankh goes straight in; returns the new deck's id. */

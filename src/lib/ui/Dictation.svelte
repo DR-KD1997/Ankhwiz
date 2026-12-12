@@ -10,6 +10,7 @@
   import { data, openPanel, ui } from '../store.svelte';
   import { langName } from '../languages';
   import Icon from './Icon.svelte';
+  import { lookupSettings, openLookup } from '../lookup.svelte';
 
   const deck = $derived(data.decks[ui.deckId!]);
   const progress = $derived(data.progress[ui.deckId!] ?? {});
@@ -172,7 +173,7 @@
     {#if result}
       <div class="result card" role="status">
         <p class="words">
-          {#each result.words as w, i (i)}<span class="w {w.state}" title={w.state === 'ok' ? t('Right') : w.state === 'close' ? t('Nearly: you wrote {typed}', { typed: w.typed }) : w.state === 'off' ? t('You wrote {typed}', { typed: w.typed }) : t('Missing')}>{w.word}</span>{' '}{/each}
+          {#each result.words as w, i (i)}<span class="w {w.state}" title={w.state === 'ok' ? t('Right') : w.state === 'close' ? t('Nearly: you wrote {typed}', { typed: w.typed }) : w.state === 'off' ? t('You wrote {typed}', { typed: w.typed }) : t('Missing')}>{#if lookupSettings().on}<button type="button" class="look" aria-label={t('Look up {word}', { word: w.word })} onclick={() => openLookup({ text: w.word.replace(/^[\p{P}]+|[\p{P}]+$/gu, ''), sentence: item.text, lang, deckId: deck.id, asked: false })}>{w.word}</button>{:else}{w.word}{/if}</span>{' '}{/each}
         </p>
         {#if result.score < 0.999 && typed.trim()}<p class="small">{t('You wrote: {x}', { x: typed.trim() })}</p>{/if}
         {#if result.extra.length}<p class="small">{t('Not in the sentence: {x}', { x: result.extra.join(', ') })}</p>{/if}
@@ -190,6 +191,15 @@
 </section>
 
 <style>
+  .look {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: inherit;
+    cursor: pointer;
+  }
   .dict {
     display: flex;
     flex-direction: column;
