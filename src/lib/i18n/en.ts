@@ -34,6 +34,7 @@ export const en = {
   thoth_milestone: ['A good stretch of days. Habit is the scribe’s best tool.', 'Day after day. That is how scrolls get written.'],
   thoth_milestoneBig: ['A whole month and more. Even the scribes of Thebes took days off.', 'Remarkable steadiness. I have noted it twice.'],
   thoth_freeAi: ['Write it in your own words. I will read it.', 'No fixed wording here. Tell me what you know.'],
+  thoth_task: ['Show me how you would do it.', 'Take it step by step.'],
   thoth_typo: ['Nearly. Check your spelling and try once more.'],
   thoth_correct: ['Correct.', 'Just so.', 'Well remembered.', 'That is right.'],
   thoth_promoted: ['Correct. That one moves up a stage.', 'Well done. I have marked it as stronger.'],

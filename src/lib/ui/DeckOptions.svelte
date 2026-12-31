@@ -33,6 +33,7 @@
   import { offerPart } from '../tour.svelte';
   import { onMount } from 'svelte';
   import { date, plural, stageName, t } from '../i18n';
+  import { subjectLine, subjectName } from '../tasks/names';
   import { job } from '../prepare.svelte';
 
   onMount(() => {
@@ -201,6 +202,11 @@
     <p class="hint">{o.fsrs ? t('Timing fitted to your own answers. Statistics can fit it again or go back to the standard settings.') : t('Timing uses the standard settings. Once you have enough typed answers, Statistics can fit it to how you remember.')}</p>
   </div>
 
+  <div class="group">
+    <p class="label">{t('Subject')}</p>
+    <button class="quiet" onclick={() => openPanel('subject')}>{o.subject ? t('{subject}: exercises and settings…', { subject: subjectName(o.subject) }) : t('Choose a subject…')}</button>
+    <p class="hint">{o.subject ? subjectLine(o.subject) : t('Lessons can ask in the subject’s own way: values with units, timelines, conjugation tables, code you can run.')}</p>
+  </div>
   <div class="group" id="deck-place">
     <p class="label">{t('Place in your library')}</p>
     <PlacePicker deckId={deck.id} />
@@ -771,7 +777,7 @@
     border-left: 2px solid var(--line);
   }
   .seg-mini button[aria-checked='true'] {
-    background: var(--emerald);
+    background: var(--text);
     color: var(--surface);
   }
   .cssbox {

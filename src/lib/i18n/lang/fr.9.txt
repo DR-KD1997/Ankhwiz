@@ -1,0 +1,472 @@
+1771|Reçoit des cartes de ton dictionnaire
+1772|Montre-moi comment tu ferais.
+1773|Vas-y étape par étape.
+1774|{right} sur {total} justes.
+1775|{"one": "Attention à l’accent dans {n} d’entre eux.", "other": "Attention aux accents dans {n} d’entre eux."}
+1776|{"one": "{n} étape n’est pas à sa place.", "other": "{n} étapes ne sont pas à leur place."}
+1777|{"one": "{n} an d’écart.", "other": "{n} ans d’écart."}
+1778|{n} av. J.-C.
+1779|Juste à côté.
+1780|{right} points sur {total}.
+1781|Équilibrée, mais pas avec les plus petits nombres entiers.
+1782|{el} n’est pas équilibré : {n} de trop à gauche.
+1783|{el} n’est pas équilibré : {n} de trop à droite.
+1784|Unisson
+1785|Seconde mineure
+1786|Seconde majeure
+1787|Tierce mineure
+1788|Tierce majeure
+1789|Quarte juste
+1790|Triton
+1791|Quinte juste
+1792|Sixte mineure
+1793|Sixte majeure
+1794|Septième mineure
+1795|Septième majeure
+1796|Octave
+1797|Maths et physique
+1798|Sciences
+1799|Histoire et géographie
+1800|Programmation
+1801|Musique
+1802|Droit et sciences humaines
+1803|Général
+1804|Tableaux de conjugaison, genres, sons faciles à confondre, ordre des traits, écoute, lecture et oral
+1805|Réponses par la valeur avec unités, nombres qui changent, solutions étape par étape
+1806|Toucher le schéma, équilibrer des équations, mettre les étapes en ordre, classer en groupes
+1807|Des dates sur une frise, des lieux sur une carte, des causes et leurs effets
+1808|Ce que ça affiche, la ligne manquante, l’écrire et l’exécuter
+1809|Nommer la note, nommer l’intervalle, la musique sur une portée
+1810|Points clés notés par Thoth, citations à trous croissants, deux cas comparés
+1811|Questions et réponses, avec n’importe quel exercice où tu en veux un
+1812|Répondre par une valeur
+1813|Mettre en ordre
+1814|Classer en groupes
+1815|Associer des paires
+1816|Équilibrer l’équation
+1817|Toucher l’image
+1818|Placer sur une frise
+1819|Toucher la carte
+1820|Remplir un tableau
+1821|Quel mot entends-tu ?
+1822|L’écrire trait par trait
+1823|Code
+1824|Lire la musique
+1825|Donner les points clés
+1826|Apprendre le texte par cœur
+1827|En comparer deux
+1828|Noté sur la valeur : toute unité adaptée compte, à 1 % près
+1829|Des étapes ou des événements, du premier au dernier
+1830|Chaque chose va dans son groupe
+1831|Causes et effets, termes et sens
+1832|Les nombres devant chaque substance
+1833|L’endroit sur un schéma ou une photo
+1834|Exact, c’est juste ; à quelques années près, c’est presque juste
+1835|Un pays, ou un point de la carte
+1836|Conjugaisons et déclinaisons, notées case par case
+1837|Deux mots qui se ressemblent à l’oreille
+1838|Des caractères, avec l’ordre vérifié
+1839|Ce que ça affiche, une ligne manquante ou ton propre code
+1840|Une note ou un intervalle, en notation ABC
+1841|Avec tes mots, face à une liste de points
+1842|De plus en plus de mots sont retirés à mesure que tu l’apprends
+1843|Deux cas ou idées, côte à côte
+1844|Le code n’a pas pu être exécuté ici.
+1845|Arrêté : il tournait encore après quelques secondes.
+1846|Écris un nombre{x}. La réponse est {right}.
+1847| et une unité
+1848|Le nombre est juste. Son unité est {unit}.
+1849|Je ne connais pas l’unité « {unit} ». La réponse est {right}.
+1850|« {unit} » ne mesure pas cela. La réponse est {right}.
+1851|{given}, c’est {right}.
+1852|La ligne manquante
+1853|Ancienne formulation
+1854|changé sur le conseil de Thoth, {date}
+1855|changé par toi, {date}
+1856|{subject} : exercices et réglages…
+1857|Choisir une matière…
+1858|Les leçons peuvent interroger à la manière de la matière : valeurs avec unités, frises, tableaux de conjugaison, code à exécuter.
+1859|Que faut-il écrire
+1860|La phrase entière
+1861|Seulement le mot manquant
+1862|Vitesse
+1863|Entendre un mot :
+1864|Erreurs fréquentes
+1865|Faciles à confondre
+1866|Lequel as-tu entendu ?
+1867|Paires de tons
+1868|Genres
+1869|Accents
+1870|Les lettres étaient justes, un accent non
+1871|Genre
+1872|Le mot était juste, son article non
+1873|Terminaisons
+1874|Le bon mot avec une autre terminaison
+1875|Ordre des mots
+1876|Les bons mots dans un autre ordre
+1877|Orthographe
+1878|À une ou deux lettres près
+1879|Un autre mot
+1880|Un mot complètement différent
+1881|Pas encore de cartes avec pinyin pour des mots de deux syllabes.
+1882|Pas encore de noms avec leur article dans ce paquet.
+1883|Aucun mot de ce paquet ne se ressemble.
+1884|Ces cartes ne sont plus dans le paquet.
+1885|Chaque réponse mal tapée est classée ici sur ton appareil, sans IA. Entraîne-toi sur les cartes liées à un type d’erreur.
+1886|{"one": "S’entraîner sur {n} carte", "other": "S’entraîner sur {n} cartes"}
+1887|Rien pour l’instant. Désormais, les erreurs sont gardées quand tu tapes des réponses en leçon et en révision.
+1888|Vider cette liste
+1889|Un nom sans son article : lequel lui va ?
+1890|Écoute un mot et choisis les tons de ses deux syllabes. Le 5 est le ton léger.
+1891|L’un de deux mots proches à l’oreille est lu à voix haute. Lequel était-ce ?
+1892|Deux mots qui se ressemblent, un sens : lequel est-ce ?
+1893|Réécouter
+1894|masculin
+1895|féminin
+1896|neutre
+1897|genre commun
+1898|Outils de langue
+1899|Lire, écouter, parler
+1900|Lecteur
+1901|Tes propres textes et sous-titres, avec les mots que tu connais en couleur
+1902|Écoute
+1903|Cartes lues à voix haute : mains libres, ou en révision à l’oreille
+1904|Oral
+1905|Répète après la voix, puis compare-toi à elle
+1906|Répète après la voix ; chaque mot est vérifié
+1907|Conversation
+1908|Joue une scène avec Thoth ; ses corrections peuvent devenir des cartes
+1909|Entraînements
+1910|{"one": "{n} erreur classée par type", "other": "{n} erreurs classées par type"}
+1911|Tes erreurs de frappe, classées par type, dès qu’il y en a
+1912|Les mots de ce paquet qui se ressemblent, côte à côte
+1913|Des mots qui ne diffèrent que d’un son
+1914|Le bon article pour tes noms
+1915|Écoute un mot de deux syllabes et nomme ses tons
+1916|Mots et grammaire
+1917|Quelle part de la langue courante tu connais, quoi apprendre ensuite, familles de mots, points de grammaire
+1918|Rien à revoir qui puisse être lu à voix haute.
+1919|Découvre d’abord quelques cartes dans une leçon.
+1920|Lit tes cartes à voix haute
+1921|Réviser à l’oreille
+1922|Mains libres
+1923|La question, une pause pour réfléchir, puis la réponse. Ça continue tout seul et rien n’est noté.
+1924|{"one": "{n} carte à revoir. Notée comme toute révision.", "other": "{n} cartes à revoir. Notées comme toute révision."}
+1925|Pause avant la réponse
+1926|Cet appareil n’a pas de voix pour l’une des langues du paquet, une partie reste donc muette.
+1927|Entendu : « {x} »
+1928|Précédent
+1929|Reprendre
+1930|Dis la réponse
+1931|C’étaient toutes les cartes.
+1932|Accent de hauteur {n}
+1933|Prononciation (API)
+1934|Modèles
+1935|Meilleur rapport qualité-prix
+1936|Le plus de qualité pour ton argent, pour expliquer et noter.
+1937|Le plus de qualité pour ton argent, pour écrire des cartes et des histoires.
+1938|Les plus puissants
+1939|De meilleures réponses, à un prix plus élevé.
+1940|Tous les autres modèles
+1941|De A à Z.
+1942|score {n}
+1943|gratuit, sur cet ordinateur
+1944|{a} en entrée, {b} en sortie par million de jetons
+1945|prix inconnu
+1946|environ {x} pour 1 000 explications
+1947|environ {x} pour 1 000 cartes écrites
+1948|Choisir un modèle
+1949|Chercher : un modèle ou un fournisseur
+1950|Chercher des modèles
+1951|Coût pour 1 000 explications, estimé
+1952|Coût pour 1 000 cartes écrites, estimé
+1953|Coût
+1954|le nom complet, tel que le service l’écrit
+1955|pour 1 000
+1956|Récupération de la liste…
+1957|Connecte-toi d’abord pour voir les modèles, ou écris le nom complet d’un modèle.
+1958|Aucun modèle ne correspond à « {query} ». Tu peux aussi écrire un nom complet.
+1959|Scores : BenchLM, {date}. Prix : {source}.
+1960|ton service
+1961|la liste publique d’OpenRouter
+1962|Gardées pour plus tard
+1963|{"one": "{n} carte à regarder", "other": "{n} cartes à regarder"}
+1964|Lis tes textes, écoute mains libres, parle, discute avec Thoth, travaille tes erreurs
+1965|Cette page n’a pas pu être lue. Colle plutôt son texte.
+1966|Tu connais {share} % de ses mots.
+1967|Niveau {level} environ.
+1968|en cours
+1969|nouveau
+1970|Touche un mot pour le chercher.
+1971|Partie {a} sur {b}
+1972|Nouveaux mots, les plus utilisés d’abord
+1973|Colle un texte ou une adresse web, ou ouvre un fichier : une histoire, un article, les sous-titres d’un film (.srt). Tout reste sur cet appareil.
+1974|Titre
+1975|Facultatif
+1976|Texte ou adresse web
+1977|Ouvrir un fichier
+1978|Lire
+1979|Tes textes
+1980|{"one": "{n} mot", "other": "{n} mots"}
+1981|Retirer {x}
+1982|Se passe à… (Rome en 79, la route de la soie)
+1983|Au sujet de… (facultatif)
+1984|Le sujet de l’histoire
+1985|L’expliquer plus tard
+1986|Thoth l’expliquera dès qu’il sera joignable.
+1987|La réponse est peut-être fausse
+1988|Vérifie-la avec Thoth ou un dictionnaire.
+1989|La question n’est pas claire
+1990|Regarde à nouveau sa formulation.
+1991|Juste la revoir
+1992|Aucun doute, elle mérite seulement un autre regard.
+1993|Garder pour plus tard
+1994|Une note pour toi
+1995|La garder ne change rien au retour de la carte.
+1996|Retirée.
+1997|Carte corrigée. Sa progression ne change pas.
+1998|Vérifier une carte
+1999|Tu as écrit : {given}
+2000|La carte est juste.
+2001|Je la changerais.
+2002|Je ne peux pas en être sûr.
+2003|Ton dictionnaire
+2004|Utiliser la réponse proposée
+2005|Modifier à la main
+2006|La laisser telle quelle
+2007|Corriger une carte ne remet jamais sa progression à zéro. L’ancienne formulation reste dans son historique.
+2008|{"one": "Thoth peut expliquer {n} carte maintenant.", "other": "Thoth peut expliquer {n} cartes maintenant."}
+2009|Thoth les expliquera une fois une connexion IA configurée dans les Réglages.
+2010|L’expliquer
+2011|Expliquer les deux
+2012|Tout expliquer
+2013|À expliquer
+2014|Doutes
+2015|Ta note : « {note} »
+2016|Terminé, la retirer
+2017|Rien n’est gardé ici. Touche le marque-page après avoir répondu à une carte en leçon pour la garder.
+2018|Annulé. Réponds à nouveau.
+2019|{"one": "{n} carte gardée pour plus tard", "other": "{n} cartes gardées pour plus tard"}
+2020|Les regarder maintenant
+2021|Progression dans cette leçon
+2022|Gardée pour plus tard. Modifier ou retirer
+2023|Annuler la dernière réponse
+2024|Elle est reposée, comme si de rien n’était (U)
+2025|Un nouveau mot : écoute d’abord
+2026|Montrer le mot
+2027|Presque : compté juste
+2028|Thoth n’a pas pu répondre
+2029|Garder pour l’expliquer plus tard
+2030|écrire des cartes et des histoires
+2031|Le même que pour les tâches rapides
+2032|Des réponses plus rapides
+2033|Éviter la longue réflexion pour les tâches rapides
+2034|Les modèles qui réfléchissent avant de répondre restent brefs pour expliquer et noter. L’écriture de cartes ne change pas.
+2035|Demander le fournisseur le plus rapide
+2036|OpenRouter choisit celui qui répond le plus tôt. Cela peut coûter un peu plus.
+2037|Récupérer les explications à l’avance
+2038|Après une mauvaise réponse, l’explication est récupérée en arrière-plan, prête quand tu la demandes. Cela consomme plus de ton crédit IA.
+2039|Vitesse sur cet appareil
+2040|Premiers mots après {first} s, terminé après {all} s (valeur médiane des {n} dernières demandes).
+2041|Affiché après les premières demandes.
+2042|Langues que tu connais déjà
+2043|Thoth explique en comparant avec elles
+2044|Ajouter une langue
+2045|Modèle capable d’écouter
+2046|pour l’oral quand l’appareil ne reconnaît pas la parole ; vide pour utiliser le modèle rapide
+2047|Ankhwiz ne peut pas encore utiliser le micro. Autorise-le, puis appuie à nouveau.
+2048|Rien n’a été entendu. Réessaie, un peu plus près.
+2049|L’écoute n’a pas marché ici.
+2050|Transcription de ce que tu as dit…
+2051|J’écoute… appuie pour arrêter
+2052|Dis-le
+2053|Ton enregistrement est envoyé à ton service d’IA pour être transcrit.
+2054|Découvre d’abord quelques cartes dans une leçon ; tu pourras ensuite les dire ici.
+2055|{n} % des mots entendus
+2056|Bien dit.
+2057|Simple entraînement : rien ne change au retour de tes cartes.
+2058|presque
+2059|pas entendu
+2060|Cacher les mots : répéter à l’oreille (shadowing)
+2061|Tous les mots ont été entendus.
+2062|Presque tout. Les mots marqués n’étaient pas clairs.
+2063|Réécoute une fois et réessaie.
+2064|De la musique sur une portée
+2065|Le bon trait, mais dans l’autre sens.
+2066|Celui-là vient plus tard.
+2067|Pas tout à fait. Réessaie ce trait.
+2068|Récupération des traits…
+2069|Les traits de {char} n’ont pas pu être récupérés. Il faut une connexion la première fois.
+2070|Trace le trait {n} sur {total}
+2071|Trait {n} sur {total}
+2072|{"one": "{n} exercice écrit. Relis-le, puis ajoute-le.", "other": "{n} exercices écrits. Relis-les, puis ajoute-les."}
+2073|Aucune de ces cartes ne convient à un exercice. Redemande pour les suivantes.
+2074|Avant l’ajout d’exercices
+2075|{"one": "{n} exercice ajouté. Une sauvegarde a été faite avant.", "other": "{n} exercices ajoutés. Une sauvegarde a été faite avant."}
+2076|et {n} de plus
+2077|La matière définit la façon dont les leçons présentent ce paquet. Toute carte peut utiliser n’importe quel exercice, et le retour des cartes ne change pas.
+2078|On dirait : {subject}. C’est bien ça ?
+2079|Dans ce paquet
+2080|Montrer le genre des noms
+2081|Une couleur et son nom à côté de der, die, das ; el, la ; le, la ; il, la
+2082|Colorer le pinyin selon le ton
+2083|Les lectures s’effacent à mesure que tu apprends chaque mot (Options du paquet › Lectures)
+2084|Entendre d’abord les nouveaux mots
+2085|Un nouveau mot est lu avant d’être montré (la lecture à voix haute doit être activée)
+2086|Niveau
+2087|Pour les histoires, les conversations et le lecteur
+2088|Non défini
+2089|D’abord un exemple résolu
+2090|Un nouveau type de problème est montré résolu, étape par étape
+2091|Noms des notes
+2092|Trouvé dans tes cartes
+2093|{"one": "{n} carte peut être posée à la manière de cette matière telle quelle.", "other": "{n} cartes peuvent être posées à la manière de cette matière telles quelles."}
+2094|Ajouter ces exercices
+2095|Écrit par Thoth
+2096|Thoth lit douze cartes simples à la fois et écrit les étapes, dates, tableaux ou points clés de celles qui conviennent. Tu les relis d’abord.
+2097|Thoth écrit…
+2098|En écrire d’autres
+2099|Écrire des exercices
+2100|Avec une connexion IA (Réglages), Thoth peut écrire des exercices à partir de tes cartes simples.
+2101|Pour donner un exercice à une seule carte, ouvre-la dans Cartes et choisis sous Exercice.
+2102|Commander dans un café
+2103|Un problème avec la chambre d’hôtel
+2104|Demander son chemin
+2105|Acheter au marché
+2106|Chez le médecin
+2107|Faire connaissance
+2108|Prendre rendez-vous par téléphone
+2109|Un entretien d’embauche
+2110|Les conversations demandent une connexion IA. Configure-la dans les Réglages, puis ouvre une fois Étudier avec Thoth pour lire ce qui est envoyé.
+2111|Choisis une scène. Thoth parle la langue que tu apprends, avec des mots que tu connais ; écris ou dis ta partie.
+2112|Mots simples
+2113|Ou ta propre scène…
+2114|Ta propre scène
+2115|En faire une carte
+2116|Ta réplique…
+2117|Ta réplique
+2118|Dire
+2119|Lire les répliques de Thoth à voix haute
+2120|Ce que tu écris et une partie des mots étudiés sont envoyés à ton service d’IA.
+2121|Montrer les points
+2122|Valider
+2123|C’est {country}.
+2124|À {n} km.
+2125|C’était « {word} ».
+2126|Regarde le dièse ou le bémol.
+2127|{"one": "{n} trait a demandé un autre essai.", "other": "{n} traits ont demandé un autre essai."}
+2128|Ta réponse, avec son unité
+2129|Étape suivante
+2130|Montrer la première étape
+2131|(compte comme une aide)
+2132|Touche-les dans l’ordre, du premier au dernier.
+2133|Qu’est-ce qui va avec « {x} » ?
+2134|Nombre devant {x}
+2135|Équilibre-la : mets un nombre devant chacune. Vide veut dire 1.
+2136|Touche l’endroit sur l’image, ou déplace la marque avec les flèches
+2137|Touche-le sur l’image.
+2138|Année sur la frise
+2139|Touche-le sur la carte. Agrandis la carte avec + pour les petits pays.
+2140|Écris la ligne manquante
+2141|Ton code
+2142|Qu’est-ce que ça affiche ?
+2143|Ça doit afficher
+2144|En cours…
+2145|Exécuter le code
+2146|Ça a affiché
+2147|(rien)
+2148|Ça affiche
+2149|Intervalles
+2150|Notes
+2151|Dièse ou bémol
+2152|Bémol
+2153|Dièse
+2154|Bécarre
+2155|C’est {note}.
+2156|Compare {a} et {b} : {what}.
+2157|{"one": "{n} point à donner.", "other": "{n} points à donner."}
+2158|Les coches de Thoth. Touche-en une pour la changer.
+2159|Coche les points que tu as donnés
+2160|Mot manquant {n}
+2161|Solution détaillée
+2162|Thoth propose cette question, pour que ses nombres puissent changer : {front}
+2163|Rempli par Thoth. Relis avant d’enregistrer.
+2164|Thoth n’a rien trouvé sur cette carte qui convienne à cet exercice.
+2165|Exercice
+2166|Carte ordinaire : question et réponse
+2167|Valeur
+2168|un nombre, ou une formule comme 0.5*a*t^2
+2169|m/s^2, kg, °C…
+2170|Écart accepté, %
+2171|Nombres qui changent
+2172|un par ligne : a = 2..6. Écris {a} dans la question.
+2173|une étape par ligne ; {a} et {= a*t} montrent les nombres de cette fois
+2174|Étapes dans le bon ordre
+2175|une par ligne
+2176|Groupes
+2177|un par ligne : Mammifères: baleine, chauve-souris, chien
+2178|Paires
+2179|une par ligne : cause | effet
+2180|Équation équilibrée
+2181|−44 pour 44 av. J.-C.
+2182|Années d’écart qui comptent encore comme presque justes
+2183|Événements montrés à côté
+2184|facultatif, un par ligne : 1905 | nom
+2185|Pays
+2186|Ou un lieu
+2187|latitude, longitude : -33.9, 18.4
+2188|Colonnes
+2189|singulier | pluriel
+2190|une par ligne : yo | hablo
+2191|Caractères à écrire
+2192|Demander
+2193|Ce que ça affiche
+2194|Le code entier, vérifié en l’exécutant
+2195|Réponse modèle
+2196|Numéro de la ligne manquante
+2197|Musique en notation ABC
+2198|La note
+2199|L’intervalle
+2200|Points clés
+2201|Points nécessaires
+2202|vide : trois sur quatre
+2203|Les mots exacts
+2204|Premier
+2205|Second
+2206|Ce qui est comparé
+2207|un par ligne : issue | pour le premier | pour le second
+2208|Image
+2209|ajoute-la d’abord dans les images de la question
+2210|Taille de l’endroit
+2211|Remplir avec Thoth
+2212|Il manque encore quelque chose, la carte reste donc ordinaire pour l’instant.
+2213|Thoth n’a rien trouvé à ajouter.
+2214|Avant l’ajout de cartes depuis Mots et grammaire
+2215|Grammaire
+2216|{"one": "{n} carte a maintenant un exemple.", "other": "{n} cartes ont maintenant un exemple."}
+2217|{"one": "{n} carte ajoutée.", "other": "{n} cartes ajoutées."}
+2218|Faux amis
+2219|{word} ressemble à {like}, mais veut dire {means}.
+2220|Ajouter les exemples
+2221|Ajouter ces cartes
+2222|Langue courante
+2223|des mots de la langue courante, tu les as étudiés, à peu près
+2224|{a} % étudiés, {b} % avec le paquet entier
+2225|{known} des {total} mots les plus courants étudiés ; le paquet entier en contient {deck}. Compté d’après des sous-titres de films et de télévision.
+2226|Mots courants pas encore dans ce paquet
+2227|Faire des cartes des suivants avec Thoth
+2228|Lecture de la liste de mots…
+2229|Il n’y a pas de liste de mots pour cette langue. Si la langue du paquet est fausse, change-la dans Options du paquet › Apparence.
+2230|Famille de mots
+2231|Un mot, comme trabajo
+2232|Points de grammaire
+2233|Un thème, ou laisse Thoth choisir
+2234|Phrases d’exemple
+2235|{"one": "{n} carte n’a pas d’exemple. Thoth écrit des phrases avec des mots que tu connais ; seul celui de la carte est nouveau.", "other": "{n} cartes n’ont pas d’exemple. Thoth écrit des phrases avec des mots que tu connais ; seul celui de la carte est nouveau."}
+2236|Écrire les douze suivantes
+2237|Avec une connexion IA (Réglages), Thoth peut ajouter les prochains mots courants, des familles de mots avec leurs faux amis, des points de grammaire et des phrases d’exemple.
+2238|Indique le niveau du paquet ({levels}) dans Options du paquet › Matière pour adapter tout cela à toi.
+2239|Carte du monde
+2240|Un pays
+2241|Plus grand
+2242|Plus petit

@@ -73,7 +73,7 @@ export async function importDictionary(bytes: Uint8Array, onProgress?: (share: n
   const banks = Object.keys(files)
     .filter((n) => /^term_bank_\d+\.json$/.test(n))
     .sort((a, b) => +a.match(/\d+/)![0] - +b.match(/\d+/)![0]);
-  if (!banks.length) throw new Error('This dictionary has no word lists (term banks).');
+  if (!banks.length && !Object.keys(files).some((n) => /^term_meta_bank_/.test(n))) throw new Error('This dictionary has no word lists (term banks).');
   const id = `d${Date.now().toString(36)}`;
   const shards = new Map<string, Entry[]>();
   let count = 0;
@@ -96,6 +96,20 @@ export async function importDictionary(bytes: Uint8Array, onProgress?: (share: n
     onProgress?.((i + 1) / banks.length / 2);
     await new Promise((r) => setTimeout(r, 0));
   }
+  // Pitch accents, pronunciation in IPA and frequency come in their own files.
+  let extras = 0;
+  for (const n of Object.keys(files).filter((n) => /^term_meta_bank_\d+\.json$/.test(n))) {
+    for (const r of JSON.parse(strFromU8(files[n])) as [string, string, unknown][]) {
+      const word = String(r[0] ?? '').trim();
+      const x = saidOf(r[1], r[2]);
+      if (!word || !x) continue;
+      const k = `~${shardOf(word)}`;
+      let list = shards.get(k);
+      if (!list) shards.set(k, (list = []));
+      list.push([word, x.reading, x.values, x.kind]);
+      extras++;
+    }
+  }
   const entries = [...shards.entries()];
   let written = 0;
   for (let i = 0; i < entries.length; i += 200) {
@@ -104,9 +118,36 @@ export async function importDictionary(bytes: Uint8Array, onProgress?: (share: n
     written += part.length;
     onProgress?.(0.5 + written / entries.length / 2);
   }
-  const info: DictInfo = { id, title: index.title || 'Dictionary', count, from: index.sourceLanguage, to: index.targetLanguage, bytes: bytes.length };
+  const info: DictInfo = { id, title: index.title || 'Dictionary', count: count || extras, from: index.sourceLanguage, to: index.targetLanguage, bytes: bytes.length };
   await set(LIST, [...(await dictionaries()), info], store);
   return info;
+}
+
+/** How a word is said, from a dictionary's pitch-accent or IPA entry. */
+function saidOf(kind: string, data: unknown): { kind: 'pitch' | 'ipa'; reading: string; values: string[] } | null {
+  const d = data as { reading?: string; pitches?: { position?: number | string }[]; transcriptions?: { ipa?: string }[] } | null;
+  if (kind === 'pitch' && d?.pitches) {
+    const values = d.pitches.map((p) => (typeof p.position === 'number' ? String(p.position) : '')).filter(Boolean);
+    return values.length ? { kind, reading: d.reading ?? '', values: [...new Set(values)] } : null;
+  }
+  if (kind === 'ipa' && d?.transcriptions) {
+    const values = d.transcriptions.map((x) => x.ipa ?? '').filter(Boolean);
+    return values.length ? { kind, reading: d.reading ?? '', values: [...new Set(values)].slice(0, 3) } : null;
+  }
+  return null;
+}
+
+/** Pitch accents and IPA for a word, from the dictionaries that carry them. */
+export async function howSaid(word: string, reading = '', only?: string[]): Promise<{ pitch: { reading: string; accent: number }[]; ipa: string[] }> {
+  const out = { pitch: [] as { reading: string; accent: number }[], ipa: [] as string[] };
+  for (const d of (await dictionaries()).filter((x) => !only || only.includes(x.id))) {
+    for (const e of await shard(d.id, `~${shardOf(word)}`)) {
+      if (e[0] !== word && e[0] !== word.toLowerCase()) continue;
+      if (e[3] === 'ipa') out.ipa.push(...e[2].filter((x) => !out.ipa.includes(x)));
+      else if (!reading || !e[1] || e[1] === reading) for (const p of e[2]) if (!out.pitch.some((x) => x.accent === +p)) out.pitch.push({ reading: e[1] || reading || word, accent: +p });
+    }
+  }
+  return out;
 }
 
 export async function removeDictionary(id: string): Promise<void> {
@@ -230,8 +271,8 @@ export async function lookUpWord(word: string, lang = '', only?: string[]): Prom
 }
 
 /** Whether any dictionary has this exact text (for joining words into a phrase). */
-export async function hasEntry(text: string, lang = ''): Promise<boolean> {
-  return (await lookUpWord(text, lang)).some((f) => f.word.toLowerCase() === text.toLowerCase() || f.reading === text);
+export async function hasEntry(text: string, lang = '', only?: string[]): Promise<boolean> {
+  return (await lookUpWord(text, lang, only)).some((f) => f.word.toLowerCase() === text.toLowerCase() || f.reading === text);
 }
 
 

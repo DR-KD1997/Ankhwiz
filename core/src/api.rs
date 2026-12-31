@@ -290,7 +290,7 @@ fn run(c: &Call) -> Result<Value, String> {
                 "grade" => ai::grade_request(&deck, &s("noteId"), &s("given")),
                 "reading" => ai::reading_request(&deck, &s("topic"), &s("passage"), n("count", 4)),
                 "edit" => ai::edit_request(&deck, &s("scope"), &s("instruction")),
-                "story" => ai::story_request(&deck, &opt::<Vec<String>>(v, "known"), n("count", 3)),
+                "story" => ai::story_request(&deck, &opt::<Vec<String>>(v, "known"), n("count", 3), &s("about"), &s("level")),
                 "outline" => ai::outline_request(&deck, &opt::<Vec<ai::SourceBrief>>(v, "sources"), &opt::<ai::BuildGoal>(v, "goal")),
                 "sourceCards" => ai::source_cards_request(&deck, &s("lesson"), &s("kind"), n("count", 12), &s("passages"), &opt::<ai::CardStyle>(v, "style")),
                 "linkAnswers" => ai::link_answers_request(&deck, &arg::<Vec<String>>(v, "noteIds")?),
@@ -305,11 +305,13 @@ fn run(c: &Call) -> Result<Value, String> {
         "aiHttp" => out(ai::http_request(&arg::<Provider>(v, "provider")?, &arg::<AiRequest>(v, "request")?)?),
         "aiModelsHttp" => out(ai::models_request(&arg::<Provider>(v, "provider")?)?),
         "aiModels" => out(ai::models_reply(opt::<f64>(v, "status") as u16, &opt::<String>(v, "body"))?),
+        "aiModelList" => out(ai::model_list(opt::<f64>(v, "status") as u16, &opt::<String>(v, "body"))?),
         "aiReply" => {
             let text = ai::chat_reply(opt::<f64>(v, "status") as u16, &opt::<String>(v, "body"))?;
             let task: String = arg(v, "task")?;
             match task.as_str() {
-                "explain" | "chat" | "lookup" => out(text),
+                "explain" | "chat" | "lookup" | "text" => out(text),
+                "object" => out(ai::extract_json(&text)?),
                 "challenge" => out(ai::parse_challenge(&text)?),
                 "grade" => out(ai::parse_grade(&text)?),
                 "reading" | "story" => out(ai::parse_reading(&text, &opt::<String>(v, "passage"))?),
@@ -463,5 +465,40 @@ mod tests {
         let body = json!({"choices":[{"message":{"content":content}}]}).to_string();
         let parsed = ok(json!({"cmd":"aiReply","task":"challenge","status":200,"body":body}));
         assert_eq!(parsed[0]["answer"], 1);
+    }
+
+    #[test]
+    fn a_task_card_is_met_then_asked_its_own_way_and_corrections_keep_the_old_wording() {
+        let rows = json!([{"front":"g","back":"9.8 m/s^2","task":{"kind":"value","value":"9.8","unit":"m/s^2"}},{"front":"b","back":"c"},{"front":"d","back":"e"}]);
+        let deck = ok(json!({"cmd":"buildDeck","name":"P","rows":rows,"options":{},"now":0}));
+        let id = deck["notes"].as_object().unwrap().values().find(|n| n["front"] == "g").unwrap()["id"].as_str().unwrap().to_string();
+        let ask = |deck: &Value, progress: Value| ok(json!({"cmd":"exercise","deck":deck,"progress":progress,"cardId":id,"justMet":false,"now":0,"tz":0}));
+        assert_eq!(ask(&deck, json!({}))["kind"], "meet");
+        let card = ok(json!({"cmd":"introduce","now":0,"tz":0}));
+        assert_eq!(ask(&deck, json!({ id.clone(): card.clone() }))["kind"], "task");
+        let r = ok(json!({"cmd":"applyEdits","deck":deck,"edits":[{"op":"update","noteId":id,"back":"9.81 m/s^2","keepWas":{"who":"thoth","day":1}}],"ai":false}));
+        let note = &r["deck"]["notes"][&id];
+        assert_eq!(note["was"][0]["back"], "9.8 m/s^2");
+        assert_eq!(note["task"]["kind"], "value");
+        let r = ok(json!({"cmd":"applyEdits","deck":r["deck"],"edits":[{"op":"update","noteId":id,"task":""}],"ai":false}));
+        assert!(r["deck"]["notes"][&id].get("task").is_none());
+    }
+
+    #[test]
+    fn faster_replies_ask_for_less_and_a_plain_retry_leaves_it_out() {
+        let req = json!({"task":"explain","messages":[{"role":"user","content":"x"}],"json":true,"strong":false,"temperature":0.3,"estimate":1});
+        let body = |p: Value| -> Value { serde_json::from_str(ok(json!({"cmd":"aiHttp","provider":p,"request":req}))["body"].as_str().unwrap()).unwrap() };
+        let fast = body(json!({"baseUrl":"https://openrouter.ai/api/v1","fastModel":"m","stream":true,"quickThink":true,"fastest":true}));
+        assert_eq!(fast["stream"], true);
+        assert_eq!(fast["reasoning"]["effort"], "minimal");
+        assert_eq!(fast["provider"]["sort"], "latency");
+        let plain = body(json!({"baseUrl":"https://openrouter.ai/api/v1","fastModel":"m","quickThink":true,"plain":true}));
+        assert!(plain.get("reasoning").is_none() && plain.get("temperature").is_none() && plain.get("response_format").is_none());
+        let list = json!({"data":[{"id":"a/b","name":"B","pricing":{"prompt":"0.000002","completion":"0.00001"},"architecture":{"input_modalities":["text","audio"],"output_modalities":["text"]}},{"id":"a/img","architecture":{"output_modalities":["image"]}}]}).to_string();
+        let models = ok(json!({"cmd":"aiModelList","status":200,"body":list}));
+        assert_eq!(models.as_array().unwrap().len(), 1);
+        assert_eq!(models[0]["priceIn"], 2.0);
+        assert_eq!(models[0]["priceOut"], 10.0);
+        assert_eq!(models[0]["hears"], true);
     }
 }

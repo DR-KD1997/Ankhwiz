@@ -7,7 +7,10 @@ use serde::Serialize;
 use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
+use std::io::BufRead;
+use std::sync::OnceLock;
 use std::time::Duration;
+use tauri::ipc::Channel;
 use tauri::Manager;
 
 mod ankiconnect;
@@ -21,19 +24,63 @@ struct HttpReply {
   body: String,
 }
 
-/// Send one web request. Used only for the AI connection the learner set up.
-#[tauri::command(async)]
-fn http_send(url: String, method: String, headers: HashMap<String, String>, body: String) -> HttpReply {
-  let agent = ureq::AgentBuilder::new()
-    .timeout_connect(Duration::from_secs(15))
-    .timeout(Duration::from_secs(180))
-    .build();
-  let mut request = agent.request(&method, &url);
-  for (name, value) in &headers {
+/// One agent for every request, so a connection stays open for the next one:
+/// setting up a secure connection again took a good part of a second each time.
+fn agent() -> &'static ureq::Agent {
+  static AGENT: OnceLock<ureq::Agent> = OnceLock::new();
+  AGENT.get_or_init(|| {
+    ureq::AgentBuilder::new()
+      .timeout_connect(Duration::from_secs(15))
+      .timeout_read(Duration::from_secs(180))
+      .timeout_write(Duration::from_secs(60))
+      .max_idle_connections_per_host(4)
+      .build()
+  })
+}
+
+fn send(url: &str, method: &str, headers: &HashMap<String, String>, body: &str) -> Result<ureq::Response, ureq::Error> {
+  let mut request = agent().request(method, url);
+  for (name, value) in headers {
     request = request.set(name, value);
   }
-  let result = if body.is_empty() { request.call() } else { request.send_string(&body) };
-  match result {
+  if body.is_empty() { request.call() } else { request.send_string(body) }
+}
+
+/// Send one web request and hand over each line of the reply as it arrives,
+/// so an explanation shows from its first word. The whole reply comes back too.
+#[tauri::command(async)]
+fn http_stream(url: String, method: String, headers: HashMap<String, String>, body: String, parts: Channel<String>) -> HttpReply {
+  match send(&url, &method, &headers, &body) {
+    Ok(response) => {
+      let status = response.status();
+      let mut all = String::new();
+      let mut reader = std::io::BufReader::with_capacity(2048, response.into_reader());
+      let mut line = Vec::new();
+      loop {
+        line.clear();
+        match reader.read_until(b'\n', &mut line) {
+          Ok(0) | Err(_) => break,
+          Ok(_) => {
+            let text = String::from_utf8_lossy(&line);
+            if !text.trim().is_empty() {
+              let _ = parts.send(text.trim_end().to_string());
+              all.push_str(&text);
+            }
+          }
+        }
+      }
+      HttpReply { status, body: all }
+    }
+    Err(ureq::Error::Status(status, response)) => HttpReply { status, body: response.into_string().unwrap_or_default() },
+    Err(error) => HttpReply { status: 0, body: error.to_string() },
+  }
+}
+
+/// Send one web request. Used for the AI connection the learner set up, and
+/// for study data they ask for (stroke orders).
+#[tauri::command(async)]
+fn http_send(url: String, method: String, headers: HashMap<String, String>, body: String) -> HttpReply {
+  match send(&url, &method, &headers, &body) {
     Ok(response) => {
       let status = response.status();
       HttpReply { status, body: response.into_string().unwrap_or_default() }
@@ -166,6 +213,7 @@ pub fn run() {
     .plugin(tauri_plugin_tts::init())
     .invoke_handler(tauri::generate_handler![
       http_send,
+      http_stream,
       key_set,
       key_get,
       key_delete,
@@ -206,4 +254,41 @@ pub fn run() {
     })
     .run(tauri::generate_context!())
     .expect("error while building tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  use std::sync::{Arc, Mutex};
+
+  /// Lines are handed over one by one, the whole reply comes back, and the next request reuses the connection.
+  #[test]
+  fn a_streamed_reply_arrives_line_by_line_on_a_kept_connection() {
+    let server = tiny_http::Server::http("127.0.0.1:0").unwrap();
+    let url = format!("http://{}/v1/chat/completions", server.server_addr());
+    let ports = Arc::new(Mutex::new(Vec::new()));
+    let seen = ports.clone();
+    std::thread::spawn(move || {
+      for request in server.incoming_requests() {
+        seen.lock().unwrap().push(request.remote_addr().unwrap().port());
+        let _ = request.respond(tiny_http::Response::from_string("data: {\"a\":\"é\"}\n\ndata: [DONE]\n\n"));
+      }
+    });
+    for _ in 0..2 {
+      let lines = Arc::new(Mutex::new(Vec::new()));
+      let into = lines.clone();
+      let parts = Channel::new(move |body| {
+        if let tauri::ipc::InvokeResponseBody::Json(text) = body {
+          into.lock().unwrap().push(text);
+        }
+        Ok(())
+      });
+      let reply = http_stream(url.clone(), "POST".into(), HashMap::new(), "{}".into(), parts);
+      assert_eq!(reply.status, 200);
+      assert!(reply.body.contains("é") && reply.body.contains("[DONE]"));
+      assert_eq!(lines.lock().unwrap().len(), 2);
+    }
+    let ports = ports.lock().unwrap();
+    assert_eq!(ports[0], ports[1], "the second request opened a new connection");
+  }
 }

@@ -15,6 +15,8 @@
   import Icon from './Icon.svelte';
   import Media from './Media.svelte';
   import OcclusionEditor from './OcclusionEditor.svelte';
+  import TaskEditor from './TaskEditor.svelte';
+  import type { Task } from '../tasks/types';
   import { moved, sortable } from './sortable';
   import RecordButton from './RecordButton.svelte';
   import type { Recording } from '../record';
@@ -227,6 +229,7 @@
     voices: [] as { text: string; lang: string }[],
     picture: false,
     occlusion: null as Occlusion | null,
+    task: null as Task | null,
   });
   let form = $state(blank());
   // The first time a card is opened for editing (or a new one), Thoth explains the editor.
@@ -305,6 +308,7 @@
       voices: (n.voices ?? []).map((v) => ({ ...v })),
       picture: !!n.occlusion,
       occlusion: n.occlusion ? structuredClone($state.snapshot(n.occlusion)) : null,
+      task: n.task ? structuredClone($state.snapshot(n.task) as Task) : null,
     };
   }
   $effect(() => {
@@ -342,6 +346,7 @@
             noBuild: form.noBuild || undefined,
             voices: form.voices.length ? $state.snapshot(form.voices) : undefined,
             occlusion: form.picture ? $state.snapshot(form.occlusion) : null,
+            task: !form.picture && !isCloze && form.task ? ($state.snapshot(form.task) as Task) : undefined,
           },
         },
       ]);
@@ -369,6 +374,7 @@
         noBuild: form.noBuild,
         voices: $state.snapshot(form.voices),
         occlusion: form.picture && form.occlusion ? $state.snapshot(form.occlusion) : undefined,
+        task: !form.picture && !isCloze && form.task ? ($state.snapshot(form.task) as Task) : '',
       },
     ];
     const current = lessonList.find((l) => deck.lessons[l.id].noteIds.includes(id))?.id;
@@ -536,6 +542,7 @@
         {/each}
         </div>
       </div>
+      {#if !form.picture && !isCloze}{#key editing ?? adding}<TaskEditor deckId={deck.id} bind:value={form.task} front={form.front} back={form.back} pictures={[...form.qmedia, ...form.amedia].filter((m) => !isAudio(m))} />{/key}{/if}
       <label class="check">
         <input type="checkbox" bind:checked={form.selfCheck} />
         <span>{t('You check this card yourself')} <small>{t('See the answer and say how close you were, instead of being marked')}</small></span>
@@ -604,6 +611,13 @@
               {/if}
             </div>
           {/each}
+        </div>
+      {/if}
+
+      {#if n?.was?.length}
+        <div class="history plain">
+          <p class="label">{t('Earlier wording')}</p>
+          {#each n.was as w, i (i)}<p class="hint"><span dir="auto">{w.front} · {w.back}</span><br /><small>{w.by?.who === 'thoth' ? t('changed on Thoth’s advice, {date}', { date: day(w.by.day) }) : t('changed by you, {date}', { date: day(w.by?.day ?? 0) })}</small></p>{/each}
         </div>
       {/if}
 

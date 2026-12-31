@@ -9,7 +9,7 @@
   import { choiceLine, lessonEndLine, line, streakLine } from '../core/thoth';
   import { plural, shownName, stageName, t } from '../i18n';
   import type { Exercise, Marked } from '../core/types';
-  import { acceptAnswer, closeSession, currentStreak, data, grade, linkAnswers, met, next, openPanel, overrule, setAsideCurrent, snap, takeMilestone, ui } from '../store.svelte';
+  import { acceptAnswer, closeSession, currentStreak, data, grade, linkAnswers, met, next, openPanel, canUndo, overrule, setAsideCurrent, snap, takeMilestone, ui, undoAnswer } from '../store.svelte';
   import { contrastFor, linkable, noteWithAnswer, pickAllFor, plainAnswer, type PickAll } from '../links';
   import PickAllRound from './PickAllRound.svelte';
   import SideBySide from './SideBySide.svelte';
@@ -34,6 +34,15 @@
   import { offerPart, signal } from '../tour.svelte';
   import { lookupState, partOfCard, setLookup } from '../lookup.svelte';
   import WordText from './WordText.svelte';
+  import TaskCard from './TaskCard.svelte';
+  import TaskView from './TaskView.svelte';
+  import SaveSheet from './SaveSheet.svelte';
+  import GenderMark from './GenderMark.svelte';
+  import { savedFor, savedOf, type Reason } from '../saved';
+  import { askText } from '../tasks/ask';
+  import { roll } from '../tasks/value';
+  import type { Mark } from '../tasks/types';
+  import { noteMistake } from '../mistakes';
 
   const s = $derived(ui.session!);
   const ex = $derived(s.exercise);
@@ -73,6 +82,27 @@
   // "Explain this", after an answer.
   let explaining = $state(false);
   let explanation = $state('');
+  /** The explanation is on screen (it may have been fetched ahead, unseen). */
+  let explainOpen = $state(false);
+  let explainFailed = $state(false);
+  /** Raised with each card, so a late reply never lands on the next one. */
+  let turn = 0;
+  // Subject exercises: the part that asks, this time's numbers, and its mark.
+  let taskCard = $state<{ check: () => Promise<void> } | null>(null);
+  let taskReady = $state(false);
+  let taskLabel = $state('');
+  let taskMark = $state<Mark | null>(null);
+  let taskGiven = $state('');
+  let vars = $state<Record<string, number>>({});
+  const task = $derived(ex && !ex.reverse && !ex.kana ? (deck.notes[ex.noteId]?.task ?? null) : null);
+  const study = $derived(deck.options.study ?? {});
+  /** A new word is heard first; its text waits for a tap. */
+  let seen = $state(false);
+  // Saved for later.
+  let saving = $state<Reason[] | null>(null);
+  const isSaved = $derived(!!ex && !!savedOf(s.deckId, ex.cardId));
+  const began = Date.now();
+  const savedNow = $derived(s.finished ? (s.decks ?? [s.deckId]).flatMap((id) => savedFor(id)).filter((x) => x.at >= began - 1000) : []);
   const ai = $derived(aiReady() && data.ai.noticeSeen);
   const look = $derived(deck.options.look);
   const scale = $derived(look.size === 's' ? 0.88 : look.size === 'l' ? 1.18 : 1);
@@ -186,6 +216,9 @@
     get mode() {
       return furiMode;
     },
+    get tones() {
+      return !!study.tones;
+    },
     level: (w: string) => wordStages.get(w) ?? 0,
     get revealed() {
       return done || ex?.kind === 'meet';
@@ -221,6 +254,13 @@
     markError = '';
     explaining = false;
     explanation = '';
+    explainOpen = false;
+    explainFailed = false;
+    turn++;
+    taskMark = null;
+    taskGiven = '';
+    seen = false;
+    saving = null;
     rated = null;
     alsoFits = '';
     judging = false;
@@ -231,6 +271,7 @@
     tiles = [];
     built = [];
     startedAt = performance.now();
+    vars = e && task?.kind === 'value' ? roll(task.vars) : {};
     voiceNote = '';
     stopSpeaking();
     if (!e) return;
@@ -244,6 +285,7 @@
     }
     else if (e.kind === 'typed') says = line(e.live ? 'typedLive' : 'typedPlain');
     else if (e.kind === 'self') says = line('selfCheck');
+    else if (e.kind === 'task') says = line('task');
     else says = ai ? line('freeAi') : line('self');
     if (testing) says = line('testOut');
     announce = '';
@@ -268,7 +310,7 @@
 
   /** Right, but only just: after a spelling retry, rated Partly, or typed without its accents or capitals. */
   function nearly(): boolean {
-    if (typoUsed || rated === 'partly') return true;
+    if (typoUsed || rated === 'partly' || taskMark?.verdict === 'nearly') return true;
     if (ex?.kind !== 'typed') return false;
     const given = typed.trim();
     return !ex.accepted.some((a) => a.trim() === given);
@@ -284,13 +326,28 @@
     alsoFits = correct ? linkedMatch() : '';
     says = correct ? line(r.promoted ? 'promoted' : 'correct') : line('wrong');
     react(correct ? (r.promoted ? 'cheer' : 'happy') : 'sad');
+    if (!correct && !testing && ex) {
+      if (ex.kind === 'typed' && !ex.kana) noteMistake(s.deckId, ex.cardId, ex.accepted, typed, aLang);
+      if (ai && data.ai.prefetch) void explain(true);
+    }
     announce = correct ? `Correct.${r.promoted ? t(' Moved up a stage.') : ''}` : t('Not quite. The answer is {x}.', { x: lineOf(ex?.answer ?? '') });
   }
 
   /** What the learner gave, as text. */
   function given(): string {
     if (!ex) return '';
-    return ex.kind === 'choice' ? (selected ?? '') : ex.kind === 'build' ? joinWords(builtWords, ex.answer) : ex.kind === 'typed' ? typed : free;
+    return ex.kind === 'choice' ? (selected ?? '') : ex.kind === 'build' ? joinWords(builtWords, ex.answer) : ex.kind === 'typed' ? typed : ex.kind === 'task' ? taskGiven : free;
+  }
+
+  /** A subject exercise has been marked. Nearly right counts, as a hard one. */
+  function taskDone(mark: Mark, given: string, helped: boolean, byAi = false) {
+    taskMark = mark;
+    taskGiven = given;
+    settle(mark.verdict !== 'wrong', helped || mark.verdict === 'nearly', byAi);
+  }
+
+  function undo() {
+    if (undoAnswer()) announce = t('Taken back. Answer it again.');
   }
 
   /** A right answer that counted because another card with the same meaning has it. */
@@ -384,6 +441,8 @@
     if (ex.kind === 'choice') {
       if (selected === null) return;
       settle(selected === ex.answer, true);
+    } else if (ex.kind === 'task') {
+      void taskCard?.check();
     } else if (ex.kind === 'build') {
       if (!built.length) return;
       settle(builtRight(builtWords, ex.accepted, aLang), true);
@@ -424,23 +483,33 @@
     }
   }
 
-  async function explain() {
-    if (!ex || explaining) return;
+  /** Ask Thoth to explain. Its words show as they arrive; `ahead` fetches it unseen, ready for the button. */
+  async function explain(ahead = false) {
+    if (!ex) return;
+    if (!ahead) explainOpen = true;
+    if (explaining || (explanation && !explainFailed)) return;
+    const mine = turn;
     explaining = true;
+    explainFailed = false;
+    explanation = '';
     try {
-      const given = ex.kind === 'choice' ? (selected ?? '') : ex.kind === 'build' ? joinWords(builtWords, ex.answer) : ex.kind === 'typed' ? typed : free;
-      explanation = await ask<string>('explain', snap(deck), { noteId: ex.cardId, given: result?.correct ? '' : given });
+      const text = await ask<string>('explain', snap(deck), { noteId: ex.cardId, given: result?.correct ? '' : given() }, (soFar) => {
+        if (mine === turn) explanation = soFar;
+      });
+      if (mine === turn) explanation = text;
     } catch (e) {
+      if (mine !== turn) return;
+      explainFailed = true;
       explanation = e instanceof Error ? t(e.message) : t('No explanation could be fetched.');
     } finally {
-      explaining = false;
+      if (mine === turn) explaining = false;
     }
   }
 
   const canAct = $derived(
-    !ex ? true : done || ex.kind === 'meet' ? true : ex.kind === 'choice' ? selected !== null : ex.kind === 'build' ? built.length > 0 : ex.kind === 'typed' ? typed.trim().length > 0 : false,
+    !ex ? true : done || ex.kind === 'meet' ? true : ex.kind === 'choice' ? selected !== null : ex.kind === 'build' ? built.length > 0 : ex.kind === 'typed' ? typed.trim().length > 0 : ex.kind === 'task' ? taskReady : false,
   );
-  const actionLabel = $derived(!ex || done || ex.kind === 'meet' ? t('continue') : t('check'));
+  const actionLabel = $derived(!ex || done || ex.kind === 'meet' ? t('continue') : (ex.kind === 'task' && taskLabel) || t('check'));
 
   function act() {
     if (!ex) return closeSession();
@@ -480,7 +549,7 @@
    *  or, when building, 1–9 place a word and Backspace takes back the last),
    *  E explains, R reads aloud, S skips for today, Esc leaves, ? shows the keys. */
   function onKey(e: KeyboardEvent) {
-    if (e.ctrlKey || e.metaKey || e.altKey || lookupState.open) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || lookupState.open || saving) return;
     const typing = e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLInputElement && e.target.type !== 'checkbox');
     if (e.key === 'Escape') {
       if (help) help = false;
@@ -535,7 +604,9 @@
       return;
     }
     const k = e.key.toLowerCase();
-    if (k === 'e' && done && ai && !testing && !explanation) void explain();
+    if (k === 'e' && done && ai && !testing && !explainOpen) void explain();
+    else if (k === 'u' && canUndo()) undo();
+    else if (k === 'b' && ex && done) saving = [];
     else if (k === 'r' && ex && (done ? voiceA : voiceQ)) void say(done ? ex.answer : ex.kind === 'meet' ? meetFront : ex.prompt, done ? aLang : qLang);
     else if (k === 's' && ex && !done && !testing && s.kind !== 'practice') setAsideCurrent('skip');
   }
@@ -587,7 +658,9 @@
     const timer = setTimeout(() => void say(text, lang), chosenSounds() ? 450 : 0);
     return () => clearTimeout(timer);
   });
-  const promptSize = $derived(!ex ? 30 : ex.prompt.length > 160 ? 19 : ex.prompt.length > 70 ? 23 : 30);
+  /** The question as shown: a subject exercise fills in its numbers and leaves code or music to its own panel. */
+  const shownPrompt = $derived(!ex ? '' : ex.kind === 'task' && task ? askText(task, ex.prompt, ex.answer, vars) : ex.prompt);
+  const promptSize = $derived(shownPrompt.length > 160 ? 19 : shownPrompt.length > 70 ? 23 : 30);
   const position = $derived(Math.min(s.index + 1, s.queue.length));
   const letters = 'ABCDEFGH';
   const summaryLine = $derived(s.finished ? lessonEndLine(s.correct, s.graded, !s.lessonId) : '');
@@ -683,6 +756,15 @@
         {/if}
       {/if}
     </div>
+    {#if savedNow.length}
+      <div class="saved plain">
+        <p class="label">{plural('{n} card saved for later', '{n} cards saved for later', savedNow.length)}</p>
+        <ul>
+          {#each savedNow.slice(0, 6) as x (x.id)}{@const n = data.decks[x.deckId]?.notes[x.noteId]}{#if n}<li><Icon name="bookmark" size={16} /><span><strong dir="auto"><Furi text={plainText(n.front)} /></strong><small>{[...x.why.map((w) => ({ explain: t('Explain it later'), wrong: t('The answer may be wrong'), unclear: t('The question is unclear'), look: t('Just look again') })[w]), x.note].filter(Boolean).join(' · ')}</small>{#if x.given}<small>{t('You wrote: {given}', { given: x.given })}</small>{/if}</span></li>{/if}{/each}
+        </ul>
+        <button class="quiet" onclick={() => { ui.deckId = savedNow[0].deckId; signal('closed'); closeSession(); openPanel('saved'); }}>{t('Look at them now')}</button>
+      </div>
+    {/if}
     <div class="grow"></div>
     {#if bonus}
       <button class="quiet bonus" onclick={() => (signal('closed'), closeSession(), openPanel('reading'))}><Icon name="layers" size={18} /> {t('Bonus: a reading round')}</button>
@@ -691,14 +773,18 @@
   {:else if ex}
     <div class="top">
       <button class="icon-btn" aria-label={t('Close lesson')} onclick={closeSession}><Icon name="close" /></button>
-      <div class="bar plain" role="progressbar" aria-valuemin={0} aria-valuemax={s.queue.length} aria-valuenow={s.index}>
+      <div class="bar plain" role="progressbar" aria-label={t('Progress in this lesson')} aria-valuemin={0} aria-valuemax={s.queue.length} aria-valuenow={s.index}>
         <div style="width: {(s.index / s.queue.length) * 100}%"></div>
       </div>
       <span class="count">{t('{position} of {queueCount}', { position, queueCount: s.queue.length })}</span>
+      {#if done && !testing}<button class="icon-btn mark-btn" class:on={isSaved} aria-pressed={isSaved} aria-label={isSaved ? t('Saved for later. Change or remove') : t('Save for later')} title={t('Save for later')} onclick={() => (saving = [])}><Icon name="bookmark" /></button>{/if}
       {#if !testing}<div class="menu-wrap">
         <button class="icon-btn" aria-label={t('More for this card')} aria-expanded={menu} onclick={() => (menu = !menu)}><Icon name="more" /></button>
         {#if menu}
           <div class="menu plain" role="menu">
+            {#if canUndo()}<button role="menuitem" onclick={() => ((menu = false), undo())}>
+              <strong>{t('Undo the last answer')}</strong><small>{t('It is asked again, as if nothing happened (U)')}</small>
+            </button>{/if}
             <button role="menuitem" onclick={() => ((menu = false), setAsideCurrent('skip'))}>
               <strong>{t('Skip for today')}</strong><small>{t('It comes back tomorrow (Anki: bury)')}</small>
             </button>
@@ -721,13 +807,14 @@
           <h1 class="display question" lang="ja" style="font-size: calc({promptSize}px * var(--scale))">{#if ex.mark && ex.prompt.includes(ex.mark)}{ex.prompt.slice(0, ex.prompt.indexOf(ex.mark))}<mark class="kana-mark">{ex.mark}</mark>{ex.prompt.slice(ex.prompt.indexOf(ex.mark) + ex.mark.length)}{:else}{ex.prompt}{/if}</h1>
         </div>
         <p class="ask-line">{ex.mark ? t('How is the marked word read?') : t('How is it read?')}</p>
-        {:else if plainText(ex.prompt)}<div class="said-row">
-          <h1 class="display question" dir="auto" style="font-size: calc({promptSize}px * var(--scale))"><VoiceText text={ex.picture && /^(Which part is hidden\?|What is under the hidden part\?)$/.test(ex.prompt) ? t(ex.prompt) : ex.prompt} lang={qLang} {marks} {quoteLang} show={voice} look={!ex.picture} within={ex.cloze ? undefined : cardWords} /></h1>
-          {#if voiceQ && !ex.cloze}<button class="icon-btn speak" aria-label={t('Hear the question')} onclick={() => say(ex.prompt, qLang)}><Icon name="sound" /></button>{/if}
-        </div>{/if}
+        {:else if plainText(shownPrompt)}<div class="said-row">
+          <h1 class="display question" dir="auto" style="font-size: calc({promptSize}px * var(--scale))"><VoiceText text={ex.picture && /^(Which part is hidden\?|What is under the hidden part\?)$/.test(ex.prompt) ? t(ex.prompt) : shownPrompt} lang={qLang} {marks} {quoteLang} show={voice} look={!ex.picture} within={ex.cloze ? undefined : cardWords} /></h1>
+          {#if voiceQ && !ex.cloze}<button class="icon-btn speak" aria-label={t('Hear the question')} onclick={() => say(shownPrompt, qLang)}><Icon name="sound" /></button>{/if}
+        </div>
+        {#if study.genders}<GenderMark text={plainText(shownPrompt)} lang={qLang} />{/if}{/if}
         <Fields items={ex.frontMore} first={2} base={promptSize * 0.8} label={t('question fields')} />
         {#if ex.picture}<Picture deckId={s.deckId} picture={ex.picture} revealed={done} />{/if}
-        <Media deckId={s.deckId} names={ex.qmedia} align={look.pictures ?? 'center'} />
+        <Media deckId={s.deckId} names={ex.kind === 'task' && task?.kind === 'spot' ? ex.qmedia.filter((m) => m !== task.image) : ex.qmedia} align={look.pictures ?? 'center'} />
         {#if look.hintExtra && ex.extra && !done && !testing}<p class="hint-extra" dir="auto">{t('Hint: {extra}', { extra: ex.extra })}</p>{/if}
       {/if}
       {#if voiceNote}<p class="fine voice-note" role="status">{voiceNote}</p>{/if}
@@ -738,28 +825,41 @@
     {:else if contrast}
       <SideBySide known={contrast.known} fresh={contrast.fresh} note={contrast.note} canSpeak={voice && fieldOn(look, 'front')} {say} qLang={look.lang} onDone={() => (contrastSeen = new Set([...contrastSeen, ex.cardId]))} />
     {:else if ex.kind === 'meet'}
+      {#if study.listenFirst && voiceQ && !seen && !ex.reverse}
+        <div class="meet card hear">
+          <p class="label">{t('A new word: listen first')}</p>
+          <button class="big-sound" aria-label={t('Hear it')} onclick={() => say(meetFront, qLang)}><Icon name="sound" size={44} /></button>
+          <button class="quiet" onclick={() => (seen = true)}>{t('Show the word')}</button>
+        </div>
+      {:else}
       <div class="meet card">
-        {#if meetFront}
+        {#if meetFront && !(task && !askText(task, meetFront, ex.answer, vars))}
           <div class="said-row">
-            <p class="display front question" dir="auto"><VoiceText text={meetFront} lang={qLang} {marks} {quoteLang} show={voice} look /></p>
+            <p class="display front question" dir="auto"><VoiceText text={task ? askText(task, meetFront, ex.answer, vars) : meetFront} lang={qLang} {marks} {quoteLang} show={voice} look /></p>
             {#if voiceQ}<button class="icon-btn speak" aria-label={t('Hear the question')} onclick={() => say(meetFront, qLang)}><Icon name="sound" /></button>{/if}
           </div>
+          {#if study.genders}<GenderMark text={meetFront} lang={qLang} />{/if}
         {/if}
         <Fields items={ex.frontMore} first={2} base={20} label={t('question fields')} />
         {#if ex.picture}<Picture deckId={s.deckId} picture={ex.picture} revealed />{/if}
         <Media deckId={s.deckId} names={ex.qmedia} align={look.pictures ?? 'center'} />
         <hr />
-        {#if answerText}
+        {#if task}<TaskView {task} deckId={s.deckId} {vars} lang={aLang} stepwise={task.kind === 'value' && study.worked !== false} />
+        {:else if answerText}
           <div class="said-row">
             <p class="back answer" dir="auto"><VoiceText text={ex.answer} lang={aLang} {marks} {quoteLang} show={voice} look /></p>
             {#if voiceA}<button class="icon-btn speak" aria-label={t('Hear the answer')} onclick={() => say(ex.answer, aLang)}><Icon name="sound" /></button>{/if}
           </div>
+          {#if study.genders}<GenderMark text={answerText} lang={aLang} />{/if}
         {/if}
         <Fields items={ex.answerMore} first={2} base={18} label={t('fields')} />
         <Media deckId={s.deckId} names={ex.amedia} autoplay={!ex.qmedia.some(isSound)} align={look.pictures ?? 'center'} />
         <div class="extra"><Fields items={extras} base={16} label={t('extra fields')} /></div>
         <AnswerExtras deckId={s.deckId} noteId={ex.noteId} />
       </div>
+      {/if}
+    {:else if ex.kind === 'task' && task}
+      {#key ex}<TaskCard bind:this={taskCard} {task} {ex} deckId={s.deckId} {vars} lang={aLang} help={!!ex.live} {done} {testing} bind:ready={taskReady} bind:label={taskLabel} onMark={taskDone} />{/key}
     {:else if ex.kind === 'choice'}
       <div class="options" role="radiogroup" aria-label={t('Answers')} data-tour="answers">
         {#each ex.options! as option, i (option)}
@@ -919,15 +1019,17 @@
       <div class="banner {result.correct ? 'ok' : 'off'}" role="status">
         <Icon name={result.correct ? 'check' : 'cross'} size={22} />
         <div>
-          <strong>{rated ? RATED[rated][0] : overruled === 'counted' || overruled === 'accepted' ? t('Counted as right') : judged?.ok && judged.kept ? t('Also right') : result.correct ? t('correct') : t('notQuite')}</strong>
+          <strong>{rated ? RATED[rated][0] : overruled === 'counted' || overruled === 'accepted' ? t('Counted as right') : judged?.ok && judged.kept ? t('Also right') : taskMark?.verdict === 'nearly' ? t('Nearly: counted as right') : result.correct ? t('correct') : t('notQuite')}</strong>
           {#if rated && RATED[rated][1]}<span>{RATED[rated][1]}</span>{/if}
           {#if overruled === 'counted' || overruled === 'accepted'}<span>{overruled === 'accepted' && !ex.reverse && !ex.cloze && !ex.picture ? t('“{given}” is accepted on this card from now on.', { given: given().trim() }) : t('Linked: either answer counts from now on.')}</span>
           {:else if overruled === 'close'}<span>{t('Still a mistake, but these two won’t be offered side by side again.')}</span>{/if}
           {#if judged && !overruled}<span>{judged.ok ? (judged.kept ? t('Thoth: also right.') : t('Marked wrong after all.')) : t('Thoth: not quite.')} {judged.why}</span>{/if}
           {#if !answerText}<!-- a picture or sound answer shows below -->
           {:else if alsoFits || ((overruled === 'counted' || overruled === 'accepted' || judged?.kept) && ex.answer)}<span>{t('This card’s answer: “{answer}”', { answer: lineOf(ex.answer) })}{#if alsoFits} {t('“{given}” fits too.', { given: alsoFits })}{/if}</span>
+          {:else if ex.kind === 'task'}{#if taskMark?.note}<span>{taskMark.note}</span>{/if}{#if !result.correct && task && ['order', 'spot', 'map', 'equation', 'timeline'].includes(task.kind)}<span>{t('answerIs', { answer: lineOf(ex.answer) })}</span>{/if}
           {:else if (!result.correct || ex.kind === 'typed') && ex.answer && ex.kind !== 'self'}<span>{t('answerIs', { answer: lineOf(ex.answer) })}</span>{/if}
           {#if result.promoted}<span>{t('movedUp')}</span>{/if}
+          {#if study.genders && ex.kind !== 'task' && answerText}<GenderMark text={answerText} lang={aLang} />{/if}
           {#if s.practice}<span>{t('practiceUnchanged')}</span>{/if}
         </div>
         {#if voiceA && answerText && ex.kind !== 'self'}<span class="in-banner banner-tools"><button class="icon-btn speak" aria-label={t('Hear the answer')} onclick={() => say(ex.answer, aLang)}><Icon name="sound" /></button><RecordButton compact label={t('Record yourself, then compare')} onRecorded={compare} /></span>{/if}
@@ -946,10 +1048,17 @@
       {#if canRightToo}
         <button class="quiet right-too" onclick={() => (rightToo = true)}>{t('I was right too')}</button>
       {/if}
-      {#if explanation}
-        <div class="explain plain"><p class="label">{t('Thoth explains')} <span class="tag">{t('AI')}</span></p><p>{explanation}</p></div>
+      {#if explainOpen && explainFailed}
+        <div class="explain plain"><p class="label">{t('Thoth couldn’t answer')}</p><p>{explanation}</p>
+          <div class="pair">
+            <button class="quiet" onclick={() => explain()}>{t('Try again')}</button>
+            <button class="quiet" onclick={() => (saving = ['explain'])}>{t('Save to explain later')}</button>
+          </div>
+        </div>
+      {:else if explainOpen}
+        <div class="explain plain" aria-busy={explaining}><p class="label">{t('Thoth explains')} <span class="tag">{t('AI')}</span></p><p>{explanation || t('Thoth is thinking…')}{#if explaining && explanation}<span class="caret" aria-hidden="true"></span>{/if}</p></div>
       {:else if ai && !testing}
-        <button class="quiet" disabled={explaining} onclick={explain}>{explaining ? t('Thoth is thinking…') : t('Explain this')}</button>
+        <button class="quiet" onclick={() => explain()}>{t('Explain this')}</button>
       {/if}
     {/if}
 
@@ -987,6 +1096,7 @@
       <button class="quiet" onclick={() => (rightToo = false)}>{t('Cancel')}</button>
     </div>
   {/if}
+  {#if saving && ex}<SaveSheet deckId={s.deckId} noteId={ex.noteId} cardId={ex.cardId} given={result?.correct ? '' : given()} start={saving} onClose={() => (saving = null)} />{/if}
   <p class="sr" role="status">{announce}</p>
   {#if help}
     <div class="keys plain" role="dialog" aria-label={t('Keyboard shortcuts')}>
@@ -997,6 +1107,8 @@
         <dt><kbd>Enter</kbd></dt><dd>{t('Check, then continue')}</dd>
         <dt><kbd>E</kbd></dt><dd>{t('Explain this (with an AI connection)')}</dd>
         <dt><kbd>R</kbd></dt><dd>{t('Read aloud (when the deck reads aloud)')}</dd>
+        <dt><kbd>U</kbd></dt><dd>{t('Undo the last answer')}</dd>
+        <dt><kbd>B</kbd></dt><dd>{t('Save for later')}</dd>
         <dt><kbd>S</kbd></dt><dd>{t('Skip for today')}</dd>
         <dt><kbd>Esc</kbd></dt><dd>{t('Leave; your place is kept')}</dd>
         <dt><kbd>?</kbd></dt><dd>{t('Show or hide this list')}</dd>
@@ -1007,6 +1119,70 @@
 </section>
 
 <style>
+  .mark-btn.on {
+    background: var(--sel-bg);
+    border-color: var(--brass);
+  }
+  .mark-btn.on :global(path) {
+    fill: var(--brass);
+  }
+  .hear {
+    align-items: center;
+    text-align: center;
+  }
+  .big-sound {
+    width: 96px;
+    height: 96px;
+    border: 3px solid var(--brass);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    margin-inline-start: 3px;
+    vertical-align: text-bottom;
+    background: var(--brass);
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret {
+      animation: none;
+    }
+  }
+  .saved {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .saved ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .saved li {
+    display: flex;
+    gap: 8px;
+  }
+  .saved small {
+    display: block;
+    color: var(--muted);
+  }
   .session {
     flex: 1;
     width: 100%;

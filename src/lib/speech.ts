@@ -38,6 +38,7 @@ interface SpeechBridge {
   /** Pieces as JSON [{text, lang}], queued one after another, each in its own language. */
   speakPieces?(json: string): string;
   stopSpeaking?(): void;
+  speakAt?(id: string, text: string, lang: string, rate: number): string;
   voiceFor?(lang: string): string;
 }
 interface NativeVoice {
@@ -152,7 +153,7 @@ async function deviceSpeak(text: string, lang: string, rate = 1): Promise<SpeakR
   }
   const b = bridge();
   if (b?.speak) {
-    const r = b.speak(text, lang);
+    const r = rate !== 1 && b.speakAt ? b.speakAt('once', text, lang, rate) : b.speak(text, lang);
     return r === 'ok' ? 'ok' : r === 'no-voice' ? 'no-voice' : 'unavailable';
   }
   if (!web()) return 'unavailable';
@@ -269,17 +270,30 @@ export async function speakPieces(parts: { text: string; lang: string }[]): Prom
 }
 
 /** Read one piece with the device's voice and wait until it has finished, as far as the device can say. */
-async function deviceSpeakAndWait(text: string, lang: string): Promise<void> {
+async function deviceSpeakAndWait(text: string, lang: string, rate = 1): Promise<void> {
   const invoke = tauri();
   if (invoke && (await desktopVoices(invoke))) {
     try {
-      const r = await invoke<{ utteranceId?: string }>('plugin:tts|speak', { payload: { text, language: lang || null, queueMode: 'flush' } });
+      const r = await invoke<{ utteranceId?: string }>('plugin:tts|speak', { payload: { text, language: lang || null, queueMode: 'flush', ...(rate !== 1 ? { rate } : {}) } });
       return finished(r?.utteranceId, text);
     } catch {
       /* fall through */
     }
   }
   const b = bridge();
+  if (b?.speakAt) {
+    const id = `w${++spoken}`;
+    const w = window as unknown as { __ankhwizSpoken?: (id: string) => void };
+    return new Promise<void>((resolve) => {
+      const timer = setTimeout(resolve, 2500 + (text.length * 110) / rate);
+      w.__ankhwizSpoken = (x) => {
+        if (x !== id) return;
+        clearTimeout(timer);
+        resolve();
+      };
+      if (b.speakAt!(id, text, lang, rate) !== 'ok') resolve();
+    });
+  }
   if (b?.speak) {
     b.speak(text, lang);
     // The phone does not report the end of a single reading here; allow for its length.
@@ -289,10 +303,29 @@ async function deviceSpeakAndWait(text: string, lang: string): Promise<void> {
   await new Promise<void>((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     if (lang) u.lang = lang;
+    u.rate = rate;
     u.onend = u.onerror = () => resolve();
     window.speechSynthesis.speak(u);
     setTimeout(resolve, 1500 + text.length * 110);
   });
+}
+
+let spoken = 0;
+/** Read text aloud and wait until it has been said, for rounds that go on by themselves. */
+export async function speakAndWait(text: string, lang: string, rate = 1): Promise<void> {
+  if (hasMath(text)) text = mathAsText(text);
+  if (!text.trim()) return;
+  turn++;
+  piperStop();
+  const piper = piperFor(lang);
+  if (piper) {
+    try {
+      return await piperSpeak(piper, text, rate);
+    } catch {
+      /* the device's own voice then */
+    }
+  }
+  return deviceSpeakAndWait(text, lang, rate);
 }
 
 /** Stop the device's own voices (not a downloaded one). */

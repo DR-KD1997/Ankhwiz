@@ -27,6 +27,8 @@
   let shown = $state<Shown | null>(null);
   let quiz = $state(false);
   let score = $state<number | null>(null);
+  /** What the story is about, or when it is set. */
+  let about = $state('');
   let busy = $state('');
   let error = $state('');
   let word = $state<{ text: string; meaning: string } | { text: string; meaning: null } | null>(null);
@@ -36,7 +38,7 @@
   const studiedList = () => studiedWords(deck, progress);
 
   async function writeStory(keep = false): Promise<Reading | null> {
-    const r = await ask<Reading>('story', snap(deck), { known: studiedList(), count: 3 });
+    const r = await ask<Reading>('story', snap(deck), { known: studiedList(), count: 3, about, level: deck.options.study?.level ?? '' });
     const story = { ...r, ai: true, best: null };
     setDeckExtras(deck.id, { readings: [...(data.decks[deck.id].readings ?? []), story] });
     if (!keep) open({ kind: 'story', reading: story });
@@ -137,7 +139,8 @@
     <p class="hint">{t('A short text to read, then a few questions. Tap any word to see what it means on your cards. Practice only: nothing changes when your cards come back.')}</p>
     {#if online}
       <div class="choice card">
-        <span class="grow"><strong>{t('A new story by Thoth')}</strong><small>{t('Written from the {knownCount} words you have studied, with two or three new ones. Kept, so you can read it again.', { knownCount: known.size })}</small></span>
+        <span class="grow"><strong>{t('A new story by Thoth')}</strong><small>{t('Written from the {knownCount} words you have studied, with two or three new ones. Kept, so you can read it again.', { knownCount: known.size })}</small>
+          <input class="input" bind:value={about} maxlength="120" placeholder={deck.options.subject === 'history' ? t('Set in… (Rome in 79, the Silk Road)') : t('About… (optional)')} aria-label={t('What the story is about')} /></span>
         <button class="quiet go" disabled={!!busy || known.size < 8} onclick={newStory}>{t('Write')}</button>
       </div>
     {/if}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  type Name = 'close' | 'back' | 'gear' | 'lock' | 'check' | 'cross' | 'play' | 'plus' | 'sun' | 'trash' | 'dot' | 'repeat' | 'chat' | 'sound' | 'more' | 'cards' | 'chart' | 'target' | 'up' | 'down' | 'edit' | 'search' | 'download' | 'info' | 'bell' | 'upload' | 'picture' | 'layers' | 'keyboard' | 'flag' | 'bulb' | 'resume' | 'grip';
+  type Name = 'close' | 'back' | 'gear' | 'lock' | 'check' | 'cross' | 'play' | 'plus' | 'sun' | 'trash' | 'dot' | 'repeat' | 'chat' | 'sound' | 'more' | 'cards' | 'chart' | 'target' | 'up' | 'down' | 'edit' | 'search' | 'download' | 'info' | 'bell' | 'upload' | 'picture' | 'layers' | 'keyboard' | 'flag' | 'bulb' | 'resume' | 'grip' | 'bookmark' | 'mic' | 'undo' | 'pause';
   let { name, size = 20 }: { name: Name; size?: number } = $props();
   const paths: Record<Name, string> = {
     close: 'M5 5 L19 19 M19 5 L5 19',
@@ -34,6 +34,10 @@
     keyboard: 'M3 6 H21 V18 H3 Z M7 10 H7.01 M11 10 H11.01 M15 10 H15.01 M17 10 H17.01 M7 14 H17',
     flag: 'M6 21 V4 M6 4 H17 L15 8 L17 12 H6',
     bulb: 'M9 18 H15 M10 21 H14 M12 3 A6 6 0 0 0 8 13.5 C9 14.5 9.5 15.5 9.5 16.5 H14.5 C14.5 15.5 15 14.5 16 13.5 A6 6 0 0 0 12 3 Z',
+    bookmark: 'M7 4 H17 V20 L12 16 L7 20 Z',
+    mic: 'M12 3 A3 3 0 0 0 9 6 V11 A3 3 0 0 0 15 11 V6 A3 3 0 0 0 12 3 M5.5 11 A6.5 6.5 0 0 0 18.5 11 M12 17.5 V21',
+    undo: 'M9 5 L4 10 L9 15 M4 10 H14 A5 5 0 0 1 14 20 H10',
+    pause: 'M9 5 V19 M15 5 V19',
     resume: 'M5 12 A7 7 0 1 0 8 6.3 M8 2.5 V6.5 H4 M10.5 9 L15 12 L10.5 15 Z',
   };
 </script>

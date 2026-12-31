@@ -11,6 +11,7 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { Deck, Progress } from '../core/types';
 import { t } from '../i18n';
+import { readTask } from '../tasks/text';
 
 export const ANKH_VERSION = 1;
 
@@ -31,7 +32,7 @@ export async function buildAnkh(
   app: string,
 ): Promise<{ bytes: Uint8Array; missing: string[] }> {
   const names = new Set<string>();
-  for (const n of Object.values(deck.notes)) [...(n.qmedia ?? []), ...(n.amedia ?? []), ...(n.occlusion ? [n.occlusion.image] : [])].forEach((m) => names.add(m));
+  for (const n of Object.values(deck.notes)) [...(n.qmedia ?? []), ...(n.amedia ?? []), ...(n.occlusion ? [n.occlusion.image] : []), ...(n.task?.kind === 'spot' ? [n.task.image] : [])].forEach((m) => names.add(m));
   const files: Record<string, Uint8Array> = {};
   const missing: string[] = [];
   for (const name of names) {
@@ -82,6 +83,8 @@ export function readAnkh(bytes: Uint8Array): AnkhContents {
   if (manifest.version > ANKH_VERSION) throw new Error(t('This deck was saved by a newer Ankhwiz. Update Ankhwiz to open it.'));
   const deck = json<Deck>('deck.json');
   if (!deck?.notes || !deck.units) throw new Error(t('This .ankh file has no deck in it.'));
+  // An exercise that could not be asked is left off its card, which stays an ordinary one.
+  for (const n of Object.values(deck.notes)) if (n.task) n.task = readTask(n.task);
   const media: Record<string, Uint8Array> = {};
   for (const [name, data] of Object.entries(files)) if (name.startsWith('media/') && name.length > 6) media[name.slice(6)] = data;
   return { manifest, deck, progress: json<Progress>('progress.json'), media };

@@ -18,7 +18,11 @@ import android.os.Bundle;
 import android.content.pm.PackageManager;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -32,9 +36,11 @@ import android.webkit.WebViewClient;
 
 import org.json.JSONObject;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -211,6 +217,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (tts != null) tts.shutdown();
+        if (recognizer != null) recognizer.destroy();
+        if (ankiConnect != null) ankiConnect.stop();
+        KeepAliveService.set(this, "");
         super.onDestroy();
     }
 
@@ -222,9 +231,104 @@ public class MainActivity extends Activity {
             @Override
             public void onInit(int status) {
                 ttsReady = status == TextToSpeech.SUCCESS;
+                if (ttsReady) tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override
+                    public void onStart(String id) {
+                    }
+
+                    @Override
+                    public void onDone(String id) {
+                        js("window.__ankhwizSpoken && window.__ankhwizSpoken(" + JSONObject.quote(id) + ")");
+                    }
+
+                    @Override
+                    @SuppressWarnings("deprecation")
+                    public void onError(String id) {
+                        onDone(id);
+                    }
+                });
             }
         };
         tts = engine == null || engine.isEmpty() ? new TextToSpeech(this, ready) : new TextToSpeech(this, ready, engine);
+    }
+
+    /** Run a line of script in the interface, from any thread. */
+    private void js(final String script) {
+        web.post(new Runnable() {
+            @Override
+            public void run() {
+                web.evaluateJavascript(script, null);
+            }
+        });
+    }
+
+    /** The phone's speech recognition, while the learner speaks. */
+    private SpeechRecognizer recognizer;
+
+    private void heard(String id, String kind, String what) {
+        js("window.__ankhwizHeard && window.__ankhwizHeard(" + JSONObject.quote(id) + "," + JSONObject.quote(kind) + "," + JSONObject.quote(what) + ")");
+    }
+
+    private static String listJson(Bundle results) {
+        org.json.JSONArray a = new org.json.JSONArray();
+        java.util.ArrayList<String> list = results == null ? null : results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        if (list != null) for (String s : list) a.put(s);
+        return a.toString();
+    }
+
+    private void startListening(final String id, String lang) {
+        if (recognizer != null) recognizer.destroy();
+        recognizer = SpeechRecognizer.createSpeechRecognizer(this);
+        recognizer.setRecognitionListener(new RecognitionListener() {
+            @Override
+            public void onReadyForSpeech(Bundle params) {
+            }
+
+            @Override
+            public void onBeginningOfSpeech() {
+            }
+
+            @Override
+            public void onRmsChanged(float db) {
+            }
+
+            @Override
+            public void onBufferReceived(byte[] buffer) {
+            }
+
+            @Override
+            public void onEndOfSpeech() {
+            }
+
+            @Override
+            public void onError(int error) {
+                heard(id, "error", error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "nothing" : "failed");
+            }
+
+            @Override
+            public void onResults(Bundle results) {
+                heard(id, "done", listJson(results));
+            }
+
+            @Override
+            public void onPartialResults(Bundle partial) {
+                heard(id, "part", listJson(partial));
+            }
+
+            @Override
+            public void onEvent(int type, Bundle params) {
+            }
+        });
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, localeOf(lang).toLanguageTag());
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        try {
+            recognizer.startListening(intent);
+        } catch (Exception e) {
+            heard(id, "error", "failed");
+        }
     }
 
     private void openInBrowser(String url) {
@@ -368,7 +472,12 @@ public class MainActivity extends Activity {
             return s;
         }
 
-        /** Sends a web request on a background thread and answers through window.__ankhwizHttp. */
+        /**
+         * Sends a web request on a background thread and answers through
+         * window.__ankhwizHttp. With "stream" set, each line of a good reply is
+         * handed over as it arrives (window.__ankhwizHttpPart), so the first
+         * words show at once. The connection is left open for the next request.
+         */
         @JavascriptInterface
         public void http(final String id, final String requestJson) {
             new Thread(new Runnable() {
@@ -376,11 +485,10 @@ public class MainActivity extends Activity {
                 public void run() {
                     int status = 0;
                     String body = "";
-                    HttpURLConnection connection = null;
                     try {
                         JSONObject request = new JSONObject(requestJson);
                         String method = request.optString("method", "GET");
-                        connection = (HttpURLConnection) new URL(request.getString("url")).openConnection();
+                        HttpURLConnection connection = (HttpURLConnection) new URL(request.getString("url")).openConnection();
                         connection.setRequestMethod(method);
                         connection.setConnectTimeout(15000);
                         connection.setReadTimeout(180000);
@@ -399,22 +507,87 @@ public class MainActivity extends Activity {
                             out.close();
                         }
                         status = connection.getResponseCode();
-                        body = read(status >= 400 ? connection.getErrorStream() : connection.getInputStream());
+                        if (request.optBoolean("stream") && status < 400) {
+                            BufferedReader lines = new BufferedReader(new InputStreamReader(connection.getInputStream(), "UTF-8"), 1024);
+                            StringBuilder all = new StringBuilder();
+                            String line;
+                            while ((line = lines.readLine()) != null) {
+                                if (line.isEmpty()) continue;
+                                all.append(line).append('\n');
+                                js("window.__ankhwizHttpPart && window.__ankhwizHttpPart(" + JSONObject.quote(id) + "," + JSONObject.quote(line) + ")");
+                            }
+                            // Read to the end and closed, not disconnected: that keeps the connection for next time.
+                            lines.close();
+                            body = all.toString();
+                        } else {
+                            body = read(status >= 400 ? connection.getErrorStream() : connection.getInputStream());
+                        }
                     } catch (Exception e) {
                         status = 0;
                         body = "";
-                    } finally {
-                        if (connection != null) connection.disconnect();
                     }
-                    final String script = "window.__ankhwizHttp(" + JSONObject.quote(id) + "," + status + "," + JSONObject.quote(body) + ")";
-                    web.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            web.evaluateJavascript(script, null);
-                        }
-                    });
+                    js("window.__ankhwizHttp(" + JSONObject.quote(id) + "," + status + "," + JSONObject.quote(body) + ")");
                 }
             }).start();
+        }
+
+        /** Keep running while the window is away, with this sentence in the notification; empty to stop. */
+        @JavascriptInterface
+        public void keepAlive(final String text) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    KeepAliveService.set(MainActivity.this, text);
+                }
+            });
+        }
+
+        /** Whether this phone can turn speech into text. */
+        @JavascriptInterface
+        public boolean canListen() {
+            return SpeechRecognizer.isRecognitionAvailable(MainActivity.this);
+        }
+
+        /**
+         * Listen once in a language and write down what is heard. Answers
+         * through window.__ankhwizHeard(id, "part" | "done" | "error", JSON list or reason).
+         */
+        @JavascriptInterface
+        public void listen(final String id, final String lang) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[] { android.Manifest.permission.RECORD_AUDIO }, 5);
+                        heard(id, "error", "permission");
+                        return;
+                    }
+                    startListening(id, lang);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void stopListening() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (recognizer != null) recognizer.stopListening();
+                }
+            });
+        }
+
+        /** Reads text at a speed (1 is normal) and says when it has finished: window.__ankhwizSpoken(id). */
+        @JavascriptInterface
+        public String speakAt(String id, String text, String lang, double rate) {
+            if (!ttsReady) return "not-ready";
+            Locale locale = localeOf(lang);
+            if (tts.isLanguageAvailable(locale) < TextToSpeech.LANG_AVAILABLE) return "no-voice";
+            tts.setLanguage(locale);
+            tts.setSpeechRate((float) rate);
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id);
+            tts.setSpeechRate(1f);
+            return "ok";
         }
 
         /** Secrets are encrypted with a key held by the Android Keystore, then kept in app-private storage. */

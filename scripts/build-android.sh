@@ -3,8 +3,10 @@
 # small web-view shell, using only the plain Android tools (aapt, javac,
 # dx, zipalign, apksigner) and one platform android.jar.
 #
-#   ANDROID_JAR  path to an android.jar, API 23 or later
-#   DX           the dex compiler: `dx`, `dalvik-exchange`, or d8 wrapped the same way
+#   ANDROID_JAR  path to an android.jar, API 34 or later (the keep-running service
+#                declares its type, which older platforms do not know)
+#   DX           the dex compiler: d8 from the build tools, or `dx`
+#                (d8 8.2 fails on classes made by Java 21: use Java 17 or dx with it)
 #
 # Signing. Android only installs an update signed with the same key as the
 # app already on the phone, so the key must stay the same from one build to
@@ -18,8 +20,8 @@
 #   Keep the file (it is not in the repository) to update over earlier builds.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ANDROID_JAR="${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}"
-DX="${DX:-dalvik-exchange}"
+ANDROID_JAR="${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-34/android.jar}"
+DX="${DX:-d8}"
 OUT=android/build
 # package.json keeps semver ("0.4.1+1"); files are named as people see it ("0.4.1.1").
 VERSION="$(node -p "require('./package.json').version.replace('+', '.')")"

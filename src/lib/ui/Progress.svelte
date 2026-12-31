@@ -277,6 +277,10 @@
     font-weight: 400;
   }
   .scope {
+    padding: 0 10px;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
     min-height: 48px;
     font-weight: 700;
   }

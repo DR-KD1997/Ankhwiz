@@ -83,6 +83,8 @@ pub fn note_from(row: &RawNote, ai: bool) -> Option<Note> {
         voices: row.voices.clone(),
         occlusion,
         source: row.source.clone(),
+        task: row.task.clone().filter(|t| t.is_object()),
+        was: Vec::new(),
     })
 }
 

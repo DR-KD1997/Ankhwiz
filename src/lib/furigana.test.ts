@@ -27,4 +27,10 @@ describe('furigana', () => {
     expect(romajiToKana('kan')).toBe('かn');
     expect(romajiToKana('kanji')).toBe('かんじ');
   });
+  it('takes pinyin over Chinese characters, and never reads it aloud', () => {
+    expect(pieces('你好[nǐ hǎo]')).toEqual([{ base: '你好', reading: 'nǐ hǎo' }]);
+    expect(plainOf('中国[zhong1 guo2]')).toBe('中国');
+    expect(kanaOf('你好[nǐ hǎo]')).toBe('你好');
+    expect(pieces('list[index1]')).toEqual([{ base: 'list[index1]' }]);
+  });
 });

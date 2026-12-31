@@ -15,7 +15,7 @@ import { writeTable } from './import/csv';
 import { addDeck, addImported, data, ensureAll, ensureDeck, markBackedUp, restoreLibrary, snap } from './store.svelte';
 import { plural, stageName, t } from './i18n';
 
-export const APP = 'Ankhwiz 0.8.0';
+export const APP = 'Ankhwiz 0.9.0';
 
 const fileName = (name: string, ext: string) =>
   `${name.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || 'deck'}.${ext}`;

@@ -23,6 +23,7 @@ const KEYS = [
   'milestoneBig',
   'freeAi',
   'typo',
+  'task',
   'correct',
   'promoted',
   'wrong',

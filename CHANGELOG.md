@@ -3,6 +3,85 @@
 What changed in each version of Ankhwiz. Downloads are on the
 [Releases page](https://github.com/DR-KD1997/Ankhwiz/releases).
 
+## 0.9.0 · 2026-12-31
+
+[Every change to the code since 0.8.0](https://github.com/DR-KD1997/Ankhwiz/compare/v0.8.0...v0.9.0)
+
+Lessons that suit their subject, a set of language tools, cards saved for later, faster answers from Thoth, and a new way to choose his model.
+
+### Added
+- **Subjects** (Deck options › Subject): languages, maths and physics,
+  sciences, history and geography, programming, music, law and humanities,
+  or general. The subject is suggested from the cards. It only sets how
+  lessons present a deck; any card can use any exercise, and when cards come
+  back does not change.
+- **Sixteen exercises**, chosen per card in the card editor:
+  - **By value:** `1/2`, `0.5` and `50%` are the same, 1.2 km is 1200 m, and
+    a missing unit is nearly right. Numbers can change every time, with a
+    worked solution one step at a time.
+  - **In order, into groups, matching pairs, comparing two cases.**
+  - **Balance the equation, tap the picture.**
+  - **Place on a timeline** (a few years out is nearly right) and **tap the
+    map**.
+  - **Tables** for conjugations and declensions, marked cell by cell: an
+    accent slip is shown but counts.
+  - **Which word do you hear?** and **writing characters stroke by stroke**.
+  - **Code:** what does it print, the missing line, or your own code. Python
+    and JavaScript run on your device, sealed off from your decks and the
+    network.
+  - **Music:** name the note or the interval, from ABC notation.
+  - **Key points**, ticked by Thoth or by you, and **quotes** whose blanks
+    grow as you learn them.
+  - Exercises already in your cards (values, dates, equations, numbered
+    steps) are found without AI. Thoth can write more from plain cards; you
+    look them over before they are added.
+- **Language tools** (Practice › Language tools):
+  - **Reader** for your own texts, web pages and subtitles, with known,
+    learning and new words told apart.
+  - **Listening:** cards read aloud hands-free, or a review by ear.
+  - **Speaking:** say it after the voice and see which words were heard.
+  - **Conversation:** play a scene with Thoth. His corrections can become
+    cards.
+  - **Common mistakes:** typed slips sorted into accents, gender, endings,
+    word order and spelling, on your device, with the cards to practise.
+  - **Drills** for look-alike words, words that sound alike, genders, and
+    Chinese tone pairs.
+  - **Words and grammar:** how much everyday speech you know in 43
+    languages, what to learn next, word families with false friends, grammar
+    points and example sentences.
+  - Gender marks beside nouns, pinyin coloured by tone, new words heard
+    before they are seen, pitch accents and IPA from Yomitan dictionaries,
+    and a CEFR level per deck.
+- **Save for later:** a bookmark on every answered card, with a reason and a
+  note. Saved for later, on the deck's screen, explains them together once
+  Thoth can be reached, checks doubtful cards against your dictionary and
+  Thoth, and puts them right without losing progress. The old wording stays
+  in the card's history.
+- **Undo the last answer** in a lesson (U, or the card's … menu).
+- **Dictation:** only the missing word, four speeds, and any word again.
+- **Stories** about a theme or period you choose.
+
+### Changed
+- **Thoth answers sooner.** Words show as they arrive, connections stay open
+  between requests, and quick jobs skip long thinking. Settings can also ask
+  OpenRouter for its fastest provider, and fetch explanations ahead after a
+  wrong answer. Settings shows the speed on your device.
+- **Choosing a model** works like choosing a language: a searched list with
+  the best value first, then the strongest, then the rest, each with its
+  cost per 1,000 explanations or cards.
+- **On Android the dictionary connection keeps running** while you read in
+  the browser, with a notification.
+- **Word look-up** finds a phrase from any word in it ("up" finds "look up")
+  and leaves out dictionaries you switched off.
+- Thoth can explain by comparing with languages you already know.
+- Clearer contrast for selected items and for the main button in the dark
+  theme, and names for every control screen readers meet.
+
+### Behind the scenes
+- Browser tests in `tests/browser` play through lessons, every exercise, the
+  AI connection, a deck of 30,000 cards, and an accessibility check of every
+  main screen in both themes.
+
 ## 0.8.0 · 2026-12-12
 
 [Every change to the code since 0.7.1.2](https://github.com/DR-KD1997/Ankhwiz/compare/v0.7.1.2...v0.8.0)

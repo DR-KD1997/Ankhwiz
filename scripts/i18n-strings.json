@@ -3270,7 +3270,8 @@
  {
   "text": "Play slowly",
   "kind": "text",
-  "where": "src/lib/ui/Dictation.svelte"
+  "where": "src/lib/ui/Dictation.svelte",
+  "unused": true
  },
  {
   "text": "First letters",
@@ -5487,7 +5488,8 @@
  {
   "text": "Model name",
   "kind": "text",
-  "where": "src/lib/ui/Settings.svelte"
+  "where": "src/lib/ui/Settings.svelte",
+  "unused": true
  },
  {
   "text": "Model for larger jobs",
@@ -5497,7 +5499,8 @@
  {
   "text": "writing cards and passages; leave empty to use the same one",
   "kind": "text",
-  "where": "src/lib/ui/Settings.svelte"
+  "where": "src/lib/ui/Settings.svelte",
+  "unused": true
  },
  {
   "text": "Model name (optional)",
@@ -8888,5 +8891,2365 @@
   "text": "Record yourself, then compare",
   "kind": "text",
   "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Taking cards from your dictionary",
+  "kind": "text",
+  "where": "src/lib/ankiconnect.svelte.ts"
+ },
+ {
+  "text": "Show me how you would do it.",
+  "kind": "line",
+  "where": "src/lib/i18n/en.ts"
+ },
+ {
+  "text": "Take it step by step.",
+  "kind": "line",
+  "where": "src/lib/i18n/en.ts"
+ },
+ {
+  "text": "{right} of {total} right.",
+  "kind": "text",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "Watch the accents in {n} of them.",
+  "kind": "plural:Watch the accent in {n} of them.",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "{n} steps are out of place.",
+  "kind": "plural:{n} step is out of place.",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "{n} years out.",
+  "kind": "plural:{n} year out.",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "{n} BC",
+  "kind": "text",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "Just beside it.",
+  "kind": "text",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "{right} of {total} points.",
+  "kind": "text",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "Balanced, but not with the smallest whole numbers.",
+  "kind": "text",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "{el} does not balance: {n} too many on the left.",
+  "kind": "text",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "{el} does not balance: {n} too many on the right.",
+  "kind": "text",
+  "where": "src/lib/tasks/mark.ts"
+ },
+ {
+  "text": "Unison",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Minor second",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Major second",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Minor third",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Major third",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Perfect fourth",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Tritone",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Perfect fifth",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Minor sixth",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Major sixth",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Minor seventh",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Major seventh",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Octave",
+  "kind": "text",
+  "where": "src/lib/tasks/music.ts"
+ },
+ {
+  "text": "Maths and physics",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Sciences",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "History and geography",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Programming",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Music",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Law and humanities",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "General",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Conjugation tables, genders, sounds that are easily confused, stroke order, listening, reading and speaking",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Answers by value with units, numbers that change, worked solutions step by step",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Tap the diagram, balance equations, steps in order, sort into groups",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Dates on a timeline, places on a map, causes matched with effects",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "What does it print, the missing line, write it and run it",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Name the note, name the interval, music drawn on a stave",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Key points marked by Thoth, quotes with growing blanks, two cases compared",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Questions and answers, with any exercise where you want one",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Answer by value",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Put in order",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Sort into groups",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Match pairs",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Balance the equation",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Tap the picture",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Place on a timeline",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Tap the map",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Fill in a table",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Which word do you hear?",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Write it stroke by stroke",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Code",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Read the music",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Make the key points",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Learn the words by heart",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Compare two",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Marked by its value: any fitting unit counts, within 1%",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Steps or events, first to last",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Each thing goes to its group",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Causes and effects, terms and meanings",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "The numbers in front of each substance",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "The place on a diagram or photo",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Exact is right, a few years out is nearly right",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "A country, or a point on the map",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Conjugations and declensions, marked cell by cell",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Two words that sound alike",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Characters, with the order checked",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "What it prints, a missing line, or your own code",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "A note or an interval, from ABC notation",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Your own words, against a list of points",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "More words are left out as you learn it",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "Two cases or ideas, side by side",
+  "kind": "text",
+  "where": "src/lib/tasks/names.ts"
+ },
+ {
+  "text": "The code could not be run here.",
+  "kind": "text",
+  "where": "src/lib/tasks/run.ts"
+ },
+ {
+  "text": "Stopped: it was still running after a few seconds.",
+  "kind": "text",
+  "where": "src/lib/tasks/run.ts"
+ },
+ {
+  "text": "Type a number{x}. The answer is {right}.",
+  "kind": "text",
+  "where": "src/lib/tasks/value.ts"
+ },
+ {
+  "text": " and a unit",
+  "kind": "text",
+  "where": "src/lib/tasks/value.ts"
+ },
+ {
+  "text": "Right number. Its unit is {unit}.",
+  "kind": "text",
+  "where": "src/lib/tasks/value.ts"
+ },
+ {
+  "text": "“{unit}” is not a unit I know. The answer is {right}.",
+  "kind": "text",
+  "where": "src/lib/tasks/value.ts"
+ },
+ {
+  "text": "“{unit}” does not measure this. The answer is {right}.",
+  "kind": "text",
+  "where": "src/lib/tasks/value.ts"
+ },
+ {
+  "text": "{given} is {right}.",
+  "kind": "text",
+  "where": "src/lib/tasks/value.ts"
+ },
+ {
+  "text": "The missing line",
+  "kind": "text",
+  "where": "src/lib/ui/CodeView.svelte"
+ },
+ {
+  "text": "Earlier wording",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "changed on Thoth’s advice, {date}",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "changed by you, {date}",
+  "kind": "text",
+  "where": "src/lib/ui/Contents.svelte"
+ },
+ {
+  "text": "{subject}: exercises and settings…",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Choose a subject…",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "Lessons can ask in the subject’s own way: values with units, timelines, conjugation tables, code you can run.",
+  "kind": "text",
+  "where": "src/lib/ui/DeckOptions.svelte"
+ },
+ {
+  "text": "What to write",
+  "kind": "text",
+  "where": "src/lib/ui/Dictation.svelte"
+ },
+ {
+  "text": "The whole sentence",
+  "kind": "text",
+  "where": "src/lib/ui/Dictation.svelte"
+ },
+ {
+  "text": "Only the missing word",
+  "kind": "text",
+  "where": "src/lib/ui/Dictation.svelte"
+ },
+ {
+  "text": "Speed",
+  "kind": "text",
+  "where": "src/lib/ui/Dictation.svelte"
+ },
+ {
+  "text": "Hear one word:",
+  "kind": "text",
+  "where": "src/lib/ui/Dictation.svelte"
+ },
+ {
+  "text": "Common mistakes",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Easily confused",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Which did you hear?",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Tone pairs",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Genders",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Accents",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "The letters were right, an accent was not",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Gender",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "The word was right, its article was not",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Endings",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "The right word with another ending",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Word order",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "The right words in another order",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Spelling",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "A letter or two off",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Another word",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "A different word altogether",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "No cards with pinyin for words of two syllables yet.",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "No nouns with their article in this deck yet.",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "No words in this deck look alike.",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Those cards are no longer in the deck.",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Every wrong typed answer is sorted here on your device, without AI. Practise the cards behind one kind of slip.",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Practise {n} cards",
+  "kind": "plural:Practise {n} card",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Nothing here yet. Slips are kept from now on as you type answers in lessons and reviews.",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Clear this list",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "A noun without its article: which one belongs to it?",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Hear a word and choose the tones of its two syllables. 5 is the light tone.",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "One of two words that sound alike is read aloud. Which was it?",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Two words that look alike, one meaning: which word is it?",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "Hear it again",
+  "kind": "text",
+  "where": "src/lib/ui/Drill.svelte"
+ },
+ {
+  "text": "masculine",
+  "kind": "text",
+  "where": "src/lib/ui/GenderMark.svelte"
+ },
+ {
+  "text": "feminine",
+  "kind": "text",
+  "where": "src/lib/ui/GenderMark.svelte"
+ },
+ {
+  "text": "neuter",
+  "kind": "text",
+  "where": "src/lib/ui/GenderMark.svelte"
+ },
+ {
+  "text": "common gender",
+  "kind": "text",
+  "where": "src/lib/ui/GenderMark.svelte"
+ },
+ {
+  "text": "Language tools",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Read, listen, speak",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Reader",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Your own texts and subtitles, with the words you know in colour",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Listening",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Cards read aloud: hands-free, or as a review you answer by ear",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Speaking",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Say it after the voice, then compare yourself with it",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Say it after the voice; each word is checked",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Conversation",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Play a scene with Thoth; his corrections can become cards",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Drills",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "{n} slips sorted by kind",
+  "kind": "plural:{n} slip sorted by kind",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Your typed slips, sorted by kind, once there are some",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Words in this deck that look alike, side by side",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Words that differ by one sound",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "The right article for your nouns",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Hear a word of two syllables, name its tones",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Words and grammar",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "How much everyday speech you know, what to learn next, word families, grammar points",
+  "kind": "text",
+  "where": "src/lib/ui/LanguageTools.svelte"
+ },
+ {
+  "text": "Nothing due that can be read aloud.",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Meet some cards in a lesson first.",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Reading your cards aloud",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Review by ear",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Hands-free",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Question, a pause to think, then the answer. It goes on by itself and marks nothing.",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "{n} cards are due. Marked like any review.",
+  "kind": "plural:{n} card is due. Marked like any review.",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Pause before the answer",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "This device has no voice for one of the deck’s languages, so part of it stays silent.",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Heard: “{x}”",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Previous",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Go on",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Say the answer",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "That was all of them.",
+  "kind": "text",
+  "where": "src/lib/ui/Listening.svelte"
+ },
+ {
+  "text": "Pitch accent {n}",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Pronunciation (IPA)",
+  "kind": "text",
+  "where": "src/lib/ui/LookupSheet.svelte"
+ },
+ {
+  "text": "Models",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Best value",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Most quality for the money, for explanations and marking.",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Most quality for the money, for writing cards and stories.",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Strongest",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Better answers, at a higher price.",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Every other model",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "A to Z.",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "score {n}",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "free, on this computer",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "{a} in, {b} out per 1M tokens",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "price not known",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "about {x} per 1,000 explanations",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "about {x} per 1,000 cards written",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Choose a model",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Search: a model or provider",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Search models",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Cost per 1,000 explanations, estimated",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Cost per 1,000 cards written, estimated",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Cost",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "the full name, as the service writes it",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "per 1k",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Fetching the list…",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Connect first to see the models, or type a full model name.",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "No model matches “{query}”. A full model name can be typed too.",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Scores: BenchLM, {date}. Prices: {source}.",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "your service",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "OpenRouter’s public list",
+  "kind": "text",
+  "where": "src/lib/ui/ModelPicker.svelte"
+ },
+ {
+  "text": "Saved for later",
+  "kind": "text",
+  "where": "src/lib/ui/Path.svelte"
+ },
+ {
+  "text": "{n} cards to look at",
+  "kind": "plural:{n} card to look at",
+  "where": "src/lib/ui/Path.svelte"
+ },
+ {
+  "text": "Read your own texts, listen hands-free, speak, talk with Thoth, drill your mistakes",
+  "kind": "text",
+  "where": "src/lib/ui/Practice.svelte"
+ },
+ {
+  "text": "That page could not be read. Paste its text instead.",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "You know {share}% of its words.",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "About level {level}.",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "learning",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "new",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Tap any word to look it up.",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Part {a} of {b}",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "New words, most used first",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Paste a text or a web address, or open a file: a story, an article, the subtitles of a film (.srt). It stays on this device.",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Title",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Optional",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Text or web address",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Open a file",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Read it",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Your texts",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "{n} words",
+  "kind": "plural:{n} word",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Remove {x}",
+  "kind": "text",
+  "where": "src/lib/ui/Reader.svelte"
+ },
+ {
+  "text": "Set in… (Rome in 79, the Silk Road)",
+  "kind": "text",
+  "where": "src/lib/ui/ReadingRound.svelte"
+ },
+ {
+  "text": "About… (optional)",
+  "kind": "text",
+  "where": "src/lib/ui/ReadingRound.svelte"
+ },
+ {
+  "text": "What the story is about",
+  "kind": "text",
+  "where": "src/lib/ui/ReadingRound.svelte"
+ },
+ {
+  "text": "Explain it later",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "Thoth explains it once he can be reached.",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "The answer may be wrong",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "Check it with Thoth or a dictionary.",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "The question is unclear",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "Look at its wording again.",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "Just look again",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "No doubt about it, only worth another look.",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "Save for later",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "A note to yourself",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "Saving changes nothing about when the card comes back.",
+  "kind": "text",
+  "where": "src/lib/ui/SaveSheet.svelte"
+ },
+ {
+  "text": "Cleared.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Card corrected. Its progress is unchanged.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Check a card",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "You wrote: {given}",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "The card is right.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "I would change it.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "I can’t be sure.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Your dictionary",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Use the suggested answer",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Edit by hand",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Keep it as it is",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Correcting a card never resets its progress. The old wording stays in its history.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Thoth can explain {n} cards now.",
+  "kind": "plural:Thoth can explain {n} card now.",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Thoth explains these once an AI connection is set up in Settings.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Explain it",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Explain both",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Explain all",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "To explain",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Doubts",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Your note: “{note}”",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Done, clear it",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Nothing saved here. Tap the bookmark after answering a card in a lesson to save it.",
+  "kind": "text",
+  "where": "src/lib/ui/Saved.svelte"
+ },
+ {
+  "text": "Taken back. Answer it again.",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "{n} cards saved for later",
+  "kind": "plural:{n} card saved for later",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Look at them now",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Progress in this lesson",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Saved for later. Change or remove",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Undo the last answer",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "It is asked again, as if nothing happened (U)",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "A new word: listen first",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Show the word",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Nearly: counted as right",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Thoth couldn’t answer",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "Save to explain later",
+  "kind": "text",
+  "where": "src/lib/ui/Session.svelte"
+ },
+ {
+  "text": "writing cards and stories",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Same as for quick jobs",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Faster answers",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Skip long thinking on quick jobs",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Models that think before they answer keep it short for explanations and marking. Writing cards is not changed.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Ask for the fastest provider",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "OpenRouter picks the host that answers soonest. It can cost a little more.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Fetch explanations ahead",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "After a wrong answer the explanation is fetched in the background, so it is there when you ask. This uses more of your AI balance.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Speed on this device",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "First words after {first} s, finished after {all} s (middle of the last {n} requests).",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Shown after the first few requests.",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Languages you already know",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Thoth explains by comparing with them",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Add a language",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Model that can listen",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "for speaking practice where the device has no speech recognition; empty to use the quick one",
+  "kind": "text",
+  "where": "src/lib/ui/Settings.svelte"
+ },
+ {
+  "text": "Ankhwiz may not use the microphone yet. Allow it, then press again.",
+  "kind": "text",
+  "where": "src/lib/ui/SpeakButton.svelte"
+ },
+ {
+  "text": "Nothing was heard. Try again, a little closer.",
+  "kind": "text",
+  "where": "src/lib/ui/SpeakButton.svelte"
+ },
+ {
+  "text": "Listening did not work here.",
+  "kind": "text",
+  "where": "src/lib/ui/SpeakButton.svelte"
+ },
+ {
+  "text": "Writing down what you said…",
+  "kind": "text",
+  "where": "src/lib/ui/SpeakButton.svelte"
+ },
+ {
+  "text": "Listening… press to stop",
+  "kind": "text",
+  "where": "src/lib/ui/SpeakButton.svelte"
+ },
+ {
+  "text": "Say it",
+  "kind": "text",
+  "where": "src/lib/ui/SpeakButton.svelte"
+ },
+ {
+  "text": "Your recording is sent to your AI service to be written down.",
+  "kind": "text",
+  "where": "src/lib/ui/SpeakButton.svelte"
+ },
+ {
+  "text": "Meet some cards in a lesson first; then you can say them here.",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "{n}% of the words heard",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "Well said.",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "Practice only: nothing changes when your cards come back.",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "nearly",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "not heard",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "Hide the words: repeat by ear (shadowing)",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "Every word was heard.",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "Nearly all of it. The marked words were not clear.",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "Listen once more and try again.",
+  "kind": "text",
+  "where": "src/lib/ui/Speaking.svelte"
+ },
+ {
+  "text": "Music on a stave",
+  "kind": "text",
+  "where": "src/lib/ui/Staff.svelte"
+ },
+ {
+  "text": "Right stroke, the other way round.",
+  "kind": "text",
+  "where": "src/lib/ui/StrokePad.svelte"
+ },
+ {
+  "text": "That one comes later.",
+  "kind": "text",
+  "where": "src/lib/ui/StrokePad.svelte"
+ },
+ {
+  "text": "Not quite. Try that stroke again.",
+  "kind": "text",
+  "where": "src/lib/ui/StrokePad.svelte"
+ },
+ {
+  "text": "Fetching the strokes…",
+  "kind": "text",
+  "where": "src/lib/ui/StrokePad.svelte"
+ },
+ {
+  "text": "The strokes of {char} could not be fetched. They need a connection the first time.",
+  "kind": "text",
+  "where": "src/lib/ui/StrokePad.svelte"
+ },
+ {
+  "text": "Draw stroke {n} of {total}",
+  "kind": "text",
+  "where": "src/lib/ui/StrokePad.svelte"
+ },
+ {
+  "text": "Stroke {n} of {total}",
+  "kind": "text",
+  "where": "src/lib/ui/StrokePad.svelte"
+ },
+ {
+  "text": "{n} exercises written. Look them over, then add them.",
+  "kind": "plural:{n} exercise written. Look it over, then add it.",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "None of these cards fits one of the exercises. Ask again for the next ones.",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Before adding exercises",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "{n} exercises added. A backup was made first.",
+  "kind": "plural:{n} exercise added. A backup was made first.",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "and {n} more",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "The subject sets how lessons present this deck. Any card can still use any exercise, and nothing about when cards come back changes.",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "This looks like {subject}. Is that right?",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "In this deck",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Show the gender of nouns",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "A colour and its name beside der, die, das; el, la; le, la; il, la",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Colour pinyin by tone",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Readings fade as you learn each word (Deck options › Readings)",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Hear new words first",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "A new word is read aloud before you see it (needs reading aloud on)",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Level",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "For stories, conversations and the reader",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Not set",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Worked example first",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "A new kind of problem is shown solved, one step at a time",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Names of the notes",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Found in your cards",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "{n} cards can be asked in this subject’s own way as they are.",
+  "kind": "plural:{n} card can be asked in this subject’s own way as it is.",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Add these exercises",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Written by Thoth",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Thoth reads twelve plain cards at a time and writes the steps, dates, tables or key points for those that fit. You look them over first.",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Thoth is writing…",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Write more",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Write exercises",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "With an AI connection (Settings), Thoth can write exercises from your plain cards.",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "To give one card an exercise, open it in Cards and choose under Exercise.",
+  "kind": "text",
+  "where": "src/lib/ui/SubjectPage.svelte"
+ },
+ {
+  "text": "Ordering in a café",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "A problem with the hotel room",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Asking the way",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Buying at the market",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "At the doctor’s",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Meeting someone new",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Making an appointment by phone",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "A job interview",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Conversations need an AI connection. Set one up in Settings, then open Study with Thoth once to read what is sent.",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Choose a scene. Thoth speaks the language you are learning, with words you know; write or say your part.",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Simple words",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Or your own scene…",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Your own scene",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Make it a card",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Your line…",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Your line",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Say",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Read Thoth’s lines aloud",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "What you write, and some of the words you have studied, are sent to your AI service.",
+  "kind": "text",
+  "where": "src/lib/ui/Talk.svelte"
+ },
+ {
+  "text": "Show the points",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Count it",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "That is {country}.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "{n} km away.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "It said “{word}”.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Look at the sharp or flat.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "{n} strokes needed another try.",
+  "kind": "plural:{n} stroke needed another try.",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Your answer, with its unit",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Next step",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Show the first step",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "(counts as help)",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Tap them in order, first to last.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "What goes with “{x}”?",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Number in front of {x}",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Balance it: put a number in front of each. Empty means 1.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Tap the place on the picture, or move the mark with the arrow keys",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Tap it on the picture.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Year on the timeline",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Tap it on the map. Make the map larger with + for small countries.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Write the missing line",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Your code",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "What does it print?",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "It should print",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Running…",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Run the code",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "It printed",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "(nothing)",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "It prints",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Intervals",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Notes",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Sharp or flat",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Flat",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Sharp",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Natural",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "It is {note}.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Compare {a} and {b}: {what}.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "{n} points to make.",
+  "kind": "plural:{n} point to make.",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Thoth’s ticks. Tap one to change it.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Tick the points you made",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Missing word {n}",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Worked solution",
+  "kind": "text",
+  "where": "src/lib/ui/TaskCard.svelte"
+ },
+ {
+  "text": "Thoth suggests this question, so its numbers can change: {front}",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Filled in by Thoth. Look it over before you save.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Thoth found nothing on this card that fits this exercise.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Exercise",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Ordinary card: question and answer",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Value",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "a number, or a formula such as 0.5*a*t^2",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "m/s^2, kg, °C…",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Allowed either side, %",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Numbers that change",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "one per line: a = 2..6. Write {a} in the question.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "one step per line; {a} and {= a*t} show this time’s numbers",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Steps in the right order",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "one per line",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Groups",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "one per line: Mammals: whale, bat, dog",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Pairs",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "one per line: cause | effect",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Balanced equation",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "−44 for 44 BC",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Years out that still count as nearly right",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Events shown beside it",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "optional, one per line: 1905 | name",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Country",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Or a place",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "latitude, longitude: -33.9, 18.4",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Columns",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "singular | plural",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "one per line: yo | hablo",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Characters to write",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Ask for",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "What it prints",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "The whole code, checked by running it",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Model answer",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Number of the missing line",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Music in ABC notation",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "The note",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "The interval",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Key points",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Points needed",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "empty: three of four",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "The exact words",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "First",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Second",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "What is compared",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "one per line: outcome | for the first | for the second",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Picture",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "add it under Question pictures first",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Size of the place",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Fill it in with Thoth",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Something is still missing, so the card stays an ordinary one for now.",
+  "kind": "text",
+  "where": "src/lib/ui/TaskEditor.svelte"
+ },
+ {
+  "text": "Thoth found nothing to add.",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Before adding cards from Words and grammar",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Grammar",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "{n} cards have an example now.",
+  "kind": "plural:{n} card has an example now.",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "{n} cards added.",
+  "kind": "plural:{n} card added.",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "False friends",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "{word} looks like {like}, but means {means}.",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Add the examples",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Add these cards",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Everyday speech",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "of the words in everyday speech are ones you have studied, roughly",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "{a}% studied, {b}% with the whole deck",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "{known} of the {total} commonest words studied; the whole deck holds {deck}. Counted from film and television subtitles.",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Common words not in this deck yet",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Make cards of the next ones with Thoth",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Reading the word list…",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "There is no word list for this language. Set the deck’s language in Deck options › Look if it is wrong.",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Word family",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "A word, such as trabajo",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Grammar points",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "A topic, or leave it to Thoth",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Example sentences",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "{n} cards have no example. Thoth writes sentences from words you know, with only the card’s word new.",
+  "kind": "plural:{n} card has no example. Thoth writes sentences from words you know, with only the card’s word new.",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Write the next twelve",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "With an AI connection (Settings), Thoth can add the next common words, word families with false friends, grammar points and example sentences.",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Set the deck’s level ({levels}) under Deck options › Subject to fit these to you.",
+  "kind": "text",
+  "where": "src/lib/ui/Words.svelte"
+ },
+ {
+  "text": "Map of the world",
+  "kind": "text",
+  "where": "src/lib/ui/WorldMap.svelte"
+ },
+ {
+  "text": "A country",
+  "kind": "text",
+  "where": "src/lib/ui/WorldMap.svelte"
+ },
+ {
+  "text": "Larger",
+  "kind": "text",
+  "where": "src/lib/ui/WorldMap.svelte"
+ },
+ {
+  "text": "Smaller",
+  "kind": "text",
+  "where": "src/lib/ui/WorldMap.svelte"
  }
 ]

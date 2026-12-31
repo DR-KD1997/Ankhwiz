@@ -5,6 +5,7 @@
 
 import { getContext, setContext } from 'svelte';
 import type { Deck, Note } from './core/types';
+import { dictionaries, hasEntry } from './dictionary';
 import { data } from './store.svelte';
 
 export interface LookupContext {
@@ -22,6 +23,32 @@ export const lookupContext = () => getContext<LookupContext | undefined>(KEY);
 
 export function lookupSettings() {
   return data.settings.lookup ?? { on: true, thoth: 'tap' as const, asked: 'help' as const };
+}
+
+/** The dictionaries that are switched on. */
+export async function dictsOn(): Promise<string[]> {
+  const off = new Set((lookupSettings().dicts ?? []).filter((d) => !d.on).map((d) => d.id));
+  return (await dictionaries()).filter((d) => !off.has(d.id)).map((d) => d.id);
+}
+
+/**
+ * The longest phrase of up to four words around word `i` that a dictionary
+ * knows, so tapping either word of "look up", or any part of 日本語, opens it.
+ */
+export async function phraseAt(tokens: Token[], i: number, lang: string): Promise<string> {
+  const at = tokens.map((x, k) => (x.word ? k : -1)).filter((k) => k >= 0);
+  const me = at.indexOf(i);
+  const only = await dictsOn().catch(() => [] as string[]);
+  if (!only.length || me < 0) return tokens[i].text;
+  for (let size = 4; size >= 2; size--)
+    for (let a = Math.max(0, me - size + 1); a <= me && a + size <= at.length; a++) {
+      const part = tokens.slice(at[a], at[a + size - 1] + 1);
+      // A phrase does not cross the end of a clause.
+      if (part.some((x) => !x.word && /[.,;:!?。、！？]/.test(x.text))) continue;
+      const p = part.map((x) => x.text).join('');
+      if (await hasEntry(p, lang, only).catch(() => false)) return p;
+    }
+  return tokens[i].text;
 }
 
 /** Lower case, without readings, punctuation or extra spaces: for matching words. */

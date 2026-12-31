@@ -6,12 +6,15 @@
   import { data, openPanel, snap, startPractice, ui } from '../store.svelte';
   import Icon from './Icon.svelte';
   import { aiReady } from '../ai.svelte';
+  import { guessSubject } from '../tasks/suggest';
 
   const deck = $derived(data.decks[ui.deckId!]);
   const progress = $derived(data.progress[ui.deckId!] ?? {});
   const view = $derived(deckView(snap(deck), snap(progress)));
   let unitId = $state(data.decks[ui.deckId!]?.units[0]?.id ?? '');
   let message = $state('');
+  /** A deck about a language: chosen as one, or its two sides are in two languages. */
+  const languages = $derived(deck.options.subject ? deck.options.subject === 'languages' : guessSubject(deck) === 'languages');
   const unit = $derived(unitId || deck.units[0]?.id || '');
 
   function go(mode: 'tricky' | 'unit' | 'cram') {
@@ -77,6 +80,14 @@
     </span>
     <Icon name="layers" size={18} />
   </button>
+
+  {#if languages}<button class="choice card" onclick={() => openPanel('language')}>
+    <span class="grow">
+      <strong>{t('Language tools')}</strong>
+      <small>{t('Read your own texts, listen hands-free, speak, talk with Thoth, drill your mistakes')}</small>
+    </span>
+    <Icon name="chat" size={18} />
+  </button>{/if}
 
   {#if message}<p class="hint" role="status">{message}</p>{/if}
 </section>

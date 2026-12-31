@@ -16,3 +16,4 @@ android/debug.keystore
 # Signing key passwords and encoded copies.
 *PASSWORD*.txt
 *.base64.txt
+tests/browser/shots/

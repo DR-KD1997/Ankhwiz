@@ -27,6 +27,14 @@ pub struct Provider {
     pub fast_model: String,
     /// Model for larger jobs: writing cards and passages. Falls back to the fast one.
     pub strong_model: String,
+    /// Send the reply as it is written, so its first words can be shown at once.
+    pub stream: bool,
+    /// Quick jobs go without a long think first.
+    pub quick_think: bool,
+    /// Ask a service that has several providers for the one that answers soonest.
+    pub fastest: bool,
+    /// Leave out everything a model may refuse (tried again this way after a refusal).
+    pub plain: bool,
 }
 
 #[derive(Serialize, Clone, Debug)]
@@ -333,7 +341,8 @@ counting from 0. {JSON_ONLY} Shape: {shape}\n\n{}",
 
 /// A short story for a reading round, written mostly in words the learner has
 /// studied, with a few new ones, and questions on it.
-pub fn story_request(deck: &Deck, known: &[String], count: usize) -> AiRequest {
+/// A story from the learner's words. `about` is a theme or period, `level` the deck's CEFR level; either may be empty.
+pub fn story_request(deck: &Deck, known: &[String], count: usize, about: &str, level: &str) -> AiRequest {
     let count = count.clamp(1, 6);
     let shape = "{\"title\":\"…\",\"passage\":\"…\",\"questions\":[{\"question\":\"…\",\"options\":[\"…\",\"…\",\"…\"],\"answer\":0}],\"newWords\":[\"…\"]}";
     let mut words: Vec<&str> = known.iter().map(String::as_str).collect();
@@ -345,7 +354,13 @@ everyday. Then write {count} questions about the story in English, each with exa
 correct one counting from 0. {JSON_ONLY} Shape: {shape}\n\n{}",
         deck_context(deck, 1500)
     );
-    let ask = format!("KNOWN:\n{}", clip(&words.join(", "), 6000));
+    let mut ask = format!("KNOWN:\n{}", clip(&words.join(", "), 6000));
+    if !about.trim().is_empty() {
+        ask.push_str(&format!("\n\nTHEME OR PERIOD (keep its facts true): {}", clip(about, 200)));
+    }
+    if !level.trim().is_empty() {
+        ask.push_str(&format!("\n\nLEVEL: CEFR {}", clip(level, 4)));
+    }
     request("story", vec![sys(&instructions), user(ask)], true, true, 0.8)
 }
 
@@ -584,8 +599,25 @@ pub fn http_request(provider: &Provider, req: &AiRequest) -> Result<HttpRequest,
         return Err("Choose a model for the AI connection in Settings.".into());
     }
     let mut body = json!({ "model": model, "messages": req.messages, "temperature": req.temperature });
-    if req.json {
+    if req.json && !provider.plain {
         body["response_format"] = json!({ "type": "json_object" });
+    }
+    if provider.stream {
+        body["stream"] = json!(true);
+    }
+    let router = provider.base_url.contains("openrouter.ai");
+    if provider.plain {
+        // Some models take only their own temperature.
+        body.as_object_mut().unwrap().remove("temperature");
+    } else if provider.quick_think && !req.strong {
+        if router {
+            body["reasoning"] = json!({ "effort": "minimal" });
+        } else {
+            body["reasoning_effort"] = json!("low");
+        }
+    }
+    if router && provider.fastest {
+        body["provider"] = json!({ "sort": "latency" });
     }
     Ok(HttpRequest { url: join(&provider.base_url, "chat/completions"), method: "POST", headers: headers(provider), body: body.to_string() })
 }
@@ -636,6 +668,59 @@ pub fn models_reply(status: u16, body: &str) -> Result<Vec<String>, String> {
     names.sort();
     names.dedup();
     Ok(names)
+}
+
+/// A model a service offers, with its price where the service gives one.
+#[derive(Serialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelInfo {
+    pub id: String,
+    pub name: String,
+    /// Dollars per million tokens sent and received.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub price_in: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub price_out: Option<f64>,
+    /// It can listen to a recording.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub hears: bool,
+}
+
+/// A provider's models with names and prices, sorted by id.
+pub fn model_list(status: u16, body: &str) -> Result<Vec<ModelInfo>, String> {
+    if !(200..300).contains(&status) {
+        return Err(api_error(status, body));
+    }
+    let v: Value = serde_json::from_str(body).map_err(|_| "The AI service sent a list this app could not read.".to_string())?;
+    let list = v.get("data").or_else(|| v.get("models")).and_then(Value::as_array).cloned().unwrap_or_default();
+    let price = |m: &Value, key: &str| -> Option<f64> {
+        let p = &m["pricing"][key];
+        let x = p.as_f64().or_else(|| p.as_str()?.parse().ok())?;
+        // OpenRouter marks a price that varies with -1.
+        (x >= 0.0).then_some((x * 1e6 * 1e4).round() / 1e4)
+    };
+    let mut out: Vec<ModelInfo> = list
+        .iter()
+        .filter_map(|m| {
+            let id = m.get("id").or_else(|| m.get("name")).and_then(Value::as_str).or_else(|| m.as_str())?.trim_start_matches("models/").to_string();
+            let modes = |key: &str| m["architecture"][key].as_array().cloned().unwrap_or_default();
+            let writes = modes("output_modalities");
+            // Models that only make pictures or sound cannot explain a card.
+            if !writes.is_empty() && !writes.iter().any(|x| x == "text") {
+                return None;
+            }
+            Some(ModelInfo {
+                name: m.get("name").and_then(Value::as_str).unwrap_or(&id).trim_start_matches("models/").to_string(),
+                price_in: price(m, "prompt"),
+                price_out: price(m, "completion"),
+                hears: modes("input_modalities").iter().any(|x| x == "audio"),
+                id,
+            })
+        })
+        .collect();
+    out.sort_by(|a, b| a.id.cmp(&b.id));
+    out.dedup_by(|a, b| a.id == b.id);
+    Ok(out)
 }
 
 /// The model's text from a chat-completions reply.
@@ -955,7 +1040,7 @@ pub fn parse_edits(deck: &Deck, scope: &str, text: &str) -> Result<ProposedChang
                 }
                 changes.push(Proposed {
                     describe: format!("Change “{}” · {}", clip(&crate::cards::cloze_full(&note.front), 40), parts.join(" · ")),
-                    edit: Edit::Update { note_id: id, front, back, extra, alts, wrong: None, labels: None, qmedia: None, amedia: None, cloze: None, front_more: None, extra_more: None, self_check: None, no_build: None, voices: None, occlusion: None },
+                    edit: Edit::Update { note_id: id, front, back, extra, alts, wrong: None, labels: None, qmedia: None, amedia: None, cloze: None, front_more: None, extra_more: None, self_check: None, no_build: None, voices: None, occlusion: None, task: None, keep_was: None },
                 });
             }
             "add" => {
@@ -1282,7 +1367,7 @@ mod tests {
     use crate::sample::sample_deck;
 
     fn provider() -> Provider {
-        Provider { base_url: "https://example.test/v1/".into(), key: "sk-test".into(), fast_model: "small".into(), strong_model: "large".into() }
+        Provider { base_url: "https://example.test/v1/".into(), key: "sk-test".into(), fast_model: "small".into(), strong_model: "large".into(), ..Default::default() }
     }
 
     #[test]
@@ -1434,7 +1519,7 @@ mod tests {
         assert_eq!(cards[0].quote, "The membrane is a bilayer.");
         let req = source_cards_request(&deck, "Structure", "qa", 10, "[s1 p. 2] The membrane is a bilayer.", &CardStyle { short: true, ..Default::default() });
         assert!(req.messages[0].content.contains("under five words"));
-        let story = story_request(&deck, &["ekmek".into(), "su".into()], 3);
+        let story = story_request(&deck, &["ekmek".into(), "su".into()], 3, "a bakery", "A2");
         assert!(story.messages[1].content.contains("ekmek, su"));
     }
 

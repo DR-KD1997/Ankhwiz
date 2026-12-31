@@ -69,6 +69,14 @@ pub struct Note {
     /// built from). Kept as the app wrote it; the core only carries it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<serde_json::Value>,
+    /// How this card is asked when it is more than a question and an answer:
+    /// a value with units, steps in order, a timeline (see src/lib/tasks). The
+    /// interface marks it; the core only carries it and says when it is due.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub task: Option<serde_json::Value>,
+    /// Earlier wordings, newest first, kept when a doubted card is corrected.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub was: Vec<serde_json::Value>,
 }
 
 /// A picture with hidden parts (Anki: Image Occlusion).
@@ -279,6 +287,12 @@ pub struct DeckOptions {
     pub look: Look,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fsrs: Option<FsrsFit>,
+    /// The deck's subject profile ("languages", "maths"…); empty when not chosen.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub subject: String,
+    /// Settings of the subject profile, kept as the interface wrote them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub study: Option<serde_json::Value>,
 }
 
 impl Default for DeckOptions {
@@ -294,6 +308,8 @@ impl Default for DeckOptions {
             stage_days: [2, 2, 2],
             look: Look::default(),
             fsrs: None,
+            subject: String::new(),
+            study: None,
         }
     }
 }
@@ -579,6 +595,11 @@ pub struct RawNote {
     pub occlusion: Option<Occlusion>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<serde_json::Value>,
+    /// How this card is asked when it is more than a question and an answer:
+    /// a value with units, steps in order, a timeline (see src/lib/tasks). The
+    /// interface marks it; the core only carries it and says when it is due.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub task: Option<serde_json::Value>,
 }
 
 /// One Anki card's scheduling, as stored in its collection.

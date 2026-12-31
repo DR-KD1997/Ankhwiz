@@ -8,6 +8,8 @@
     mode: '' | 'fade' | 'always' | 'tap' | 'never';
     level: (word: string) => number;
     revealed: boolean;
+    /** Colour pinyin by its tones. */
+    tones?: boolean;
     peek: (word: string) => void;
   }
   const KEY = Symbol('furigana');
@@ -21,6 +23,7 @@
   import { t } from '../i18n';
   import { pieces } from '../furigana';
   import { hasMath, renderMath, splitMath } from '../maths';
+  import { syllables, withMarks } from '../lang/pinyin';
   import Furi from './Furi.svelte';
 
   let { text }: { text: string } = $props();
@@ -45,9 +48,13 @@
   }
 </script>
 
-{#if maths}{#each maths as m, i (i)}{#if 'tex' in m}<span class="math" class:display={m.display} role="math" aria-label={m.tex}>{@html renderMath(m.tex, m.display)}</span>{:else}<Furi text={m.text} />{/if}{/each}{:else if !parts}{text}{:else}{#each parts as p, i (i)}{#if !p.reading}{p.base}{:else}{@const h = how(p.base)}{#if h === 'none'}{p.base}{:else if h === 'hidden'}<button type="button" class="furi-hidden" lang="ja" aria-label={t('{word}: tap to see the reading', { word: p.base })} onclick={(e) => (e.stopPropagation(), peek(p.base))}><ruby>{p.base}<rt aria-hidden="true">{p.reading}</rt></ruby></button>{:else}<ruby class:light={h === 'light'} lang="ja">{p.base}<rt>{p.reading}</rt></ruby>{/if}{/if}{/each}{/if}
+{#snippet toned(s: string)}{@const cut = ctx?.tones ? syllables(s) : null}{#if cut}{#each cut as x, i (i)}{#if x.tone}<span class="tone" style={x.tone < 5 ? `color: var(--tone-${x.tone})` : ''}>{x.t}</span>{:else}{x.t}{/if}{/each}{:else}{s}{/if}{/snippet}
+{#if maths}{#each maths as m, i (i)}{#if 'tex' in m}<span class="math" class:display={m.display} role="math" aria-label={m.tex}>{@html renderMath(m.tex, m.display)}</span>{:else}<Furi text={m.text} />{/if}{/each}{:else if !parts}{@render toned(text)}{:else}{#each parts as p, i (i)}{#if !p.reading}{@render toned(p.base)}{:else}{@const h = how(p.base)}{#if h === 'none'}{p.base}{:else if h === 'hidden'}<button type="button" class="furi-hidden" lang="ja" aria-label={t('{word}: tap to see the reading', { word: p.base })} onclick={(e) => (e.stopPropagation(), peek(p.base))}><ruby>{p.base}<rt aria-hidden="true">{withMarks(p.reading)}</rt></ruby></button>{:else}<ruby class:light={h === 'light'} lang={ctx?.tones ? 'zh' : 'ja'}>{p.base}<rt>{@render toned(withMarks(p.reading))}</rt></ruby>{/if}{/if}{/each}{/if}
 
 <style>
+  .tone {
+    font-weight: 600;
+  }
   .math :global(.katex) {
     font-size: 1.05em;
   }

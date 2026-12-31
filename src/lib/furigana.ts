@@ -1,7 +1,8 @@
 // Furigana: kana readings over kanji, in Anki's form 日本[にほん]. The same
 // rules as the core's furigana.rs: a reading belongs to the run of characters
 // before it, back to the previous space (which only marks where the run starts
-// and is not shown). Only brackets holding kana count as readings.
+// and is not shown). Only brackets holding kana, or pinyin after Chinese
+// characters, count as readings; pinyin is shown but never read aloud.
 
 export interface Piece {
   base: string;
@@ -9,6 +10,8 @@ export interface Piece {
 }
 
 const KANA = /^[ぁ-ゟ゠-ヿㇰ-ㇿ]+$/;
+/** Pinyin with tone marks or numbers, as a reading over Chinese characters. */
+const PINYIN = /^(?=.*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ1-5])[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ1-5 '’:·]+$/i;
 const KANJI = /[一-鿿㐀-䶿豈-﫿々〆ヶ]/;
 export const isKanaText = (s: string) => KANA.test(s);
 export const hasKanji = (s: string) => KANJI.test(s);
@@ -27,7 +30,7 @@ export function pieces(s: string): Piece[] {
       if (end > i) {
         const reading = s.slice(i + 1, end);
         const run = plain.slice(runStart);
-        if (reading && KANA.test(reading) && run.trim()) {
+        if (reading && run.trim() && (KANA.test(reading) || (KANJI.test(run) && PINYIN.test(reading)))) {
           plain = plain.slice(0, runStart);
           if (plain.endsWith(' ') && !run.startsWith(' ')) plain = plain.slice(0, -1);
           if (plain) out.push({ base: plain });
@@ -47,11 +50,11 @@ export function pieces(s: string): Piece[] {
   return out;
 }
 
-export const hasReadings = (s: string | null | undefined) => !!s && s.includes('[') && pieces(s).some((p) => p.reading);
+export const hasReadings = (s: string | null | undefined) => !!s && s.includes('[') && pieces(s).some((p) => p.reading && KANA.test(p.reading));
 /** The text without its readings: 日本[にほん]語 → 日本語. */
 export const plainOf = (s: string) => (s.includes('[') ? pieces(s).map((p) => p.base).join('') : s);
 /** The text as read: 日本[にほん]語 → にほん語. */
-export const kanaOf = (s: string) => (s.includes('[') ? pieces(s).map((p) => p.reading ?? p.base).join('') : s);
+export const kanaOf = (s: string) => (s.includes('[') ? pieces(s).map((p) => (p.reading && KANA.test(p.reading) ? p.reading : p.base)).join('') : s);
 export const toHiragana = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 /** Words with readings in a text. */
 export const readingWords = (s: string) => pieces(s).filter((p) => p.reading).map((p) => p.base);

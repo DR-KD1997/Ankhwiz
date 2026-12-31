@@ -20,6 +20,7 @@
   } from '../store.svelte';
   import { summarisePath, type DeckSummary } from './deckView';
   import Icon from './Icon.svelte';
+  import { savedFor } from '../saved';
   import Thoth from './Thoth.svelte';
   import { dismissOffer, job, offerFor } from '../prepare.svelte';
   import { plural, shownName, t } from '../i18n';
@@ -38,6 +39,7 @@
     draft = {};
   }
 
+  const saved = $derived(savedFor(deck.id));
   const time = $derived(now());
   // While a lesson is open beside the path, the path keeps what it showed when
   // the lesson began: working it out again after every answer would slow a
@@ -208,6 +210,11 @@
       <button class="quiet" class:here={ui.panel === 'sources'} onclick={() => openPanel('sources')}><Icon name="layers" size={18} /> {t('From sources')}</button>
       <button class="quiet" class:here={ui.panel === 'types'} onclick={() => openPanel('types')}><Icon name="edit" size={18} /> {t('Card types')}</button>
     </div>
+    {#if saved.length}<button class="review card" class:here={ui.panel === 'saved'} onclick={() => openPanel('saved')}>
+      <span class="medal"><Icon name="bookmark" size={18} /></span>
+      <span class="grow"><strong>{t('Saved for later')}</strong><small>{plural('{n} card to look at', '{n} cards to look at', saved.length)}</small></span>
+      <Icon name="play" size={18} />
+    </button>{/if}
     {#if sum.goalMet && sum.nextId}
       <p class="goal">{plural('Today\'s goal of {n} new lesson is done. You can keep going.', 'Today\'s goal of {n} new lessons is done. You can keep going.', sum.goal)}</p>
     {/if}

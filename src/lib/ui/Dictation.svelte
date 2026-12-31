@@ -10,6 +10,8 @@
   import { data, openPanel, ui } from '../store.svelte';
   import { langName } from '../languages';
   import Icon from './Icon.svelte';
+  import { shuffled } from '../tasks/shuffle';
+  import { words as wordsOf } from '../practice';
   import { lookupSettings, openLookup } from '../lookup.svelte';
 
   const deck = $derived(data.decks[ui.deckId!]);
@@ -80,6 +82,18 @@
     void speak(item.text, item.lang, rate);
   }
 
+  /** Fill the gap: the sentence shows with one word missing, which is what must be heard. */
+  let gapMode = $state(false);
+  let rate = $state(1);
+  const gap = $derived.by(() => {
+    if (!gapMode || !item) return null;
+    const ws = [...item.text.matchAll(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)];
+    if (ws.length < 3) return null;
+    const pool = ws.filter((m) => m[0].length > 2);
+    const m = shuffled(pool.length ? pool : ws)[0];
+    return { before: item.text.slice(0, m.index), word: m[0], after: item.text.slice(m.index! + m[0].length) };
+  });
+
   function next(first = false) {
     if (!first) index++;
     typed = '';
@@ -87,13 +101,13 @@
     hints = false;
     if (index < items.length) {
       queueMicrotask(() => box?.focus());
-      void play();
+      void play(rate);
     }
   }
 
   function check() {
     if (!item || result) return;
-    result = compareWords(item.text, typed);
+    result = compareWords(gap ? gap.word : item.text, typed);
     scores = [...scores, result.score];
   }
 
@@ -144,6 +158,10 @@
     {/if}
     {#if !listen.voiced}<p class="hint warn">{t('This deck reads neither field aloud (Deck options › Read aloud), so only cards with their own sound can be used.')}</p>
     {:else if voiceOk === false}<p class="hint warn">{t('There is no voice for {heard} on this device, so only cards with their own sound can be used. {x}', { heard: langName(heard), x: voiceHelp() })}</p>{/if}
+    <div class="seg" role="group" aria-label={t('What to write')}>
+      <button aria-pressed={!gapMode} onclick={() => (gapMode = false)}>{t('The whole sentence')}</button>
+      <button aria-pressed={gapMode} onclick={() => (gapMode = true)}>{t('Only the missing word')}</button>
+    </div>
     <button class="primary" onclick={start}>{t('Start')}</button>
   {:else if done}
     <div class="end card">
@@ -157,10 +175,11 @@
   {:else if item}
     <p class="label">{t('Card {x} of {itemsCount}', { x: index + 1, itemsCount: items.length })}</p>
     <div class="listen">
-      <button class="big" aria-label={t('Play')} onclick={() => play()}><Icon name="sound" size={36} /></button>
-      <button class="slow" aria-label={t('Play slowly')} onclick={() => play(0.7)}>0.7×</button>
+      <button class="big" aria-label={t('Play')} onclick={() => play(rate)}><Icon name="sound" size={36} /></button>
+      <div class="seg" role="group" aria-label={t('Speed')}>{#each [0.6, 0.8, 1, 1.2] as r (r)}<button aria-pressed={rate === r} onclick={() => ((rate = r), void play(r))}>{r}×</button>{/each}</div>
     </div>
-    {#if hints && !result}<p class="hints" aria-label={t('First letters')}>{firstLetters(item.text)}</p>{/if}
+    {#if gap}<p class="gapline" dir="auto" lang={item.lang}>{gap.before}<span class="hole">{result ? gap.word : '____'}</span>{gap.after}</p>{/if}
+    {#if hints && !result}<p class="hints" aria-label={t('First letters')}>{firstLetters(gap ? gap.word : item.text)}</p>{/if}
     <label class="field">
       <span>{t('What you hear')}</span>
       <textarea class="input" rows="2" bind:this={box} bind:value={typed} onkeydown={onKey} disabled={!!result} lang={item.lang} autocapitalize="off" spellcheck="false"></textarea>
@@ -175,6 +194,7 @@
         <p class="words">
           {#each result.words as w, i (i)}<span class="w {w.state}" title={w.state === 'ok' ? t('Right') : w.state === 'close' ? t('Nearly: you wrote {typed}', { typed: w.typed }) : w.state === 'off' ? t('You wrote {typed}', { typed: w.typed }) : t('Missing')}>{#if lookupSettings().on}<button type="button" class="look" aria-label={t('Look up {word}', { word: w.word })} onclick={() => openLookup({ text: w.word.replace(/^[\p{P}]+|[\p{P}]+$/gu, ''), sentence: item.text, lang, deckId: deck.id, asked: false })}>{w.word}</button>{:else}{w.word}{/if}</span>{' '}{/each}
         </p>
+        <p class="small replay">{t('Hear one word:')} {#each [...new Set(wordsOf(item.text))].slice(0, 14) as w (w)}<button class="quiet" onclick={() => speak(w, lang, Math.min(rate, 0.8))}>{w}</button>{' '}{/each}</p>
         {#if result.score < 0.999 && typed.trim()}<p class="small">{t('You wrote: {x}', { x: typed.trim() })}</p>{/if}
         {#if result.extra.length}<p class="small">{t('Not in the sentence: {x}', { x: result.extra.join(', ') })}</p>{/if}
         <p class="small">{item.meaning}</p>
@@ -191,6 +211,25 @@
 </section>
 
 <style>
+  .gapline {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  .hole {
+    font-weight: 700;
+    color: var(--ochre);
+  }
+  .replay {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .replay button {
+    min-height: 36px;
+    padding: 0 10px;
+  }
   .look {
     padding: 0;
     border: 0;

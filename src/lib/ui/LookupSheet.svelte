@@ -4,10 +4,13 @@
   // this sentence (only when asked, as it uses the AI connection). From here
   // a new word can become a card, with the sentence it came from.
   import { onMount } from 'svelte';
-  import { aiReady, ask } from '../ai.svelte';
+  import { aiReady, ask, askThoth as askOwn } from '../ai.svelte';
   import { languageInEnglish, t } from '../i18n';
-  import { dictionaries, lookUpWord, type Found } from '../dictionary';
-  import { deckMatches, lookupSettings } from '../lookup.svelte';
+  import { dictionaries, howSaid, lookUpWord, type Found } from '../dictionary';
+  import { contour } from '../lang/pitch';
+  import { genderOf } from '../lang/gender';
+  import GenderMark from './GenderMark.svelte';
+  import { deckMatches, dictsOn, lookupSettings } from '../lookup.svelte';
   import { addMined } from '../mining';
   import { speak } from '../speech';
   import { data } from '../store.svelte';
@@ -48,10 +51,11 @@
 
   async function load() {
     try {
-      const list = await dictionaries();
-      dictCount = list.length;
-      const only = list.filter((d) => settings.dicts?.find((x) => x.id === d.id)?.on !== false).map((d) => d.id);
+      dictCount = (await dictionaries()).length;
+      const only = await dictsOn();
       found = await lookUpWord(text, lang, only);
+      const best = found[0];
+      said = await howSaid(best?.word ?? text, best?.reading ?? '', only);
     } catch {
       found = [];
     }
@@ -59,6 +63,20 @@
     if (!gate && settings.thoth === 'auto' && aiReady() && (meanings === 0 || meanings > 1)) void askThoth();
   }
   let dictCount = $state(0);
+  /** How the word is said: pitch accent and IPA from a dictionary, or IPA from Thoth when asked. */
+  let said = $state<{ pitch: { reading: string; accent: number }[]; ipa: string[] }>({ pitch: [], ipa: [] });
+  let ipaBusy = $state(false);
+  async function askIpa() {
+    ipaBusy = true;
+    try {
+      const r = (await askOwn([{ role: 'system', content: 'Give the pronunciation of the word in IPA between slashes, in the standard accent of its language, and nothing else.' }, { role: 'user', content: `${text} (language: ${lang || 'unknown'}; in: ${sentence})` }], { own: false, temperature: 0 })).trim();
+      said = { ...said, ipa: [r.split('\n')[0].slice(0, 80)] };
+    } catch (e) {
+      thothError = e instanceof Error ? e.message : t('Thoth could not answer.');
+    } finally {
+      ipaBusy = false;
+    }
+  }
   onMount(() => void load());
 
   async function askThoth() {
@@ -66,7 +84,7 @@
     thinking = true;
     thothError = '';
     try {
-      thoth = (await ask<string>('lookup', deck, { word: text, sentence, lang: meaningLang })).trim();
+      thoth = (await ask<string>('lookup', deck, { word: text, sentence, lang: meaningLang }, (s) => (thoth = s))).trim();
     } catch (e) {
       thothError = e instanceof Error ? e.message : t('Thoth could not answer.');
     } finally {
@@ -117,6 +135,14 @@
       {#if lang}<button class="icon-btn" aria-label={t('Hear it')} onclick={() => speak(text, lang)}><Icon name="sound" /></button>{/if}
       <button class="icon-btn" aria-label={t('Close look-up')} onclick={onClose}><Icon name="close" /></button>
     </div>
+    {#if said.pitch.length || said.ipa.length || genderOf(found?.[0]?.word ?? text, lang) || (aiReady() && lang && !/^(ja|zh)/.test(lang))}
+      <div class="how">
+        <GenderMark text={found?.[0]?.word ?? text} {lang} />
+        {#each said.pitch.slice(0, 2) as p (p.accent)}<span class="pitch" lang="ja" role="img" aria-label={t('Pitch accent {n}', { n: p.accent })}>{#each contour(p.reading, p.accent) as b, i (i)}<span class:high={b.high} class:falls={b.falls}>{b.beat}</span>{/each}<small>[{p.accent}]</small></span>{/each}
+        {#each said.ipa as x (x)}<span class="ipa">{x.startsWith('/') || x.startsWith('[') ? x : `/${x}/`}</span>{/each}
+        {#if !said.ipa.length && aiReady() && lang && !/^(ja|zh)/.test(lang)}<button class="quiet ipa-ask" disabled={ipaBusy} onclick={askIpa}>{ipaBusy ? '…' : t('Pronunciation (IPA)')}</button>{/if}
+      </div>
+    {/if}
     {#if asked}<span class="helped">{t('Counted as help on this card')}</span>{/if}
 
     {#if mine.length}
@@ -177,6 +203,29 @@
 </div>
 
 <style>
+  .how {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .pitch {
+    font-size: 20px;
+  }
+  .pitch .high {
+    border-top: 2px solid var(--ochre);
+  }
+  .pitch .falls {
+    border-right: 2px solid var(--ochre);
+  }
+  .ipa {
+    font-size: 18px;
+  }
+  .ipa-ask {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
   .veil {
     position: fixed;
     inset: 0;

@@ -34,7 +34,8 @@ fn item(id: &str) -> QueueItem {
 pub struct Exercise {
     /// meet, choice, build (the answer put together from word tiles), typed,
     /// free (a long answer, marked by AI or by the learner) or self (the
-    /// learner sees the answer and says how close they were).
+    /// learner sees the answer and says how close they were), or task (asked
+    /// the way the note's `task` says).
     pub kind: &'static str,
     pub card_id: String,
     pub note_id: String,
@@ -519,6 +520,12 @@ pub fn make_exercise(deck: &Deck, progress: &Progress, card_id: &str, just_met: 
         mark: f.mark,
     };
     let Some(card) = card else { return Some(ex) };
+    if note.task.is_some() && !ex.kana && !ex.reverse {
+        // Asked in the task's own way, with less help from stage 3 on.
+        ex.kind = "task";
+        ex.live = Some(card.stage <= 2);
+        return Some(ex);
+    }
     if f.self_check {
         ex.kind = "self";
         return Some(ex);

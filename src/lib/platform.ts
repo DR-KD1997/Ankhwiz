@@ -6,6 +6,7 @@
 //   browser          plain web features, for the single-file and dev builds
 
 import type { HttpRequest } from './core/types';
+import { lineSplitter } from './sse';
 import { t } from './i18n';
 
 export interface HttpReply {
@@ -25,6 +26,10 @@ interface AndroidBridge {
   setReminder?(on: boolean, hour: number, minute: number, days: string, text: string): void;
   markStudied?(day: number): void;
   askNotifications?(): string;
+  keepAlive?(text: string): void;
+  canListen?(): boolean;
+  listen?(id: string, lang: string): void;
+  stopListening?(): void;
 }
 
 type Invoke = <T>(cmd: string, args?: Record<string, unknown>) => Promise<T>;
@@ -34,6 +39,8 @@ declare global {
     AnkhwizAndroid?: AndroidBridge;
     __TAURI_INTERNALS__?: { invoke: Invoke };
     __ankhwizHttp?: (id: string, status: number, body: string) => void;
+    __ankhwizHttpPart?: (id: string, line: string) => void;
+    __ankhwizHeard?: (id: string, kind: 'part' | 'done' | 'error', what: string) => void;
   }
 }
 
@@ -71,15 +78,23 @@ export async function openLink(url: string): Promise<boolean> {
   return !!window.open(url, '_blank', 'noopener');
 }
 
-// ---------- HTTP (used only for the AI connection the learner sets up) ----------
+// ---------- HTTP (the AI connection the learner sets up, and study data they ask for) ----------
 
 const waiting = new Map<string, (reply: HttpReply) => void>();
+const listening = new Map<string, (line: string) => void>();
 let counter = 0;
 
-export async function http(request: HttpRequest): Promise<HttpReply> {
+/** Send a request. With `onLine`, each line of the reply is handed over as it arrives; the whole reply still comes back. */
+export async function http(request: HttpRequest, onLine?: (line: string) => void): Promise<HttpReply> {
   const invoke = tauri();
   if (invoke) {
     try {
+      if (onLine) {
+        const { Channel } = await import('@tauri-apps/api/core');
+        const parts = new Channel<string>();
+        parts.onmessage = onLine;
+        return await invoke<HttpReply>('http_stream', { ...request, parts });
+      }
       return await invoke<HttpReply>('http_send', { ...request });
     } catch {
       return { status: 0, body: '' };
@@ -90,11 +105,14 @@ export async function http(request: HttpRequest): Promise<HttpReply> {
     window.__ankhwizHttp ??= (id, status, body) => {
       waiting.get(id)?.({ status, body });
       waiting.delete(id);
+      listening.delete(id);
     };
+    window.__ankhwizHttpPart ??= (id, line) => listening.get(id)?.(line);
     return new Promise((resolve) => {
       const id = `h${++counter}`;
       waiting.set(id, resolve);
-      bridge.http(id, JSON.stringify(request));
+      if (onLine) listening.set(id, onLine);
+      bridge.http(id, JSON.stringify(onLine ? { ...request, stream: true } : request));
     });
   }
   try {
@@ -103,6 +121,21 @@ export async function http(request: HttpRequest): Promise<HttpReply> {
       headers: request.headers,
       body: request.method === 'GET' ? undefined : request.body,
     });
+    if (onLine && res.ok && res.body) {
+      const lines = lineSplitter(onLine);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let all = '';
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const text = decoder.decode(value, { stream: true });
+        all += text;
+        lines.add(text);
+      }
+      lines.end();
+      return { status: res.status, body: all };
+    }
     return { status: res.status, body: await res.text() };
   } catch {
     // A browser also lands here when the service does not allow calls from web pages.
@@ -249,6 +282,22 @@ export async function notify(title: string, body: string): Promise<boolean> {
     /* no notification */
   }
   return false;
+}
+
+// ---------- going on in the background (Android) ----------
+
+const reasons = new Map<string, string>();
+/**
+ * Keep the app running while its window is away: the dictionary connection
+ * and listening rounds. Android shows a notification with the sentence; pass
+ * an empty one when the job is over. Elsewhere windows keep running anyway.
+ */
+export function keepRunning(job: string, sentence: string): void {
+  const a = android();
+  if (!a?.keepAlive) return;
+  if (sentence) reasons.set(job, sentence);
+  else if (!reasons.delete(job)) return;
+  a.keepAlive([...reasons.values()].pop() ?? '');
 }
 
 // ---------- shared from other apps (Android) ----------

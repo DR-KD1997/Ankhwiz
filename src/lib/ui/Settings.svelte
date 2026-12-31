@@ -1,6 +1,6 @@
 <script lang="ts">
   import LookupSettings from './LookupSettings.svelte';
-  import { aiHost, aiReady, aiState, isLocal, listModels, saveKey } from '../ai.svelte';
+  import { aiHost, aiReady, aiState, isLocal, listModels, saveKey, speedNow } from '../ai.svelte';
   import { aiPresets, limits } from '../core';
   import type { ThothMode } from '../core/thoth';
   import { backupLibrary, restoreLibraryFile } from '../exporting';
@@ -33,6 +33,11 @@
     type Theme,
   } from '../store.svelte';
   import Icon from './Icon.svelte';
+  import ModelPicker from './ModelPicker.svelte';
+  import LangPicker from './LangPicker.svelte';
+  import { langName } from '../languages';
+  import { publicPrices } from '../models';
+  import type { ModelInfo } from '../core/types';
   import OutLink from './OutLink.svelte';
   import Thoth from './Thoth.svelte';
   import Voices from './Voices.svelte';
@@ -160,7 +165,23 @@
   const presets = aiPresets();
   const preset = $derived(presets.find((p) => p.id === data.ai.preset));
   let keyDraft = $state(aiState.key);
-  let models = $state<string[]>([]);
+  let models = $state.raw<ModelInfo[]>([]);
+  let prices = $state.raw<ModelInfo[]>([]);
+  let listing = $state(false);
+  /** Opening a model list fills it, and the prices, when they are not here yet. */
+  async function openModels() {
+    if (listing) return;
+    listing = true;
+    try {
+      if (!models.length && data.ai.baseUrl.trim()) models = await listModels();
+    } catch {
+      /* the list stays empty; a name can still be typed */
+    }
+    if (models.length && !isLocal() && !models.some((m) => m.priceIn !== undefined) && !prices.length) prices = await publicPrices();
+    listing = false;
+  }
+  const speed = $derived(speedNow());
+  const knows = $derived(data.settings.knows ?? []);
   let aiNote = $state<{ ok: boolean; text: string } | null>(null);
   let testing = $state(false);
 
@@ -404,15 +425,30 @@
         <button class="quiet" onclick={disconnect}>{t('Remove connection')}</button>
       </div>
       {#if aiNote}<p class="hint" role="status"><strong class:bad={!aiNote.ok}>{aiNote.text}</strong></p>{/if}
-      <datalist id="models">{#each models as m (m)}<option value={m}></option>{/each}</datalist>
-      <label class="field">
+      <div class="field">
         <span>{t('Model for quick jobs')} <small>{t('explanations, marking, questions to Thoth')}</small></span>
-        <input list="models" bind:value={data.ai.fastModel} onchange={() => save()} placeholder={t('Model name')} autocomplete="off" spellcheck="false" />
-      </label>
-      <label class="field">
-        <span>{t('Model for larger jobs')} <small>{t('writing cards and passages; leave empty to use the same one')}</small></span>
-        <input list="models" bind:value={data.ai.strongModel} onchange={() => save()} placeholder={t('Model name (optional)')} autocomplete="off" spellcheck="false" />
-      </label>
+        <ModelPicker job="quick" value={data.ai.fastModel} {models} {prices} free={isLocal()} loading={listing} label={t('Model for quick jobs')} onOpen={openModels} onPick={(id) => ((data.ai.fastModel = id), save())} />
+      </div>
+      <div class="field">
+        <span>{t('Model for larger jobs')} <small>{t('writing cards and stories')}</small></span>
+        <ModelPicker job="large" value={data.ai.strongModel} {models} {prices} free={isLocal()} loading={listing} label={t('Model for larger jobs')} emptyLabel={t('Same as for quick jobs')} onOpen={openModels} onPick={(id) => ((data.ai.strongModel = id), save())} />
+      </div>
+      {#if aiReady()}
+        <p class="label">{t('Faster answers')}</p>
+        <label class="row plain">
+          <span><strong>{t('Skip long thinking on quick jobs')}</strong><small>{t('Models that think before they answer keep it short for explanations and marking. Writing cards is not changed.')}</small></span>
+          <input type="checkbox" checked={data.ai.quickThink !== false} onchange={(e) => ((data.ai.quickThink = e.currentTarget.checked), save())} />
+        </label>
+        {#if data.ai.baseUrl.includes('openrouter.ai')}<label class="row plain">
+          <span><strong>{t('Ask for the fastest provider')}</strong><small>{t('OpenRouter picks the host that answers soonest. It can cost a little more.')}</small></span>
+          <input type="checkbox" checked={!!data.ai.fastest} onchange={(e) => ((data.ai.fastest = e.currentTarget.checked), save())} />
+        </label>{/if}
+        <label class="row plain">
+          <span><strong>{t('Fetch explanations ahead')}</strong><small>{t('After a wrong answer the explanation is fetched in the background, so it is there when you ask. This uses more of your AI balance.')}</small></span>
+          <input type="checkbox" checked={!!data.ai.prefetch} onchange={(e) => ((data.ai.prefetch = e.currentTarget.checked), save())} />
+        </label>
+        <div class="row plain speed"><span><strong>{t('Speed on this device')}</strong><small>{speed ? t('First words after {first} s, finished after {all} s (middle of the last {n} requests).', { first: speed.first.toFixed(1), all: speed.all.toFixed(1), n: speed.n }) : t('Shown after the first few requests.')}</small></span></div>
+      {/if}
       {#if aiReady()}
         <p class="hint">
           {#if isLocal()}{t('Requests go to a model on this computer; nothing leaves it.')}
@@ -423,6 +459,18 @@
         <label class="row plain">
           <span><strong>{t('Check typed answers that don’t match')}</strong><small>{t('When a typed answer matches none of a card’s answers, Thoth decides whether it is fair all the same. If it is, it counts and is accepted from then on.')}</small></span>
           <input type="checkbox" checked={data.settings.thothChecks !== false} onchange={(e) => setThothChecks(e.currentTarget.checked)} />
+        </label>
+      {/if}
+      {#if aiReady()}
+        <div class="field">
+          <span>{t('Languages you already know')} <small>{t('Thoth explains by comparing with them')}</small></span>
+          {#if knows.length}<div class="chips">{#each knows as k (k)}<button class="quiet" aria-label={t('Remove {x}', { x: langName(k) })} onclick={() => ((data.settings.knows = knows.filter((x) => x !== k)), save())}>{langName(k)} <Icon name="close" size={14} /></button>{/each}</div>{/if}
+          <LangPicker value="" emptyLabel={t('Add a language')} label={t('Languages you already know')} onPick={(c) => { if (c && !knows.includes(c)) { data.settings.knows = [...knows, c]; save(); } }} />
+        </div>
+        <label class="field">
+          <span>{t('Model that can listen')} <small>{t('for speaking practice where the device has no speech recognition; empty to use the quick one')}</small></span>
+          <input value={data.ai.earModel ?? ''} onchange={(e) => ((data.ai.earModel = e.currentTarget.value.trim()), save())} placeholder={t('Model name (optional)')} list="ears" autocomplete="off" spellcheck="false" />
+          <datalist id="ears">{#each models.filter((m) => m.hears) as m (m.id)}<option value={m.id}></option>{/each}</datalist>
         </label>
       {/if}
       {#if platform() === 'browser'}
@@ -535,6 +583,18 @@
 </section>
 
 <style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chips button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 10px;
+  }
   .lang-box {
     display: flex;
     flex-direction: column;
@@ -618,9 +678,8 @@
     min-width: 0;
   }
   .style small {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
-    opacity: 0.8;
   }
   .mini {
     flex: none;

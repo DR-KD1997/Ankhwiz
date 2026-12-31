@@ -37,7 +37,7 @@
   --emerald: #14513f;
   --ochre: #b5532e;
   --sel-bg: #ffe8cc;
-  --sel-text: #b8860b;
+  --sel-text: #7a5600;
   --badge-bg: #c78f00;
   --badge-text: #ffffff;
   --check-bg: #f0c24b;
@@ -55,6 +55,14 @@
   --off-bg: #f0d0c4;
   --off-line: #9c2f1b;
   --off-text: #1f1a14;
+  --gender-m: #2b5f9e;
+  --gender-f: #b0402c;
+  --gender-n: #2f6b3a;
+  --code-word: #a04422;
+  --tone-1: #b0281c;
+  --tone-2: #8a5a00;
+  --tone-3: #226b32;
+  --tone-4: #2a55a0;
   --wordmark: #14513f;
   --logo-ankh: #14513f;
   --logo-arch: #a87c1e;
@@ -102,12 +110,20 @@
     --check-bg: #b8860b;
     --check-line: #ffc42e;
     --check-line-w: 3px;
-    --check-text: #f1e3c4;
+    --check-text: #14100a;
     --thoth-bg: #352e24;
     --thoth-outline: #e0ae3a;
     --ok-bg: #1e3324;
     --ok-line: #7fc48a;
     --ok-text: #a9ddb0;
+    --gender-m: #8fbcf0;
+    --gender-f: #ff9b85;
+    --gender-n: #8fd49a;
+    --code-word: #f3a583;
+    --tone-1: #ff9185;
+    --tone-2: #f3c05a;
+    --tone-3: #8fd49a;
+    --tone-4: #95bdf5;
     --close-bg: #3a3016;
     --close-line: #e8c35a;
     --close-text: #f2d88a;
@@ -153,12 +169,20 @@
   --check-bg: #b8860b;
   --check-line: #ffc42e;
   --check-line-w: 3px;
-  --check-text: #f1e3c4;
+  --check-text: #14100a;
   --thoth-bg: #352e24;
   --thoth-outline: #e0ae3a;
   --ok-bg: #1e3324;
   --ok-line: #7fc48a;
   --ok-text: #a9ddb0;
+  --gender-m: #8fbcf0;
+  --gender-f: #ff9b85;
+  --gender-n: #8fd49a;
+  --code-word: #f3a583;
+  --tone-1: #ff9185;
+  --tone-2: #f3c05a;
+  --tone-3: #8fd49a;
+  --tone-4: #95bdf5;
   --close-bg: #3a3016;
   --close-line: #e8c35a;
   --close-text: #f2d88a;
@@ -386,4 +410,109 @@ p {
   font-family: 'Twemoji Country Flags', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   font-style: normal;
   line-height: 1;
+}
+
+/* A field to type in or choose from; a part's own style may add to it. */
+:where(.input) {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+/* For screen readers only. */
+:where(.sr) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A tool page of a deck: one column, a heading with a way back, boxes of text. */
+.page {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding-block: 20px 40px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.page > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.page > header h1 {
+  font-size: 24px;
+}
+.page .label,
+.page .fine {
+  margin: 0;
+}
+.page .fine {
+  color: var(--muted);
+  font-size: 15px;
+}
+.page .box {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.page .box p,
+.page .box ol {
+  margin: 0;
+}
+.page .box hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--hair);
+}
+.page .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.page .choice {
+  min-height: 64px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  color: var(--text);
+  font: inherit;
+}
+.page .choice .grow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.page .choice small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.page .choice:disabled {
+  opacity: 0.55;
+}
+.page .seg button {
+  white-space: nowrap;
+  padding-inline: 10px;
+}
+.page .tag {
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  font-size: 11px;
 }

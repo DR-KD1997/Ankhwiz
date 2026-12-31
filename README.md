@@ -77,6 +77,15 @@ Statistics can fit the formulas to how you remember.
   such as JMdict or Wiktionary, kept on the device) and, with your AI
   connection, Thoth's meaning in that sentence. Add it as a card with its
   sentence in one tap. Looking up what a card asks counts as help.
+- **Exercises that suit the subject:** answers by value with units, steps in
+  order, groups, pairs, equations, diagrams, timelines, maps, conjugation
+  tables, stroke order, code you can run, music, key points and quotes. Pick
+  a deck's subject under Deck options › Subject.
+- **Save for later:** bookmark a card with a reason, and have it explained or
+  checked when it suits you. **Undo** takes back your last answer.
+- **Language tools:** a reader for your own texts, hands-free listening,
+  speaking, conversations with Thoth, drills on your own mistakes, and how
+  much everyday speech you know.
 - **Test out of a unit** you already know: up to 12 questions without hints;
   pass 10 and the unit opens with its cards at stage 3.
 - **Practice** rounds (tricky cards, one unit, or the weakest cards) that
@@ -296,9 +305,12 @@ On a deck's screen, under the lesson path's top:
 core/          Rust. Every learning rule: stages, grading, sessions, lesson
                splitting, scheduling, test outs, Anki import and export,
                AI prompts and reply checking, FSRS fitting. One JSON entry
-               point, 90 tests.
+               point, 93 tests.
 src/           The shared interface (Svelte 5, TypeScript). Calls the core,
                compiled to WebAssembly, through src/lib/core/index.ts.
+src/lib/tasks/ Subject exercises: their rules, and reading them from cards.
+src/lib/lang/  Language tools: mistakes, word frequency, pinyin, the reader.
+src/lib/data/  Word lists and the world map (scripts/study-data.mjs makes them).
 src/lib/platform.ts
                The few services each shell provides: web requests for AI,
                key storage, saving files, notifications.
@@ -306,6 +318,7 @@ src-tauri/     Desktop shell (Tauri 2) for Windows and Linux.
 android/       Interim Android shell: a web view and the same services,
                plus the daily reminder's alarm.
 windows/       The Windows installer (NSIS).
+tests/browser/ Tests that use the app in Chrome.
 scripts/       build-core.sh, build-android.sh
 .github/       Tests on every push; builds every platform for a tagged release.
 ```
@@ -325,6 +338,7 @@ npm run dev              # interface at http://localhost:5173
 npm test                 # bridge, import and round-trip tests
 (cd core && cargo test)  # the learning rules
 npm run check            # type check
+npm run test:browser     # after build:single: plays through the app in Chrome
 scripts/build-core.sh    # after changing core/: rebuilds the WebAssembly module
 npm run build:single     # dist-single/index.html, the one-file version
 node scripts/i18n-extract.mjs   # after changing interface text: numbers new text
@@ -378,7 +392,18 @@ Country flags: the Twemoji Country Flags font from
 [country-flag-emoji-polyfill](https://github.com/talkjs/country-flag-emoji-polyfill)
 (MIT), with flag art from [Twemoji](https://github.com/twitter/twemoji)
 (CC BY 4.0). PDFs are read with [pdf.js](https://mozilla.github.io/pdf.js/)
-(Apache 2.0).
+(Apache 2.0). Music is drawn with [abcjs](https://github.com/paulrosen/abcjs)
+(MIT), and Python cards run in [MicroPython](https://micropython.org) (MIT).
+The map's outlines are from [Natural Earth](https://www.naturalearthdata.com)
+(public domain) through [world-atlas](https://github.com/topojson/world-atlas)
+(ISC). The word lists come from
+[FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave
+(CC BY-SA 4.0), counted from OpenSubtitles, through
+[most-common-words-by-language](https://github.com/oprogramador/most-common-words-by-language).
+Stroke orders are fetched the first time you practise a character:
+[Make Me a Hanzi](https://github.com/skishore/makemeahanzi) for Chinese (Arphic
+Public License) and [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel for
+Japanese (CC BY-SA 3.0).
 Downloadable voices are fetched only when you ask for one and are not part
 of Ankhwiz's own download: [Piper](https://github.com/rhasspy/piper) voices
 (each under the licence in its model card), run with

@@ -91,6 +91,10 @@ fn exercise(deck: &Deck, card_id: &str) -> Option<Exercise> {
         kana: f.kana,
         mark: f.mark,
     };
+    if note.task.is_some() && !ex.kana && !ex.reverse {
+        ex.kind = "task";
+        return Some(ex);
+    }
     if !is_typeable(&f.answer) {
         let options = pick_options(deck, card_id, 4, true);
         if options.len() < 2 {

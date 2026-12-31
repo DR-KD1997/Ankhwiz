@@ -102,7 +102,7 @@ pub fn part_numbers(o: &Occlusion) -> Vec<u32> {
 /// Whether a question-and-answer note is also asked the other way round: its
 /// Anki note type's own setting when it has one, otherwise the deck's.
 pub fn asks_both_ways(deck: &Deck, note: &Note) -> bool {
-    if note.cloze || note.occlusion.is_some() {
+    if note.cloze || note.occlusion.is_some() || note.task.is_some() {
         return false;
     }
     note.anki

@@ -24,6 +24,13 @@ pub fn has_kanji(s: &str) -> bool {
     s.chars().any(is_kanji)
 }
 
+/// Pinyin with tone marks or numbers, as a reading over Chinese characters: `你好[nǐ hǎo]`, `你好[ni3 hao3]`.
+fn is_pinyin(reading: &str) -> bool {
+    let marked = |c: char| "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ".contains(c);
+    reading.chars().all(|c| c.is_ascii_alphabetic() || marked(c) || matches!(c, 'ü' | 'Ü' | ' ' | '\'' | '’' | ':' | '·' | '1'..='5'))
+        && reading.chars().any(|c| marked(c) || matches!(c, '1'..='5'))
+}
+
 /// The text split into pieces, readings attached to the word they belong to.
 pub fn pieces(s: &str) -> Vec<Piece> {
     let chars: Vec<char> = s.chars().collect();
@@ -38,7 +45,7 @@ pub fn pieces(s: &str) -> Vec<Piece> {
             if let Some(len) = chars[i + 1..].iter().position(|&x| x == ']') {
                 let reading: String = chars[i + 1..i + 1 + len].iter().collect();
                 let run: String = plain[run_start..].to_string();
-                if !reading.is_empty() && reading.chars().all(is_kana) && !run.trim().is_empty() {
+                if !run.trim().is_empty() && !reading.is_empty() && (reading.chars().all(is_kana) || (has_kanji(&run) && is_pinyin(&reading))) {
                     plain.truncate(run_start);
                     // The space that marked the start of the run is not shown.
                     if plain.ends_with(' ') && !run.starts_with(' ') {
@@ -70,7 +77,7 @@ pub fn pieces(s: &str) -> Vec<Piece> {
 
 /// Whether the text has any reading in Anki's form.
 pub fn has_readings(s: &str) -> bool {
-    s.contains('[') && pieces(s).iter().any(|p| p.reading.is_some())
+    s.contains('[') && pieces(s).iter().any(|p| p.reading.as_ref().is_some_and(|r| r.chars().all(is_kana)))
 }
 
 /// The text as written, without its readings: `日本[にほん]語` → `日本語`.
@@ -83,7 +90,7 @@ pub fn plain(s: &str) -> String {
 
 /// The text as read: each word with a reading replaced by it, `日本[にほん]語` → `にほん語`.
 pub fn kana(s: &str) -> String {
-    pieces(s).into_iter().map(|p| p.reading.unwrap_or(p.base)).collect()
+    pieces(s).into_iter().map(|p| p.reading.filter(|r| r.chars().all(is_kana)).unwrap_or(p.base)).collect()
 }
 
 /// Katakana turned into hiragana (other characters as they are).
@@ -259,5 +266,15 @@ mod tests {
         assert_eq!(mark, "日本語");
         assert_eq!(reading, "にほんご");
         assert_eq!(reading_question("no readings"), None);
+    }
+
+    #[test]
+    fn pinyin_shows_over_characters_but_is_not_asked_in_kana() {
+        assert_eq!(plain("你好[nǐ hǎo]"), "你好");
+        assert_eq!(plain("你好[ni3 hao3]"), "你好");
+        assert_eq!(kana("你好[nǐ hǎo]"), "你好");
+        assert!(!has_readings("你好[nǐ hǎo]"));
+        assert_eq!(plain("array[index1]"), "array[index1]");
+        assert_eq!(plain("中国[note]"), "中国[note]");
     }
 }

@@ -47,6 +47,12 @@ pub enum Edit {
         /// The picture and its hidden parts (a picture card only).
         #[serde(default, skip_serializing_if = "Option::is_none")]
         occlusion: Option<crate::model::Occlusion>,
+        /// How the card is asked; anything but an object makes it an ordinary card.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        task: Option<serde_json::Value>,
+        /// Keep the wording from before this change on the card, with who suggested it.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        keep_was: Option<serde_json::Value>,
     },
     /// Add a note to a lesson, or (without a lesson) as a new lesson in a unit named `unit`.
     #[serde(rename_all = "camelCase")]
@@ -128,11 +134,18 @@ pub fn apply(deck: &mut Deck, edits: &[Edit], ai: bool) -> Applied {
     let had_notes: Vec<String> = deck.lessons.iter().filter(|(_, l)| !l.note_ids.is_empty()).map(|(id, _)| id.clone()).collect();
     for edit in edits {
         match edit {
-            Edit::Update { note_id, front, back, extra, alts, wrong, labels, qmedia, amedia, cloze, front_more, extra_more, self_check, no_build, voices, occlusion } => {
+            Edit::Update { note_id, front, back, extra, alts, wrong, labels, qmedia, amedia, cloze, front_more, extra_more, self_check, no_build, voices, occlusion, task, keep_was } => {
                 let Some(note) = deck.notes.get_mut(note_id) else {
                     done.skipped += 1;
                     continue;
                 };
+                if let Some(by) = keep_was {
+                    note.was.insert(0, serde_json::json!({ "front": note.front, "back": note.back, "extra": note.extra, "by": by }));
+                    note.was.truncate(5);
+                }
+                if let Some(v) = task {
+                    note.task = v.is_object().then(|| v.clone());
+                }
                 // A picture's question (its header) may be left empty.
                 if let (Some(v), true) = (front.as_ref(), note.occlusion.is_some()) {
                     note.front = v.trim().to_string();
@@ -292,7 +305,7 @@ mod tests {
         let r = apply(
             &mut deck,
             &[
-                Edit::Update { note_id: n0.clone(), front: None, back: Some("the red apple".into()), extra: Some("Una manzana al día.".into()), alts: None, wrong: None, labels: Some(vec!["food".into(), " ".into()]), qmedia: None, amedia: None, cloze: None, front_more: None, extra_more: None, self_check: None, no_build: None, voices: None, occlusion: None },
+                Edit::Update { note_id: n0.clone(), front: None, back: Some("the red apple".into()), extra: Some("Una manzana al día.".into()), alts: None, wrong: None, labels: Some(vec!["food".into(), " ".into()]), qmedia: None, amedia: None, cloze: None, front_more: None, extra_more: None, self_check: None, no_build: None, voices: None, occlusion: None, task: None, keep_was: None },
                 Edit::Add { lesson_id: Some(l0.clone()), unit: None, note: RawNote { front: "la fresa".into(), back: "the strawberry".into(), ..Default::default() } },
                 Edit::Move { note_id: n1.clone(), lesson_id: l1.clone() },
                 Edit::Delete { note_id: "missing".into() },

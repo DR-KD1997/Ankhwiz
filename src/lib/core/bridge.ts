@@ -25,6 +25,7 @@ import type {
   Message,
   Note,
   Outcome,
+  ModelInfo,
   Preset,
   Progress,
   Provider,
@@ -305,6 +306,7 @@ export const aiRequest = (task: string, deck: Deck, args: Record<string, unknown
 export const aiHttp = (provider: Provider, request: AiRequest) => call<HttpRequest>('aiHttp', { provider, request });
 export const aiModelsHttp = (provider: Provider) => call<HttpRequest>('aiModelsHttp', { provider });
 export const aiModels = (status: number, body: string) => call<string[]>('aiModels', { status, body });
+export const aiModelList = (status: number, body: string) => call<ModelInfo[]>('aiModelList', { status, body });
 export const aiReply = <T>(task: string, status: number, body: string, args: Record<string, unknown> = {}) =>
   call<T>('aiReply', { task, status, body, ...args });
 

@@ -1,0 +1,472 @@
+1771|Sözlüğünden kart alıyor
+1772|Nasıl yapacağını göster.
+1773|Adım adım ilerle.
+1774|{total} taneden {right} doğru.
+1775|{n} tanesinde aksana dikkat et.
+1776|{n} adım yanlış yerde.
+1777|{n} yıl farkla.
+1778|MÖ {n}
+1779|Hemen yanı.
+1780|{total} maddeden {right}.
+1781|Denkleşti, ama en küçük tam sayılarla değil.
+1782|{el} denk değil: solda {n} fazla.
+1783|{el} denk değil: sağda {n} fazla.
+1784|Birli
+1785|Küçük ikili
+1786|Büyük ikili
+1787|Küçük üçlü
+1788|Büyük üçlü
+1789|Tam dörtlü
+1790|Triton
+1791|Tam beşli
+1792|Küçük altılı
+1793|Büyük altılı
+1794|Küçük yedili
+1795|Büyük yedili
+1796|Oktav
+1797|Matematik ve fizik
+1798|Fen bilimleri
+1799|Tarih ve coğrafya
+1800|Programlama
+1801|Müzik
+1802|Hukuk ve beşerî bilimler
+1803|Genel
+1804|Çekim tabloları, cinsiyetler, kolay karışan sesler, çizgi sırası, dinleme, okuma ve konuşma
+1805|Birimlerle değere göre yanıtlar, değişen sayılar, adım adım çözümler
+1806|Şemaya dokun, denklem denkleştir, adımları sırala, gruplara ayır
+1807|Zaman çizgisinde tarihler, haritada yerler, nedenler ve sonuçları
+1808|Ne yazdırır, eksik satır, kendin yaz ve çalıştır
+1809|Notayı söyle, aralığı söyle, porte üzerinde müzik
+1810|Thoth’un değerlendirdiği ana maddeler, boşlukları artan alıntılar, iki olayın karşılaştırması
+1811|Soru ve yanıt, istediğin yerde istediğin alıştırma
+1812|Değerle yanıtla
+1813|Sıraya koy
+1814|Gruplara ayır
+1815|Çiftleri eşleştir
+1816|Denklemi denkleştir
+1817|Resme dokun
+1818|Zaman çizgisine yerleştir
+1819|Haritaya dokun
+1820|Tabloyu doldur
+1821|Hangi sözcüğü duyuyorsun?
+1822|Çizgi çizgi yaz
+1823|Kod
+1824|Notayı oku
+1825|Ana maddeleri söyle
+1826|Metni ezberle
+1827|İkisini karşılaştır
+1828|Değerine göre değerlendirilir: uyan her birim sayılır, %1 payla
+1829|Adımlar ya da olaylar, ilkinden sonuncusuna
+1830|Her şey kendi grubuna
+1831|Nedenler ve sonuçlar, terimler ve anlamlar
+1832|Her maddenin önündeki sayılar
+1833|Bir şemada ya da fotoğrafta yer
+1834|Tam yılı doğru, birkaç yıl farkı neredeyse doğru
+1835|Bir ülke ya da haritada bir nokta
+1836|Fiil ve ad çekimleri, hücre hücre değerlendirilir
+1837|Kulağa benzer gelen iki sözcük
+1838|Karakterler, sırası denetlenerek
+1839|Ne yazdırdığı, eksik bir satır ya da kendi kodun
+1840|ABC gösterimiyle bir nota ya da aralık
+1841|Kendi sözlerinle, bir madde listesine karşı
+1842|Öğrendikçe daha çok sözcük çıkarılır
+1843|İki olay ya da fikir, yan yana
+1844|Kod burada çalıştırılamadı.
+1845|Durduruldu: birkaç saniye sonra hâlâ çalışıyordu.
+1846|Bir sayı{x} yaz. Yanıt: {right}.
+1847| ve bir birim
+1848|Sayı doğru. Birimi {unit}.
+1849|“{unit}” bildiğim bir birim değil. Yanıt: {right}.
+1850|“{unit}” bunu ölçmez. Yanıt: {right}.
+1851|{given} = {right}.
+1852|Eksik satır
+1853|Önceki ifade
+1854|Thoth’un önerisiyle değişti, {date}
+1855|sen değiştirdin, {date}
+1856|{subject}: alıştırmalar ve ayarlar…
+1857|Bir alan seç…
+1858|Dersler alanın kendi yöntemiyle sorabilir: birimli değerler, zaman çizgileri, çekim tabloları, çalıştırabileceğin kod.
+1859|Ne yazılacak
+1860|Tüm cümle
+1861|Yalnızca eksik sözcük
+1862|Hız
+1863|Bir sözcüğü dinle:
+1864|Sık yapılan yanlışlar
+1865|Kolay karışanlar
+1866|Hangisini duydun?
+1867|Ton çiftleri
+1868|Cinsiyetler
+1869|Aksanlar
+1870|Harfler doğruydu, bir aksan değildi
+1871|Cinsiyet
+1872|Sözcük doğruydu, artikeli değildi
+1873|Ekler
+1874|Doğru sözcük, başka ekle
+1875|Söz dizimi
+1876|Doğru sözcükler, başka sırada
+1877|Yazım
+1878|Bir iki harf farklı
+1879|Başka bir sözcük
+1880|Bambaşka bir sözcük
+1881|Henüz iki heceli sözcükler için pinyin içeren kart yok.
+1882|Bu destede henüz artikelli ad yok.
+1883|Bu destede birbirine benzeyen sözcük yok.
+1884|O kartlar artık destede değil.
+1885|Yanlış yazılan her yanıt burada, cihazında ve yapay zekâ olmadan sınıflanır. Bir yanlış türünün arkasındaki kartları çalış.
+1886|{n} kart çalış
+1887|Henüz bir şey yok. Bundan sonra derslerde ve tekrarlarda yazdığın yanıtlardaki yanlışlar saklanır.
+1888|Bu listeyi temizle
+1889|Artikelsiz bir ad: hangisi ona ait?
+1890|Bir sözcük dinle ve iki hecesinin tonlarını seç. 5 hafif tondur.
+1891|Kulağa benzer gelen iki sözcükten biri okunur. Hangisiydi?
+1892|Birbirine benzeyen iki sözcük, bir anlam: hangi sözcük?
+1893|Yeniden dinle
+1894|eril
+1895|dişil
+1896|nötr
+1897|ortak cinsiyet
+1898|Dil araçları
+1899|Oku, dinle, konuş
+1900|Okuyucu
+1901|Kendi metinlerin ve altyazıların, bildiğin sözcükler renkli
+1902|Dinleme
+1903|Sesli okunan kartlar: eller serbest ya da kulaktan tekrar olarak
+1904|Konuşma
+1905|Sesin ardından söyle, sonra kendini onunla karşılaştır
+1906|Sesin ardından söyle; her sözcük denetlenir
+1907|Sohbet
+1908|Thoth ile bir sahne oyna; düzeltmeleri karta dönüşebilir
+1909|Alıştırma turları
+1910|{n} yanlış türüne göre ayrıldı
+1911|Yazım yanlışların, oldukça türüne göre ayrılır
+1912|Bu destede birbirine benzeyen sözcükler, yan yana
+1913|Tek sesle ayrılan sözcükler
+1914|Adların için doğru artikel
+1915|İki heceli bir sözcük dinle, tonlarını söyle
+1916|Sözcükler ve dil bilgisi
+1917|Günlük konuşmanın ne kadarını biliyorsun, sırada ne var, sözcük aileleri, dil bilgisi konuları
+1918|Vadesi gelenler arasında sesli okunabilecek kart yok.
+1919|Önce bir derste birkaç kartla tanış.
+1920|Kartlarını sesli okuyor
+1921|Kulaktan tekrar
+1922|Eller serbest
+1923|Soru, düşünmek için bir ara, sonra yanıt. Kendi kendine ilerler ve hiçbir şeyi değerlendirmez.
+1924|{n} kartın vadesi geldi. Her tekrar gibi değerlendirilir.
+1925|Yanıttan önceki ara
+1926|Bu cihazda destenin dillerinden biri için ses yok, bu yüzden bir bölümü sessiz kalır.
+1927|Duyulan: “{x}”
+1928|Önceki
+1929|Sürdür
+1930|Yanıtı söyle
+1931|Hepsi bu kadardı.
+1932|Perde vurgusu {n}
+1933|Söyleniş (IPA)
+1934|Modeller
+1935|Fiyatına göre en iyi
+1936|Paranın karşılığında en yüksek nitelik; açıklama ve değerlendirme için.
+1937|Paranın karşılığında en yüksek nitelik; kart ve öykü yazmak için.
+1938|En güçlü
+1939|Daha iyi yanıtlar, daha yüksek fiyat.
+1940|Öteki bütün modeller
+1941|A’dan Z’ye.
+1942|puan {n}
+1943|ücretsiz, bu bilgisayarda
+1944|1M token için giriş {a}, çıkış {b}
+1945|fiyatı bilinmiyor
+1946|1.000 açıklama için yaklaşık {x}
+1947|yazılan 1.000 kart için yaklaşık {x}
+1948|Bir model seç
+1949|Ara: bir model ya da sağlayıcı
+1950|Model ara
+1951|1.000 açıklamanın tahmini maliyeti
+1952|Yazılan 1.000 kartın tahmini maliyeti
+1953|Maliyet
+1954|hizmetin yazdığı biçimiyle tam ad
+1955|1.000 için
+1956|Liste alınıyor…
+1957|Modelleri görmek için önce bağlan ya da tam bir model adı yaz.
+1958|“{query}” ile eşleşen model yok. Tam model adı da yazabilirsin.
+1959|Puanlar: BenchLM, {date}. Fiyatlar: {source}.
+1960|kendi hizmetin
+1961|OpenRouter’ın herkese açık listesi
+1962|Sonrası için kaydedilenler
+1963|Bakılacak {n} kart
+1964|Kendi metinlerini oku, eller serbest dinle, konuş, Thoth ile sohbet et, yanlışlarını çalış
+1965|O sayfa okunamadı. Onun yerine metnini yapıştır.
+1966|Sözcüklerinin %{share} kadarını biliyorsun.
+1967|Yaklaşık {level} düzeyi.
+1968|öğreniliyor
+1969|yeni
+1970|Bakmak için bir sözcüğe dokun.
+1971|Bölüm {a} / {b}
+1972|Yeni sözcükler, en çok geçenler önce
+1973|Bir metin ya da web adresi yapıştır veya dosya aç: bir öykü, bir makale, bir filmin altyazıları (.srt). Bu cihazda kalır.
+1974|Başlık
+1975|İsteğe bağlı
+1976|Metin ya da web adresi
+1977|Dosya aç
+1978|Oku
+1979|Metinlerin
+1980|{n} sözcük
+1981|{x} ögesini kaldır
+1982|Geçtiği yer… (79 yılında Roma, İpek Yolu)
+1983|Konusu… (isteğe bağlı)
+1984|Öykünün konusu
+1985|Sonra açıkla
+1986|Thoth ona ulaşılınca açıklar.
+1987|Yanıt yanlış olabilir
+1988|Thoth ile ya da bir sözlükle denetle.
+1989|Soru açık değil
+1990|İfadesine yeniden bak.
+1991|Yalnızca yeniden bak
+1992|Kuşku yok, yalnızca bir kez daha bakmaya değer.
+1993|Sonrası için kaydet
+1994|Kendine bir not
+1995|Kaydetmek kartın ne zaman geri geleceğini değiştirmez.
+1996|Kaldırıldı.
+1997|Kart düzeltildi. İlerlemesi değişmedi.
+1998|Bir kartı denetle
+1999|Yazdığın: {given}
+2000|Kart doğru.
+2001|Ben değiştirirdim.
+2002|Emin olamıyorum.
+2003|Sözlüğün
+2004|Önerilen yanıtı kullan
+2005|Elle düzenle
+2006|Olduğu gibi bırak
+2007|Bir kartı düzeltmek ilerlemesini asla sıfırlamaz. Eski ifade geçmişinde kalır.
+2008|Thoth şimdi {n} kartı açıklayabilir.
+2009|Ayarlar’da bir yapay zekâ bağlantısı kurulunca Thoth bunları açıklar.
+2010|Açıkla
+2011|İkisini de açıkla
+2012|Hepsini açıkla
+2013|Açıklanacak
+2014|Kuşkular
+2015|Notun: “{note}”
+2016|Tamam, kaldır
+2017|Burada kayıtlı bir şey yok. Bir kartı kaydetmek için derste yanıtladıktan sonra yer imine dokun.
+2018|Geri alındı. Yeniden yanıtla.
+2019|{n} kart sonrası için kaydedildi
+2020|Şimdi bak
+2021|Bu dersteki ilerleme
+2022|Sonrası için kaydedildi. Değiştir ya da kaldır
+2023|Son yanıtı geri al
+2024|Hiçbir şey olmamış gibi yeniden sorulur (U)
+2025|Yeni bir sözcük: önce dinle
+2026|Sözcüğü göster
+2027|Neredeyse: doğru sayıldı
+2028|Thoth yanıt veremedi
+2029|Sonra açıklamak için kaydet
+2030|kart ve öykü yazma
+2031|Hızlı işlerdekiyle aynı
+2032|Daha hızlı yanıtlar
+2033|Hızlı işlerde uzun düşünmeyi atla
+2034|Yanıtlamadan önce düşünen modeller açıklama ve değerlendirmede kısa keser. Kart yazma değişmez.
+2035|En hızlı sağlayıcıyı iste
+2036|OpenRouter en erken yanıt vereni seçer. Biraz daha pahalı olabilir.
+2037|Açıklamaları önceden getir
+2038|Yanlış bir yanıttan sonra açıklama arka planda getirilir ve sen istediğinde hazır olur. Yapay zekâ bakiyenden daha çok harcar.
+2039|Bu cihazdaki hız
+2040|İlk sözcükler {first} sn sonra, bitiş {all} sn sonra (son {n} isteğin ortası).
+2041|İlk birkaç istekten sonra gösterilir.
+2042|Zaten bildiğin diller
+2043|Thoth onlarla karşılaştırarak açıklar
+2044|Dil ekle
+2045|Dinleyebilen model
+2046|cihazda konuşma tanıma yoksa konuşma alıştırması için; boşsa hızlı model kullanılır
+2047|Ankhwiz henüz mikrofonu kullanamıyor. İzin ver, sonra yeniden bas.
+2048|Hiçbir şey duyulmadı. Biraz daha yakından yeniden dene.
+2049|Dinleme burada çalışmadı.
+2050|Söylediklerin yazıya dökülüyor…
+2051|Dinliyor… durdurmak için bas
+2052|Söyle
+2053|Kaydın yazıya dökülmek üzere yapay zekâ hizmetine gönderilir.
+2054|Önce bir derste birkaç kartla tanış; sonra onları burada söyleyebilirsin.
+2055|Sözcüklerin %{n} kadarı duyuldu
+2056|Güzel söyledin.
+2057|Yalnızca alıştırma: kartlarının ne zaman geri geleceği değişmez.
+2058|neredeyse
+2059|duyulmadı
+2060|Sözcükleri gizle: kulaktan tekrarla (shadowing)
+2061|Her sözcük duyuldu.
+2062|Neredeyse hepsi. İşaretli sözcükler net değildi.
+2063|Bir kez daha dinle ve yeniden dene.
+2064|Porte üzerinde müzik
+2065|Doğru çizgi, ama ters yönde.
+2066|O daha sonra geliyor.
+2067|Tam değil. O çizgiyi yeniden dene.
+2068|Çizgiler alınıyor…
+2069|{char} karakterinin çizgileri alınamadı. İlk seferinde bağlantı gerekir.
+2070|{total} çizgiden {n}. çizgiyi çiz
+2071|Çizgi {n} / {total}
+2072|{n} alıştırma yazıldı. Gözden geçir, sonra ekle.
+2073|Bu kartların hiçbiri alıştırmalara uymuyor. Sonrakiler için yeniden iste.
+2074|Alıştırma eklemeden önce
+2075|{n} alıştırma eklendi. Önce bir yedek alındı.
+2076|ve {n} tane daha
+2077|Alan, derslerin bu desteyi nasıl sunacağını belirler. Her kart yine her alıştırmayı kullanabilir ve kartların ne zaman geri geleceği değişmez.
+2078|Bu {subject} gibi görünüyor. Doğru mu?
+2079|Bu destede
+2080|Adların cinsiyetini göster
+2081|der, die, das; el, la; le, la; il, la yanında bir renk ve adı
+2082|Pinyin’i tona göre renklendir
+2083|Her sözcüğü öğrendikçe okunuşlar silikleşir (Deste seçenekleri › Okunuşlar)
+2084|Yeni sözcükleri önce dinle
+2085|Yeni bir sözcük, görmeden önce okunur (sesli okuma açık olmalı)
+2086|Düzey
+2087|Öyküler, sohbetler ve okuyucu için
+2088|Ayarlanmadı
+2089|Önce çözülmüş örnek
+2090|Yeni bir soru türü önce çözülmüş olarak, adım adım gösterilir
+2091|Notaların adları
+2092|Kartlarında bulunanlar
+2093|{n} kart, olduğu gibi bu alanın yöntemiyle sorulabilir.
+2094|Bu alıştırmaları ekle
+2095|Thoth’un yazdıkları
+2096|Thoth her seferinde on iki sıradan kartı okur; uyanlar için adımları, tarihleri, tabloları ya da ana maddeleri yazar. Önce sen gözden geçirirsin.
+2097|Thoth yazıyor…
+2098|Daha çok yaz
+2099|Alıştırma yaz
+2100|Bir yapay zekâ bağlantısıyla (Ayarlar) Thoth sıradan kartlarından alıştırma yazabilir.
+2101|Tek bir karta alıştırma vermek için onu Kartlar’da aç ve Alıştırma altından seç.
+2102|Kafede sipariş vermek
+2103|Otel odasıyla ilgili bir sorun
+2104|Yol sormak
+2105|Pazardan alışveriş
+2106|Doktorda
+2107|Yeni biriyle tanışmak
+2108|Telefonla randevu almak
+2109|Bir iş görüşmesi
+2110|Sohbetler yapay zekâ bağlantısı ister. Ayarlar’da kur, sonra ne gönderildiğini okumak için bir kez Thoth ile çalış’ı aç.
+2111|Bir sahne seç. Thoth öğrendiğin dili, bildiğin sözcüklerle konuşur; sen kendi payını yaz ya da söyle.
+2112|Basit sözcükler
+2113|Ya da kendi sahnen…
+2114|Kendi sahnen
+2115|Karta dönüştür
+2116|Senin sözün…
+2117|Senin sözün
+2118|Söyle
+2119|Thoth’un sözlerini sesli oku
+2120|Yazdıkların ve çalıştığın sözcüklerin bir bölümü yapay zekâ hizmetine gönderilir.
+2121|Maddeleri göster
+2122|Say
+2123|Orası {country}.
+2124|{n} km uzakta.
+2125|“{word}” dedi.
+2126|Diyeze ya da bemole bak.
+2127|{n} çizgi yeniden denendi.
+2128|Yanıtın, birimiyle birlikte
+2129|Sonraki adım
+2130|İlk adımı göster
+2131|(yardım sayılır)
+2132|İlkinden sonuncusuna sırayla dokun.
+2133|“{x}” ile hangisi eşleşir?
+2134|{x} önündeki sayı
+2135|Denkleştir: her birinin önüne bir sayı koy. Boş, 1 demektir.
+2136|Resimde yerine dokun ya da işareti ok tuşlarıyla oynat
+2137|Resimde dokun.
+2138|Zaman çizgisindeki yıl
+2139|Haritada dokun. Küçük ülkeler için haritayı + ile büyüt.
+2140|Eksik satırı yaz
+2141|Kodun
+2142|Ne yazdırır?
+2143|Yazdırması gereken
+2144|Çalışıyor…
+2145|Kodu çalıştır
+2146|Yazdırdığı
+2147|(hiçbir şey)
+2148|Yazdırır
+2149|Aralıklar
+2150|Notalar
+2151|Diyez ya da bemol
+2152|Bemol
+2153|Diyez
+2154|Natürel
+2155|Bu {note}.
+2156|{a} ile {b} karşılaştır: {what}.
+2157|Söylenecek {n} madde.
+2158|Thoth’un işaretleri. Değiştirmek için birine dokun.
+2159|Söylediğin maddeleri işaretle
+2160|Eksik sözcük {n}
+2161|Adım adım çözüm
+2162|Thoth, sayıları değişebilsin diye bu soruyu öneriyor: {front}
+2163|Thoth doldurdu. Kaydetmeden önce gözden geçir.
+2164|Thoth bu kartta bu alıştırmaya uyan bir şey bulamadı.
+2165|Alıştırma
+2166|Sıradan kart: soru ve yanıt
+2167|Değer
+2168|bir sayı ya da 0.5*a*t^2 gibi bir formül
+2169|m/s^2, kg, °C…
+2170|İzin verilen pay, %
+2171|Değişen sayılar
+2172|satır başına bir tane: a = 2..6. Soruda {a} yaz.
+2173|satır başına bir adım; {a} ve {= a*t} bu seferki sayıları gösterir
+2174|Doğru sırada adımlar
+2175|satır başına bir tane
+2176|Gruplar
+2177|satır başına bir tane: Memeliler: balina, yarasa, köpek
+2178|Çiftler
+2179|satır başına bir tane: neden | sonuç
+2180|Denk denklem
+2181|MÖ 44 için −44
+2182|Neredeyse doğru sayılan yıl farkı
+2183|Yanında gösterilen olaylar
+2184|isteğe bağlı, satır başına bir tane: 1905 | ad
+2185|Ülke
+2186|Ya da bir yer
+2187|enlem, boylam: -33.9, 18.4
+2188|Sütunlar
+2189|tekil | çoğul
+2190|satır başına bir tane: yo | hablo
+2191|Yazılacak karakterler
+2192|İstenen
+2193|Ne yazdırdığı
+2194|Kodun tamamı, çalıştırılarak denetlenir
+2195|Örnek yanıt
+2196|Eksik satırın numarası
+2197|ABC gösterimiyle müzik
+2198|Nota
+2199|Aralık
+2200|Ana maddeler
+2201|Gereken madde sayısı
+2202|boş: dörtte üçü
+2203|Tam sözler
+2204|Birinci
+2205|İkinci
+2206|Karşılaştırılan
+2207|satır başına bir tane: sonuç | birinci için | ikinci için
+2208|Resim
+2209|önce Soru resimleri altına ekle
+2210|Yerin büyüklüğü
+2211|Thoth ile doldur
+2212|Hâlâ bir şey eksik, bu yüzden kart şimdilik sıradan kalır.
+2213|Thoth eklenecek bir şey bulamadı.
+2214|Sözcükler ve dil bilgisi’nden kart eklemeden önce
+2215|Dil bilgisi
+2216|{n} kartın artık bir örneği var.
+2217|{n} kart eklendi.
+2218|Yalancı eş değerler
+2219|{word}, {like} sözcüğüne benzer ama anlamı şudur: {means}.
+2220|Örnekleri ekle
+2221|Bu kartları ekle
+2222|Günlük konuşma
+2223|günlük konuşmadaki sözcüklerin yaklaşık bu kadarını çalıştın
+2224|%{a} çalışıldı, tüm desteyle %{b}
+2225|En yaygın {total} sözcükten {known} tanesi çalışıldı; tüm destede {deck} tane var. Film ve televizyon altyazılarından sayıldı.
+2226|Bu destede henüz olmayan yaygın sözcükler
+2227|Sıradakilerden Thoth ile kart yap
+2228|Sözcük listesi okunuyor…
+2229|Bu dil için sözcük listesi yok. Destenin dili yanlışsa Deste seçenekleri › Görünüm altından ayarla.
+2230|Sözcük ailesi
+2231|Bir sözcük, örneğin trabajo
+2232|Dil bilgisi konuları
+2233|Bir konu, ya da Thoth’a bırak
+2234|Örnek cümleler
+2235|{n} kartın örneği yok. Thoth bildiğin sözcüklerle cümle yazar; yalnızca kartın sözcüğü yenidir.
+2236|Sonraki on ikisini yaz
+2237|Bir yapay zekâ bağlantısıyla (Ayarlar) Thoth sıradaki yaygın sözcükleri, yalancı eş değerleriyle sözcük ailelerini, dil bilgisi konularını ve örnek cümleleri ekleyebilir.
+2238|Bunların sana uyması için Deste seçenekleri › Alan altından destenin düzeyini ({levels}) ayarla.
+2239|Dünya haritası
+2240|Bir ülke
+2241|Büyüt
+2242|Küçült

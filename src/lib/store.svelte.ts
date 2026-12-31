@@ -40,6 +40,8 @@ import { dropUnused } from './fields';
 import { deckWithType, KINDS, reshapeFields, typeForOwnNotes, type KindId } from './cardTypes';
 import { removeDeckSources } from './sources';
 import { addLink, removePair } from './links';
+import type { SavedCard } from './saved';
+import type { Mistake } from './lang/mistakes';
 import { setLanguage, shownName } from './i18n';
 import { t } from './i18n';
 
@@ -59,6 +61,16 @@ export interface AiSettings {
   strongModel: string;
   /** The learner has read what is sent to the AI service. */
   noticeSeen: boolean;
+  /** Quick jobs go without a long think first. Missing means on. */
+  quickThink?: boolean;
+  /** Ask OpenRouter for the provider that answers soonest. */
+  fastest?: boolean;
+  /** Fetch the explanation in the background as soon as an answer is wrong. */
+  prefetch?: boolean;
+  /** A model that can hear, for turning speech into text where the device cannot. */
+  earModel?: string;
+  /** Seconds of the last requests, for the speed shown in Settings. */
+  speed?: { first: number; all: number }[];
 }
 
 /** The version of the stored data. Raise it with a step in MIGRATIONS whenever the shape changes. */
@@ -115,6 +127,8 @@ export interface AppData {
     /** The dictionary connection (AnkiConnect protocol): on or off, its port, and web pages allowed to use it. */
     ankiConnect?: { on: boolean; port: number; allowed: string[]; deck?: string };
     /** Word look-up: on or off, whether Thoth is asked by itself, and what tapping the word a question asks about does. */
+    /** Languages the learner already knows, so Thoth can explain by comparison. */
+    knows?: string[];
     lookup?: { on: boolean; thoth: 'tap' | 'auto'; asked: 'help' | 'block'; dicts?: { id: string; on: boolean }[] };
   };
   ai: AiSettings;
@@ -127,6 +141,10 @@ export interface AppData {
   tips: string[];
   /** Day of the last test-out attempt, by deck and unit (one try a day). */
   testOuts: Record<string, Record<string, number>>;
+  /** Cards saved during lessons to look at later (see saved.ts). */
+  saved?: SavedCard[];
+  /** Typed answers that went wrong, by deck, newest last (see lang/mistakes.ts). */
+  mistakes?: Record<string, Mistake[]>;
   /** A lesson or review left part way, to pick up again. */
   paused: Session | null;
   reminder: Reminder;
@@ -165,7 +183,7 @@ export interface Backup {
 
 const MAX_BACKUPS = 5;
 
-export type Panel = 'path' | 'ai' | 'options' | 'contents' | 'progress' | 'practice' | 'dictation' | 'recall' | 'reading' | 'types' | 'sources' | 'builder' | 'prepare';
+export type Panel = 'saved' | 'subject' | 'language' | 'reader' | 'talk' | 'speaking' | 'listening' | 'drill' | 'words' | 'path' | 'ai' | 'options' | 'contents' | 'progress' | 'practice' | 'dictation' | 'recall' | 'reading' | 'types' | 'sources' | 'builder' | 'prepare';
 
 export type SessionKind = 'lesson' | 'review' | 'practice' | 'all' | 'testout';
 
@@ -356,6 +374,8 @@ export const ui = $state({
   /** Which Study with Thoth tab to open, and with which cards. */
   aiTab: 'ask' as 'ask' | 'cards' | 'improve' | 'challenge' | 'reading',
   aiNotes: [] as string[],
+  /** Which drill the drill page opens with. */
+  drill: 'mistakes' as 'mistakes' | 'lookalikes' | 'sounds' | 'tones' | 'genders',
   /** Set when a deck's notes could not be read. */
   loadError: '',
   /** The app language in use; the screens are drawn again when it changes. */
@@ -916,7 +936,9 @@ export async function restoreLibrary(
 ): Promise<{ added: number; skipped: number }> {
   if (replace) {
     for (const id of Object.keys(data.decks)) {
-      void removeDeckMedia(id);
+      if (data.saved) data.saved = data.saved.filter((x) => x.deckId !== id);
+  if (data.mistakes) delete data.mistakes[id];
+  void removeDeckMedia(id);
       forgetDeck(id);
     }
     written.clear();
@@ -1414,6 +1436,7 @@ export function goLibrary(): void {
 function begin(kind: SessionKind, deckId: string, lessonId: string | null, queue: SessionItem[], extra: Partial<Session> = {}): void {
   if (!queue.length) return;
   ui.panel = 'path';
+  lastGrade = null;
   ui.session = {
     kind,
     deckId,
@@ -1432,6 +1455,14 @@ function begin(kind: SessionKind, deckId: string, lessonId: string | null, queue
     ...extra,
   };
   present();
+}
+
+/** A practice round of chosen cards. Returns false when none can be asked. */
+export function startCards(deckId: string, cardIds: string[]): boolean {
+  const progress = data.progress[deckId] ?? {};
+  const queue = [...new Set(cardIds)].filter((id) => progress[id] && !progress[id].suspended).map((cardId) => ({ cardId }));
+  begin('practice', deckId, null, queue as SessionItem[]);
+  return queue.length > 0;
 }
 
 export function startLesson(deckId: string, lessonId: string): void {
@@ -1588,7 +1619,7 @@ function requeueItem(queue: SessionItem[], index: number, item: SessionItem): Se
 }
 
 /** The last answer marked, as things were before, so the mark can be overruled ("I was right too"). */
-let lastGrade: { deckId: string; cardId: string; index: number; before: CardState | null; queue: SessionItem[]; graded: number; correct: number; promoted: number; outcome: Outcome } | null = null;
+let lastGrade: { introduced: number; deckId: string; cardId: string; index: number; before: CardState | null; queue: SessionItem[]; graded: number; correct: number; promoted: number; outcome: Outcome } | null = null;
 
 /**
  * Mark the answer on screen again, the other way: the card's schedule, the
@@ -1613,13 +1644,43 @@ export function overrule(correct: boolean): { promoted: boolean } | null {
   return grade({ ...g.outcome, correct, assisted: true });
 }
 
+/** Whether the last answer can still be taken back: its card is on screen, or the one straight after it. */
+export function canUndo(): boolean {
+  const s = ui.session;
+  return !!s && !s.finished && !s.testOut && !!lastGrade && s.index - lastGrade.index <= 1 && s.index >= lastGrade.index && s.introduced === lastGrade.introduced;
+}
+
+/** Take the last answer back: the card, the queue and the counts are as they were, and it is asked again. */
+export function undoAnswer(): boolean {
+  const s = ui.session;
+  const g = lastGrade;
+  if (!s || !g || !canUndo()) return false;
+  if (!s.practice) {
+    const progress = progressOf(g.deckId);
+    if (g.before) progress[g.cardId] = g.before;
+    else delete progress[g.cardId];
+    touchProgress(g.deckId, [g.cardId]);
+    save({ cards: { deck: g.deckId, ids: [g.cardId] } });
+  }
+  s.queue = g.queue;
+  s.index = g.index;
+  s.graded = g.graded;
+  s.correct = g.correct;
+  s.promoted = g.promoted;
+  const mine = data.mistakes?.[g.deckId];
+  if (mine?.length && mine[mine.length - 1].cardId === g.cardId && !g.outcome.correct) mine.pop();
+  lastGrade = null;
+  present();
+  return true;
+}
+
 /** Record a graded answer. Returns whether the card moved up a stage. */
 export function grade(outcome: Outcome): { promoted: boolean } {
   const s = ui.session;
   if (!s?.exercise) return { promoted: false };
   const ex = s.exercise;
   if (!s.testOut)
-    lastGrade = { deckId: s.deckId, cardId: ex.cardId, index: s.index, before: data.progress[s.deckId]?.[ex.cardId] ?? null, queue: snap(s.queue), graded: s.graded, correct: s.correct, promoted: s.promoted, outcome };
+    lastGrade = { introduced: s.introduced, deckId: s.deckId, cardId: ex.cardId, index: s.index, before: data.progress[s.deckId]?.[ex.cardId] ?? null, queue: snap(s.queue), graded: s.graded, correct: s.correct, promoted: s.promoted, outcome };
   if (s.testOut) {
     // Testing out changes nothing until the end, and nothing comes back.
     s.testOut.answers.push({ cardId: ex.cardId, correct: outcome.correct });
@@ -1712,6 +1773,18 @@ export function onStudied(fn: (day: number) => void): void {
 }
 function markStudied(): void {
   studiedHook(today());
+}
+
+/** Mark one card outside a lesson (a listening review), on its schedule. */
+export function gradeOne(deckId: string, cardId: string, outcome: Outcome): void {
+  const progress = progressOf(deckId);
+  const deck = data.decks[deckId];
+  if (!deck || !progress[cardId]) return;
+  progress[cardId] = gradeCard(progress[cardId], outcome, 20, deck.options).card;
+  touchProgress(deckId, [cardId]);
+  markStudied();
+  data.streak = streakAfter(snap(data.streak));
+  save({ cards: { deck: deckId, ids: [cardId] } });
 }
 
 /** Skip or stop the card on screen, and drop its other showings from this session. */

@@ -9,7 +9,8 @@
 // "New from reading" unit.
 
 import { addMined, deckNamed, hasQuestion, type Mined } from './mining';
-import { platform } from './platform';
+import { keepRunning, platform } from './platform';
+import { t } from './i18n';
 import { data, ensureAll, openDeck, openPanel, save } from './store.svelte';
 import type { Note } from './core/types';
 
@@ -326,6 +327,7 @@ export async function applyConnection(): Promise<void> {
     status.listening = '';
     if (i) await i('ankiconnect_stop').catch(() => {});
     a?.ankiConnectStop?.();
+    keepRunning('dictionary', '');
     return;
   }
   if (i) {
@@ -351,7 +353,11 @@ export async function applyConnection(): Promise<void> {
     if (r.startsWith('error:')) {
       status.listening = '';
       status.error = r.slice(6);
-    } else status.listening = r;
+    } else {
+      status.listening = r;
+      // Cards keep coming in while you read in the browser.
+      keepRunning('dictionary', t('Taking cards from your dictionary'));
+    }
   }
 }
 

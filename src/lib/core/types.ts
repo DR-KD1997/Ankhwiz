@@ -1,6 +1,8 @@
 // Data shapes shared with the Rust core (core/src/model.rs). The core owns
 // the rules; these types only describe what crosses the boundary.
 
+import type { StudyOptions, SubjectId, Task } from '../tasks/types';
+
 export type Stage = 1 | 2 | 3 | 4 | 5;
 
 export interface Note {
@@ -41,6 +43,10 @@ export interface Note {
   occlusion?: Occlusion | null;
   /** Where the note's facts come from, for decks built from sources. */
   source?: NoteSource | null;
+  /** How the card is asked, when it is more than a question and an answer (see tasks/types.ts). */
+  task?: Task | null;
+  /** Earlier wordings, newest first, kept when a doubted card was corrected. */
+  was?: { front: string; back: string; extra: string; by: { who: 'thoth' | 'you'; day: number } }[];
 }
 
 /** The passage a note was made from. */
@@ -184,6 +190,9 @@ export interface DeckOptions {
   look: Look;
   /** Scheduler weights fitted to this person's answers (from 0.8.0). Missing: the standard weights. */
   fsrs?: FsrsFit;
+  /** The deck's subject profile (from 0.9.0); missing until chosen. */
+  subject?: SubjectId;
+  study?: StudyOptions;
 }
 
 export interface FsrsFit {
@@ -344,7 +353,7 @@ export interface Streak {
 export type Grade = 'again' | 'hard' | 'good' | 'easy';
 
 /** free: a long answer, written freely and marked by AI or by the learner. */
-export type ExerciseKind = 'meet' | 'build' | 'choice' | 'typed' | 'free' | 'self';
+export type ExerciseKind = 'meet' | 'build' | 'choice' | 'typed' | 'free' | 'self' | 'task';
 
 export interface Exercise {
   kind: ExerciseKind;
@@ -422,6 +431,7 @@ export interface RawNote {
   voices?: { text: string; lang: string }[];
   occlusion?: Occlusion | null;
   source?: NoteSource | null;
+  task?: Task | null;
 }
 
 export interface AnkiSched {
@@ -492,6 +502,9 @@ export type Edit =
       noBuild?: boolean;
       voices?: { text: string; lang: string }[];
       occlusion?: Occlusion;
+      /** An empty string takes the exercise off the card. */
+      task?: Task | '';
+      keepWas?: { who: 'thoth' | 'you'; day: number };
     }
   | { op: 'add'; lessonId?: string | null; unit?: string | null; note: RawNote }
   | { op: 'delete'; noteId: string }
@@ -538,6 +551,19 @@ export interface Provider {
   key: string;
   fastModel: string;
   strongModel: string;
+  stream?: boolean;
+  quickThink?: boolean;
+  fastest?: boolean;
+  plain?: boolean;
+}
+
+/** A model the connected service offers. Prices are dollars per million tokens. */
+export interface ModelInfo {
+  id: string;
+  name: string;
+  priceIn?: number;
+  priceOut?: number;
+  hears?: boolean;
 }
 
 export interface Preset {
@@ -550,6 +576,7 @@ export interface Preset {
 
 export interface Message {
   role: 'system' | 'user' | 'assistant';
+  /** Words, or words with a recording (sent as they are, not through the core). */
   content: string;
 }
 
